@@ -8,6 +8,8 @@
   · 위쪽 보드 = 엄마, 아래쪽 보드 = 시완. 이름을 누르면 바꿀 수 있어요.
   · 주사위 2개를 굴려 나온 합(예: 4+5=9)을, 자기 줄의 아직 열린 타일 조합으로 만들면(9 하나, 4와 5, 1·2·6 …)
     '내리기!'로 그 타일들을 내립니다.
+  · 합계·차이는 화면에 계산해 주지 않아요(아이가 직접 세도록). 타일을 하나라도 고르면 '내리기!'가 열리고,
+    합이 맞지 않으면 "합이 맞지 않아요! 다시 세어 볼까요?" 안내만 뜨고 얼마나 모자라는지는 알려 주지 않습니다.
   · 기본은 '한 번 굴리고 차례 넘기기'. 상단 '연속 턴'을 켜면 못 내릴 때까지 같은 사람이 계속 굴립니다.
   · 남은 타일 합이 6 이하가 되면 주사위 1개로 굴릴 수 있어요.
   · '마주보기'를 켜면 위쪽 보드가 180도 돌아가, 아이패드를 눕혀 두고 마주 앉아서도 바로 읽을 수 있어요.
@@ -226,6 +228,19 @@
     content:'🔒';position:absolute;top:5%;right:8%;
     font-size:.3em;opacity:.55;line-height:1;
   }
+  /* 더블 모드 선택 표시 — 합계 안내가 없어졌으니 고른 타일이 한눈에 보여야 한다 */
+  body.double .tile.front.sel{
+    background:linear-gradient(180deg,#fff9ec 0%,#ffcfae 100%) !important;
+    border-color:#bf6f53 !important;
+    box-shadow:0 0 0 3px rgba(191,111,83,.65), 0 10px 18px rgba(170,100,75,.28) !important;
+    transform:translateY(-5px);
+  }
+  body.double .tile.back.sel{
+    background:linear-gradient(180deg,#fffdf2 0%,#ffe07a 100%) !important;
+    border-color:#b08a20 !important;
+    box-shadow:0 0 0 3px rgba(176,138,32,.6), 0 10px 18px rgba(160,130,60,.26) !important;
+    transform:translateY(-5px);
+  }
 
   /* ---------- 가운데 (주사위 · 버튼) ---------- */
   .stage{
@@ -245,7 +260,7 @@
 
   .dicerow{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.6vmin,18px)}
   .die{
-    width:clamp(44px,11.4vmin,100px);
+    width:clamp(54px,15.6vmin,140px);
     aspect-ratio:1/1;
     display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
     gap:clamp(2px,.55vmin,5px);
@@ -270,21 +285,12 @@
     width:100%;height:100%;border-radius:50%;background:#3d3226;
     transform:scale(.78);opacity:0;transition:opacity .07s;
   }
-  .sum{
-    font-size:clamp(24px,5.8vmin,62px);font-weight:900;color:var(--ink);
-    letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.05;
+  .dicerow.shake{animation:shake .3s ease-in-out}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    75%{transform:translateX(5px)}
   }
-  .sum.faint{color:#d6c7b1;font-weight:800}
-
-  .selchip{
-    font-size:clamp(12px,2.05vmin,20px);font-weight:900;color:var(--ink-2);
-    background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:999px;
-    padding:clamp(3px,.8vmin,6px) clamp(10px,2vmin,18px);
-    text-align:center;line-height:1.25;max-width:100%;
-    font-variant-numeric:tabular-nums;
-  }
-  .selchip.ok{color:var(--good);border-color:#c6e2d0;background:#f1faf4}
-  .selchip.over{color:var(--bad);border-color:#efd0ca;background:#fdf4f2}
 
   .msg{
     font-size:clamp(10.5px,1.7vmin,14.5px);font-weight:700;color:var(--ink-3);
@@ -361,12 +367,10 @@
   }
   /* 폰: 가운데 주사위·버튼을 한 손에 닿게 조금 크게 */
   @media (max-width:520px){
-    .die{width:clamp(52px,15vw,66px)}
-    .sum{font-size:clamp(28px,8.4vw,40px)}
+    .die{width:clamp(60px,17.5vw,84px)}
     .turnline{font-size:15px}
     .btn{height:52px;font-size:16px;border-radius:14px}
     .btn.tiny{height:38px;font-size:13px}
-    .selchip{font-size:13px}
     .msg{font-size:12px}
     .link{font-size:12px}
     .tile{min-height:46px}
@@ -419,9 +423,7 @@
       <div class="dicerow">
         <div class="die empty" id="dieA" aria-hidden="true"></div>
         <div class="die empty" id="dieB" aria-hidden="true"></div>
-        <div class="sum faint" id="sumLine" aria-hidden="true">–</div>
       </div>
-      <div class="selchip" id="selLine" hidden aria-live="polite"></div>
       <div class="msg" id="msg" aria-live="polite">주사위를 굴려 주세요</div>
       <div class="acts">
         <button class="btn primary" id="mainBtn" type="button">🎲 주사위 굴리기</button>
@@ -507,8 +509,7 @@ var tileEls = [[],[]];            /* tileEls[p][r*9 + (n-1)] */
 var stage = $('stage');
 var turnLine = $('turnLine');
 var dieA = $('dieA'), dieB = $('dieB');
-var sumLine = $('sumLine');
-var selLine = $('selLine');
+var dicerow = document.querySelector('.dicerow');
 var msg = $('msg');
 var mainBtn = $('mainBtn'), subBtn = $('subBtn'), hintBtn = $('hintBtn'), passBtn = $('passBtn');
 var overlay = $('overlay'), wname = $('wname'), wmsg = $('wmsg'), wsub = $('wsub'), againBtn = $('againBtn');
@@ -646,45 +647,12 @@ function renderStage(){
   turnLine.textContent = (G.phase === 'won') ? '게임 끝' : (S.names[p] + ' 차례예요');
 
   paintDice();
-  if(G.busy){
-    sumLine.textContent = '?';
-    sumLine.classList.remove('faint');
-  } else if(G.dice){
-    sumLine.textContent = (G.dice.count === 1)
-      ? String(G.dice.a)
-      : (G.dice.a + ' + ' + G.dice.b + ' = ' + G.dice.sum);
-    sumLine.classList.remove('faint');
-  } else {
-    sumLine.textContent = '–';
-    sumLine.classList.add('faint');
-  }
-
-  if(G.phase === 'select' && G.sel.length){
-    var nums = G.sel.slice().sort(function(a,b){ return a-b; });
-    var sum = selSum();
-    var target = G.dice.sum;
-    var body = '선택한 합: ' + nums.join(' + ') + ' = ' + sum;
-    selLine.hidden = false;
-    if(sum === target){
-      selLine.className = 'selchip ok';
-      selLine.textContent = body + ' ✓ 딱 맞았어요!';
-    } else if(sum < target){
-      selLine.className = 'selchip';
-      selLine.textContent = body + ' · ' + (target - sum) + ' 더 필요해요';
-    } else {
-      selLine.className = 'selchip over';
-      selLine.textContent = body + ' · ' + (sum - target) + ' 많아요';
-    }
-  } else {
-    selLine.hidden = true;
-    selLine.textContent = '';
-  }
 
   if(G.phase === 'idle'){
     var rem = remainingSum(p);
     msg.className = 'msg';
     msg.textContent = (rem <= 6)
-      ? ('남은 타일 합이 ' + rem + ' — 주사위 1개로도 굴릴 수 있어요')
+      ? '남은 타일이 적어요 — 주사위 1개로도 굴릴 수 있어요'
       : '주사위를 굴려 주세요';
   } else if(G.phase === 'select'){
     msg.className = 'msg';
@@ -719,9 +687,8 @@ function renderActs(){
     hintBtn.hidden = true;
     passBtn.hidden = true;
   } else if(G.phase === 'select'){
-    var exact = G.sel.length > 0 && selSum() === G.dice.sum;
     mainBtn.hidden = false;
-    mainBtn.disabled = dis || !exact;
+    mainBtn.disabled = dis || G.sel.length === 0;
     mainBtn.textContent = '내리기!';
     subBtn.hidden = false;
     subBtn.disabled = dis;
@@ -757,8 +724,6 @@ function roll(count){
     frames++;
     G.dice = { a: 1 + Math.floor(Math.random() * 6), b: 1 + Math.floor(Math.random() * 6), sum: 0, count: count };
     paintDice();
-    sumLine.textContent = '?';
-    sumLine.classList.remove('faint');
     if(frames >= 6){
       clearInterval(G.rollIv);
       G.rollIv = null;
@@ -807,7 +772,8 @@ function onTile(p, r, n){
 
 function putDown(){
   if(G.phase !== 'select' || G.busy) return;
-  if(!G.sel.length || selSum() !== G.dice.sum) return;
+  if(!G.sel.length) return;
+  if(selSum() !== G.dice.sum){ wrongPick(); return; }
 
   var p = G.turn, list = G.sel.slice();
   for(var i=0;i<list.length;i++){
@@ -825,6 +791,22 @@ function putDown(){
   G.phase = 'idle';
   render();
   fitFonts();
+}
+
+/* 합이 맞지 않을 때 — 얼마나 모자라는지·넘치는지는 알려 주지 않는다 */
+var wrongTimer = null;
+function wrongPick(){
+  msg.className = 'msg bad';
+  msg.textContent = '합이 맞지 않아요! 다시 세어 볼까요?';
+  play('nope');
+  if(dicerow){
+    dicerow.classList.remove('shake');
+    void dicerow.offsetWidth;
+    dicerow.classList.add('shake');
+    setTimeout(function(){ dicerow.classList.remove('shake'); }, 340);
+  }
+  if(wrongTimer) clearTimeout(wrongTimer);
+  wrongTimer = setTimeout(function(){ if(G.phase !== 'won') renderStage(); }, 2000);
 }
 
 function pass(){
