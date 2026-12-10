@@ -6,9 +6,12 @@
   · 체크하면 가볍게 팝 애니메이션·작은 종소리와 함께 사라지고, 3.5초 동안 '되돌리기'가 떠요(잘못 눌렀을 때).
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
-    (금요일 빼고 매일: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 페파피그 듣기·사이쇼키즈 듣기)
-    영어 듣기 두 개는 카드 아래에 그날 볼 유튜브 영상 링크가 붙어요.
-    영상은 페파피그 30편·사이쇼키즈 30편을 2026-12-10(1번째 편)부터 하루에 한 편씩,
+    (월~목: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 페파피그 듣기·사이쇼키즈 듣기·전래동화 듣기·이번 주 트롤 영어)
+    금·토·일은 수학·국어 숙제를 쉬고 영어 영상만 들어와요. '이번 주 트롤 영어'는 2026-12-14(월)부터
+    매주 월요일에 다음 편(001편 → 002편 …)으로 바뀌어요.
+    '국어 읽기' 카드 링크는 아직 없어요(읽기 페이지는 따로 만들어 두고 승인받은 뒤에 달아요).
+    영어 듣기·전래동화 카드는 그날 볼 유튜브 영상 링크가 붙어요.
+    영상은 페파피그 30편·사이쇼키즈 30편·EBS 전래동화 30편을 2026-12-10(1번째 편)부터 하루에 한 편씩,
     30일마다 처음 편으로 돌아가며 보여 줘요.
     예전 저장값의 '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바뀌고,
     '국어 읽기'는 오늘 목록에 한 번 들어가요. '영어 스펠링'·'화상영어'·'Connect 1'은 이제 하지 않아서
@@ -227,8 +230,26 @@
   .task .tool-link .tl-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:0;opacity:.78}
   .task .tool-link .tl-t{display:block;margin-top:2px;font-size:.95rem;line-height:1.25}
   .task .tool-link.scishow{border-color:#cdeee0;background:#eefaf5;color:#12805b}
+  .task .tool-link.tale{border-color:#f2e2bb;background:#fff9ec;color:#8a6417}
   .task .tool-link:active{transform:scale(.985)}
   .task .tool-link:hover{filter:brightness(.985)}
+
+  /* ---------- 이번 주 트롤 영어 ---------- */
+  .task .troll-row{
+    grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    margin:2px 0 0 65px;
+  }
+  .troll-note{
+    font-size:.73rem;font-weight:800;color:#a08a5e;line-height:1.45;
+    background:#fffaf0;border:1px dashed #f0e0bd;border-radius:10px;padding:6px 10px;
+  }
+  .body .week-badge{
+    display:inline-flex;align-items:center;gap:3px;flex:none;
+    padding:2px 8px;border-radius:99px;
+    background:#fff6e2;border:1px solid #f0dfb4;color:#8a6417;
+    font-size:.66rem;font-weight:900;letter-spacing:.01em;white-space:nowrap;
+  }
+  .daily-note{margin:0 2px;font-size:.72rem;font-weight:800;color:#a08a5e;line-height:1.5}
 
   .more{
     width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;
@@ -492,12 +513,14 @@
       <button type="submit">추가</button>
     </form>
     <button class="daily-fill" id="dailyFill" type="button">지금 오늘 목록에 바로 채우기</button>
-    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학·국어 숙제는 금요일이 쉬는 날이고, 영어 듣기 두 개는 매일 들어와요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
+    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학·국어 숙제는 월~목, 금·토·일은 영어 영상만 들어와요. 트롤 영어는 12월 14일(월)부터 매주 월요일에 새 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
   </div>
 </div>
 
-<!-- 영어 듣기 카드의 바로가기 링크 · 파일에 적어 둔 이 <a>를 카드가 그려질 때 그 자리로 옮겨 써요.
-     페파피그 30편(peppa-0~29) · 사이쇼키즈 30편(scishow-0~29)을 2026-12-10부터 하루에 한 편씩 30일 순환해요. -->
+<!-- 카드 아래 바로가기 링크 · 파일에 적어 둔 이 <a>를 카드가 그려질 때 그 자리로 옮겨 써요.
+     페파피그 30편(peppa-0~29) · 사이쇼키즈 30편(scishow-0~29) · EBS 전래동화 30편(tale-0~29)을
+     2026-12-10부터 하루에 한 편씩 30일 순환해요. (전래동화는 EBS 키즈 [그림책 뿡뿡뿡] 재생목록에서
+     50편을 YouTube oEmbed로 확인한 뒤 30편을 골랐어요) -->
 <div id="toolTpl" hidden>
   <a class="tool-link peppa" data-tool="peppa-0" href="https://www.youtube.com/watch?v=_C4X8R_48n8" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Goes Swimming | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Going Swimming →</span></a>
   <a class="tool-link peppa" data-tool="peppa-1" href="https://www.youtube.com/watch?v=j41T3sw4GRs" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Mummy Pig's Perfect Day at the Shopping Mall | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Shopping Mall Day →</span></a>
@@ -559,6 +582,36 @@
   <a class="tool-link scishow" data-tool="scishow-27" href="https://www.youtube.com/watch?v=6k8M6FzMBz4" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Rainiest Places on Earth | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">비가 제일 많은 곳 →</span></a>
   <a class="tool-link scishow" data-tool="scishow-28" href="https://www.youtube.com/watch?v=KIug9Foou3s" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Color-Changing Celery Experiment! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">색이 변하는 셀러리 →</span></a>
   <a class="tool-link scishow" data-tool="scishow-29" href="https://www.youtube.com/watch?v=nw8KaHglokQ" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Let's Make Oobleck! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">오블렉 만들기 →</span></a>
+  <a class="tool-link tale" data-tool="tale-0" href="https://www.youtube.com/watch?v=qRP9sfTMWbM" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 보리밥 장군 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">보리밥 장군 →</span></a>
+  <a class="tool-link tale" data-tool="tale-1" href="https://www.youtube.com/watch?v=sfqfetfKtcs" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 호랑이와 곶감 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">호랑이와 곶감 →</span></a>
+  <a class="tool-link tale" data-tool="tale-2" href="https://www.youtube.com/watch?v=cbfi1xhe3AY" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 콩쥐 팥쥐 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">콩쥐 팥쥐 →</span></a>
+  <a class="tool-link tale" data-tool="tale-3" href="https://www.youtube.com/watch?v=jFNcoI-knlA" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 해님 달님 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">해님 달님 →</span></a>
+  <a class="tool-link tale" data-tool="tale-4" href="https://www.youtube.com/watch?v=idvo0KOtdBI" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 흥부와 놀부 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">흥부와 놀부 →</span></a>
+  <a class="tool-link tale" data-tool="tale-5" href="https://www.youtube.com/watch?v=LKsG8x-Wi8o" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 소금 나오는 맷돌 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">소금 나오는 맷돌 →</span></a>
+  <a class="tool-link tale" data-tool="tale-6" href="https://www.youtube.com/watch?v=qRVlxWsawQ4" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 청개구리 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">청개구리 →</span></a>
+  <a class="tool-link tale" data-tool="tale-7" href="https://www.youtube.com/watch?v=xgbf5T1OEyc" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 은혜 갚은 두꺼비 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">은혜 갚은 두꺼비 →</span></a>
+  <a class="tool-link tale" data-tool="tale-8" href="https://www.youtube.com/watch?v=rfeJTbYFN3Q" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 혹부리 영감 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">혹부리 영감 →</span></a>
+  <a class="tool-link tale" data-tool="tale-9" href="https://www.youtube.com/watch?v=Z8LvSjxAZ0o" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 임금님 귀는 당나귀 귀 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">임금님 귀는 당나귀 귀 →</span></a>
+  <a class="tool-link tale" data-tool="tale-10" href="https://www.youtube.com/watch?v=hWmE4k5jti8" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 반쪽이 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">반쪽이 →</span></a>
+  <a class="tool-link tale" data-tool="tale-11" href="https://www.youtube.com/watch?v=Ia3kmbmkyow" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 선녀와 나무꾼 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">선녀와 나무꾼 →</span></a>
+  <a class="tool-link tale" data-tool="tale-12" href="https://www.youtube.com/watch?v=zwVmi01GeH4" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 방귀 시합 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">방귀 시합 →</span></a>
+  <a class="tool-link tale" data-tool="tale-13" href="https://www.youtube.com/watch?v=AqvSpRGHxD4" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 단 방귀 장수 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">단 방귀 장수 →</span></a>
+  <a class="tool-link tale" data-tool="tale-14" href="https://www.youtube.com/watch?v=Y7_gWZCaYUk" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 개와 고양이와 구슬 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">개와 고양이와 구슬 →</span></a>
+  <a class="tool-link tale" data-tool="tale-15" href="https://www.youtube.com/watch?v=rrQXWSiuPTY" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 빨간 부채 파란 부채 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">빨간 부채 파란 부채 →</span></a>
+  <a class="tool-link tale" data-tool="tale-16" href="https://www.youtube.com/watch?v=C1rsOpFleec" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 바보 도깨비와 나무꾼 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">바보 도깨비와 나무꾼 →</span></a>
+  <a class="tool-link tale" data-tool="tale-17" href="https://www.youtube.com/watch?v=8w4SDVp0dhg" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 소가 된 게으름뱅이 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">소가 된 게으름뱅이 →</span></a>
+  <a class="tool-link tale" data-tool="tale-18" href="https://www.youtube.com/watch?v=lUKgOPujrJw" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 며느리와 벼 이삭 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">며느리와 벼 이삭 →</span></a>
+  <a class="tool-link tale" data-tool="tale-19" href="https://www.youtube.com/watch?v=lPJ6KLR-jXE" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 세 가지 유산 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">세 가지 유산 →</span></a>
+  <a class="tool-link tale" data-tool="tale-20" href="https://www.youtube.com/watch?v=WveLV1m1xv8" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 고양이 앞에 쥐 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">고양이 앞에 쥐 →</span></a>
+  <a class="tool-link tale" data-tool="tale-21" href="https://www.youtube.com/watch?v=jtbJzGcn-Tg" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 사윗감을 찾아 나선 두더지 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">사윗감을 찾아 나선 두더지 →</span></a>
+  <a class="tool-link tale" data-tool="tale-22" href="https://www.youtube.com/watch?v=uCwLM2jhWmU" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 좁쌀 한 톨로 장가들기 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">좁쌀 한 톨로 장가들기 →</span></a>
+  <a class="tool-link tale" data-tool="tale-23" href="https://www.youtube.com/watch?v=sJ7oqHYs5us" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 종이에 싼 당나귀 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">종이에 싼 당나귀 →</span></a>
+  <a class="tool-link tale" data-tool="tale-24" href="https://www.youtube.com/watch?v=PIoOgVEgbzM" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 붙어라 떨어져라 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">붙어라 떨어져라 →</span></a>
+  <a class="tool-link tale" data-tool="tale-25" href="https://www.youtube.com/watch?v=2F4EHtyWBVE" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 너울너울 신바닥이 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">너울너울 신바닥이 →</span></a>
+  <a class="tool-link tale" data-tool="tale-26" href="https://www.youtube.com/watch?v=_-u_cNdINLo" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 별주부전 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">별주부전 →</span></a>
+  <a class="tool-link tale" data-tool="tale-27" href="https://www.youtube.com/watch?v=9fbb8Ll2Uuk" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 난쟁이 범사냥 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">난쟁이 범사냥 →</span></a>
+  <a class="tool-link tale" data-tool="tale-28" href="https://www.youtube.com/watch?v=Og1Y54zi2mA" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 쇠를 먹는 불가사리 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">쇠를 먹는 불가사리 →</span></a>
+  <a class="tool-link tale" data-tool="tale-29" href="https://www.youtube.com/watch?v=7FbPBXQ8i3U" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 예쁜이와 버들이 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">예쁜이와 버들이 →</span></a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
@@ -577,7 +630,7 @@
     { emoji: '✏️', text: '받아쓰기' }
   ];
   var DAILY_MAX = 12;
-  var SCHEDULE_VERSION = 10;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 (카드 아래 링크는 채널 홈 → 매일 바뀌는 개별 영상 30편 순환으로 교체, 저장값 변화 없음)
+  var SCHEDULE_VERSION = 11;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가(트롤은 2026-12-14(월)부터)
   var SPELLING = '영어 스펠링';
   var LEGACY_QUIZ = '영어 스펠링 퀴즈';
   var OLD_UNITS = ['하상영어', '화성영어'];   // v6에서 '화상영어'로 이름을 고쳐요 (예전 저장값 자동 정리)
@@ -587,23 +640,30 @@
   var READING = '국어 읽기';
   var PEPPA = '페파피그 듣기';       // v10: 영어 듣기 두 개는 월~일 매일
   var SCISHOW = '사이쇼키즈 듣기';
-  var ALL_DAYS = [1, 2, 3, 4, 5, 6, 0];   // 월~일 매일 (금요일도)
+  var TALE = '전래동화 듣기';       // v11: EBS 키즈 [그림책 뿡뿡뿡] 전래동화 30편을 하루에 한 편씩 (매일)
+  var TROLL = '이번 주 트롤 영어';   // v11: 매일 들어오되, 2026-12-14(월)부터 주 1편
+  var TROLL_EPOCH = Date.UTC(2026, 11, 14);   // 2026-12-14(월) = 1주차(001편)
+  var TROLL_CYCLE = 61;                        // 61주마다 처음 편으로 돌아가요
+  var ALL_DAYS = [1, 2, 3, 4, 5, 6, 0];   // 월~일 매일 (금·토·일도)
   // 화면에는 월→일 순서로 보여요 (JS getDay(): 일=0, 월=1 … 토=6)
   var DAY_CHIPS = [
     { v: 1, l: '월' }, { v: 2, l: '화' }, { v: 3, l: '수' }, { v: 4, l: '목' },
     { v: 5, l: '금' }, { v: 6, l: '토' }, { v: 0, l: '일' }
   ];
   var DAY_NAMES = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-  var WORK_DAYS = [1, 2, 3, 4, 6, 0];   // 금요일만 빼고
+  var WORK_DAYS = [1, 2, 3, 4];   // v11: 월~목 (금·토·일은 수학·국어 숙제를 쉬어요)
   // 정식 요일표 (처음 쓸 때·예전 저장값을 올릴 때 한 번 맞춰요)
-  //  v8: 이제 숙제는 이 셋뿐이에요 — 수학숙제 · 눈높이 국어 5쪽 · 국어 읽기 (금요일은 숙제 쉬는 날)
+  //  v8: 이제 숙제는 이 셋뿐이었어요 — 수학숙제 · 눈높이 국어 5쪽 · 국어 읽기 (금요일은 숙제 쉬는 날)
   //  v10: 여기에 영어 듣기 두 개(페파피그·사이쇼키즈)를 매일로 더해요.
+  //  v11: 수학·국어 셋은 월~목만, 영어 영상 셋(페파피그·사이쇼키즈·전래동화)과 트롤은 매일(금·토·일도).
   var CANON = [
-    { text: '수학숙제', days: [1, 2, 3, 4, 6, 0] },
-    { text: KOR, days: [1, 2, 3, 4, 6, 0] },
-    { text: READING, days: [1, 2, 3, 4, 6, 0] },
+    { text: '수학숙제', days: [1, 2, 3, 4] },
+    { text: KOR, days: [1, 2, 3, 4] },
+    { text: READING, days: [1, 2, 3, 4] },
     { text: PEPPA, days: ALL_DAYS.slice() },
-    { text: SCISHOW, days: ALL_DAYS.slice() }
+    { text: SCISHOW, days: ALL_DAYS.slice() },
+    { text: TALE, days: ALL_DAYS.slice() },
+    { text: TROLL, days: ALL_DAYS.slice() }
   ];
   var TOAST_MS = 3500;
 
@@ -680,6 +740,13 @@
     //  직접 넣은 숙제·순서·끝낸 개수(cleared)·소리 설정은 그대로 둬요.
     if (oldV < 10) {
       s.tasks = addListeningTasks(s.tasks);
+    }
+    // v11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 들어와요.
+    //  · '전래동화 듣기'를 오늘 목록에 넣고(중복 없이), '이번 주 트롤 영어'는 2026-12-14(월)부터 넣어요.
+    //  · 직접 넣은 숙제·순서·끝낸 개수(cleared)·소리 설정은 그대로 두고 뒤에 붙여요.
+    //  · 오늘 하지 않는 자동 숙제(예: 금요일의 수학숙제)는 아래 요일표 정리에서 오늘 목록에서도 빠져요.
+    if (oldV < 11) {
+      s.tasks = addV11Tasks(s.tasks);
     }
     s.lastDailySeedDate = typeof s.lastDailySeedDate === 'string' ? s.lastDailySeedDate : '';
     if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); }
@@ -777,6 +844,18 @@
     });
     return tasks;
   }
+  // v11: '전래동화 듣기'와 '이번 주 트롤 영어'를 오늘 목록에 넣어요(중복 없이, 뒤에 붙여요).
+  //  트롤 영어는 2026-12-14(월) 전에는 넣지 않아요(그 전에는 요일표에만 보여요).
+  function addV11Tasks(tasks) {
+    if (!tasks.length) return tasks;
+    var add = [TALE];
+    if (trollReady()) add.push(TROLL);
+    add.forEach(function (text) {
+      if (tasks.some(function (t) { return normName(t.text) === normName(text); })) return;
+      tasks.push({ id: uid(), text: text, emoji: dailyEmoji(text), daily: true });
+    });
+    return tasks;
+  }
   function migrateLegacySchedule(raw, oldV) {
     if (oldV >= 3 || !raw) return raw;
     var hasSpelling = raw.some(function (it) { return itemText(it) === SPELLING; });
@@ -837,6 +916,14 @@
           items.push({ text: text, days: ALL_DAYS.slice() });
         });
       }
+      // v11: '전래동화 듣기'·'이번 주 트롤 영어'를 요일표에 매일로 넣어요.
+      //  수학숙제·눈높이 국어 5쪽·국어 읽기는 아래 canonDays 정리에서 월~목으로 바뀌어요.
+      if (oldV < 11) {
+        [TALE, TROLL].forEach(function (text) {
+          if (items.some(function (it) { return normName(it.text) === normName(text); })) return;
+          items.push({ text: text, days: ALL_DAYS.slice() });
+        });
+      }
       // 예전 저장값(요일 구분 없음)은 정식 요일표로 옮겨요.
       items = items.map(function (it) {
         var cd = canonDays(it.text);
@@ -872,6 +959,8 @@
 
   /* ---------- 요일별 숙제 (그 요일이 되면 자동으로 오늘 목록에) ---------- */
   function dailyEmoji(text) {
+    if (/트롤|troll/i.test(text)) return '🎬';
+    if (/전래|옛이야기|뿌뿌/i.test(text)) return '📚';
     if (/connect/i.test(text)) return '📘';
     if (/페파|peppa/i.test(text)) return '🐷';
     if (/사이쇼|sci\s*show|scishow/i.test(text)) return '🔬';
@@ -884,6 +973,22 @@
 
   function dowNow() { return new Date().getDay(); }
 
+  // 트롤 영어 회차: 2026-12-14(월) = 001편, 매주 월요일 +1, 61주 순환
+  function trollWeek() {
+    var diff = kstDayStart() - TROLL_EPOCH;
+    var wk = diff < 0 ? 0 : Math.floor(diff / (7 * 86400000));
+    var i = ((wk % TROLL_CYCLE) + TROLL_CYCLE) % TROLL_CYCLE;
+    return { idx: i, label: ('00' + (i + 1)).slice(-3) };
+  }
+  function trollReady() { return kstDayStart() >= TROLL_EPOCH; }
+  function isTrollTask(text) { return normName(text) === normName(TROLL); }
+
+  // 오늘 이 숙제가 들어오는지 (트롤 영어는 12/14(월) 전에는 들어오지 않아요)
+  function itemActiveToday(it, dow) {
+    if (isTrollTask(it.text) && !trollReady()) return false;
+    return it.days.indexOf(dow) >= 0;
+  }
+
   function dailyItemFor(text) {
     var key = normName(text);
     for (var i = 0; i < state.dailyItems.length; i++) {
@@ -894,7 +999,7 @@
 
   function todaySchedule() {
     var dow = dowNow();
-    return state.dailyItems.filter(function (it) { return it.days.indexOf(dow) >= 0; });
+    return state.dailyItems.filter(function (it) { return itemActiveToday(it, dow); });
   }
 
   // 오늘 아직 채우지 않았으면, 오늘 요일에 해당하는 숙제 중 목록에 없는 것만 넣어요.
@@ -919,7 +1024,7 @@
     state.tasks = state.tasks.filter(function (t) {
       if (!t.daily) return true;
       var it = dailyItemFor(t.text);
-      return it ? it.days.indexOf(dow) >= 0 : true;
+      return it ? itemActiveToday(it, dow) : true;
     });
     return state.tasks.length !== before;
   }
@@ -930,7 +1035,7 @@
     var added = 0;
     scheduleNewTexts.forEach(function (text) {
       var it = dailyItemFor(text);
-      if (!it || it.days.indexOf(dow) < 0 || findDuplicate(it.text)) return;
+      if (!it || !itemActiveToday(it, dow) || findDuplicate(it.text)) return;
       state.tasks.push({ id: uid(), text: it.text, emoji: dailyEmoji(it.text), daily: true });
       added += 1;
     });
@@ -990,10 +1095,16 @@
     var k = normName(text);
     if (k.indexOf('페파피그') >= 0 || k.indexOf('peppa') >= 0) return 'peppa';
     if (k.indexOf('사이쇼키즈') >= 0 || k.indexOf('scishow') >= 0) return 'scishow';
+    if (k.indexOf('전래동화') >= 0) return 'tale';
     return '';
   }
+  // 카드 아래에 붙일 링크의 열쇠: 영어 듣기·전래동화는 그날 차례 영상, 국어 읽기는 따로 없음
+  function toolKeyFor(text) {
+    var kind = toolKind(text);
+    return kind ? videoKey(kind) : '';
+  }
   var toolHtml = {};   // 같은 숙제 카드가 한 장 더 있을 때 복제할 모양
-  // 30편씩 하루에 한 편: 한국 시간 2026-12-10이 0번째(peppa-0·scishow-0), 날마다 다음 편, 30일마다 처음으로
+  // 30편씩 하루에 한 편: 한국 시간 2026-12-10이 0번째(peppa-0·scishow-0·tale-0), 날마다 다음 편, 30일마다 처음으로
   var VIDEO_EPOCH = Date.UTC(2026, 11, 10);
   var VIDEO_CYCLE = 30;
   function kstDayStart() {
@@ -1071,6 +1182,14 @@
       badge.setAttribute('aria-label', '요일별로 자동으로 들어오는 숙제');
       body.appendChild(badge);
     }
+    // 이번 주 트롤 영어는 이번 주 회차(001편 등)를 카드에 보여 줘요
+    if (isTrollTask(task.text)) {
+      var weekBadge = document.createElement('span');
+      weekBadge.className = 'week-badge';
+      weekBadge.textContent = '🎬 ' + trollWeek().label + '편';
+      weekBadge.setAttribute('aria-label', '이번 주 트롤 영어 ' + trollWeek().label + '편');
+      body.appendChild(weekBadge);
+    }
 
     var more = document.createElement('button');
     more.type = 'button';
@@ -1083,11 +1202,10 @@
     actions.className = 'actions';
     actions.hidden = true;
 
-    // 영어 듣기 카드면 카드 한 줄 전체를 쓰는 링크 줄을 붙여요
+    // 영어 듣기·전래동화 카드면 카드 한 줄 전체를 쓰는 링크 줄을 붙여요
     var toolRow = null;
-    var tk = toolKind(task.text);
-    if (tk) {
-      var vk = videoKey(tk);
+    var vk = toolKeyFor(task.text);
+    if (vk) {
       var link = takeToolLink(vk);
       if (!link && toolHtml[vk]) {
         var tmp = document.createElement('div');
@@ -1101,6 +1219,17 @@
         // 링크를 눌러도 카드 체크(완료)가 같이 눌리지 않게 해요
         toolRow.addEventListener('click', function (ev) { ev.stopPropagation(); });
       }
+    }
+
+    // 이번 주 트롤 영어는 링크 대신 피클 앱 안내 줄을 붙여요
+    var trollRow = null;
+    if (isTrollTask(task.text)) {
+      trollRow = document.createElement('div');
+      trollRow.className = 'troll-row';
+      var tnote = document.createElement('span');
+      tnote.className = 'troll-note';
+      tnote.textContent = '피클 앱 \'오늘의 트롤 영어\' 팀에서 열어 보세요';
+      trollRow.appendChild(tnote);
     }
 
     more.addEventListener('click', function (ev) {
@@ -1124,6 +1253,7 @@
     li.appendChild(body);
     li.appendChild(more);
     if (toolRow) li.appendChild(toolRow);
+    if (trollRow) li.appendChild(trollRow);
     li.appendChild(actions);
     fillMenu(actions, index);
     return li;
@@ -1187,7 +1317,7 @@
     var rest = dowNow() === 5 && state.cleared === 0 && todaySchedule().length === 0;
     if (rest) {
       $('emptyEmoji').textContent = '🎉';
-      $('emptyTitle').textContent = '금요일은 숙제 쉬는 날!';
+      $('emptyTitle').textContent = '금요일은 수학·국어 숙제 쉬는 날!';
       $('emptySub').innerHTML = '오늘은 자동으로 들어오는 숙제가 없어요.<br>하고 싶은 숙제가 있으면 위에서 추가하면 돼요.';
       return;
     }
@@ -1558,6 +1688,14 @@
 
       li.appendChild(top);
       li.appendChild(chips);
+      if (isTrollTask(item.text)) {
+        var tn = document.createElement('p');
+        tn.className = 'daily-note';
+        tn.textContent = trollReady()
+          ? '2026-12-14(월)부터 매주 월요일에 새 편 · 이번 주 ' + trollWeek().label + '편'
+          : '2026-12-14(월)부터 들어와요 · 첫 편은 001편이에요';
+        li.appendChild(tn);
+      }
       dailyListEl.appendChild(li);
     });
   }
@@ -1701,7 +1839,7 @@
     var n = todaySchedule().length;
     if (dow === 5 && n === 0) {
       el.className = 'today-note rest';
-      el.innerHTML = '오늘: <b>금요일</b> · 🎉 숙제 쉬는 날';
+      el.innerHTML = '오늘: <b>금요일</b> · 🎉 수학·국어 숙제 쉬는 날';
     } else if (n === 0) {
       el.className = 'today-note';
       el.innerHTML = '오늘: <b>' + DAY_NAMES[dow] + '</b> · 자동 숙제 없음';
