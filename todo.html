@@ -460,6 +460,11 @@
       <div class="quick-row" id="quickRow"></div>
     </div>
 
+    <!-- '수학숙제' 카드에 붙는 디지털 교구 바로가기 — 링크를 파일에 그대로 적어 두고, 카드가 그려질 때 그 자리로 옮겨요 -->
+    <div id="mathToolTpl" hidden>
+      <a class="tool-link" href="https://www.toctocmath.kr/toctoc-tool" target="_blank" rel="noopener noreferrer">🧮 디지털 교구 바로가기 →</a>
+    </div>
+
     <ul class="list" id="list" aria-label="오늘의 숙제 목록"></ul>
 
     <div class="empty" id="empty" hidden>
@@ -789,6 +794,26 @@
 
   // 이름에 '수학숙제'가 들어간 숙제(예: '수학숙제', '수학숙제 2장')에 디지털 교구 바로가기를 붙여요.
   function isMathHomework(text) { return normName(text).indexOf('수학숙제') >= 0; }
+  function stopToolClick(ev) { ev.stopPropagation(); }
+  // 파일에 적어 둔 디지털 교구 링크를 카드 자리로 가져와요. (이미 카드에 붙어 있으면 그 복제본)
+  function takeMathToolLink() {
+    var holder = $('mathToolTpl');
+    if (!holder) return null;
+    var waiting = holder.querySelector('.tool-link');
+    if (waiting) return waiting;
+    var inList = listEl.querySelector('.tool-link');
+    return inList ? inList.cloneNode(true) : null;
+  }
+  // 카드를 다시 그리거나 지우기 전에 링크를 제자리(#mathToolTpl)로 돌려놓아요. (복제본은 정리)
+  function reclaimMathTool(scope) {
+    var holder = $('mathToolTpl');
+    if (!holder) return;
+    var links = (scope || listEl).querySelectorAll('.tool-link');
+    for (var i = 0; i < links.length; i++) {
+      if (!holder.querySelector('.tool-link')) holder.appendChild(links[i]);
+      else if (links[i].parentNode) links[i].parentNode.removeChild(links[i]);
+    }
+  }
 
   function dowNow() { return new Date().getDay(); }
 
@@ -893,6 +918,7 @@
 
   /* ---------- 그리기 ---------- */
   function render() {
+    reclaimMathTool();
     listEl.innerHTML = '';
     state.tasks.forEach(function (task, i) { listEl.appendChild(buildCard(task, i)); });
     updateCounts();
@@ -939,20 +965,18 @@
       body.appendChild(badge);
     }
     // '수학숙제'는 제목 바로 아래에 디지털 교구(똑똑! 수학탐험대) 바로가기를 붙여요.
+    //  · 링크는 HTML(#mathToolTpl)에 적어 둔 것을 카드 자리로 옮겨 와요.
     //  · 카드의 완료 체크가 같이 눌리지 않게 클릭이 위로 번지지 않게 막고, 새 창에서 열어요.
     if (isMathHomework(task.text)) {
-      var toolRow = document.createElement('div');
-      toolRow.className = 'tool-row';
-      var toolLink = document.createElement('a');
-      toolLink.className = 'tool-link';
-      toolLink.href = MATH_TOOL_URL;
-      toolLink.target = '_blank';
-      toolLink.rel = 'noopener noreferrer';
-      toolLink.textContent = '🧮 디지털 교구 바로가기 →';
-      toolLink.setAttribute('aria-label', '똑똑 수학탐험대 디지털 교구 바로가기 (새 창에서 열려요)');
-      toolLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
-      toolRow.appendChild(toolLink);
-      body.appendChild(toolRow);
+      var toolLink = takeMathToolLink();
+      if (toolLink) {
+        toolLink.addEventListener('click', stopToolClick);
+        toolLink.setAttribute('aria-label', '똑똑 수학탐험대 디지털 교구 바로가기 (새 창에서 열려요)');
+        var toolRow = document.createElement('div');
+        toolRow.className = 'tool-row';
+        toolRow.appendChild(toolLink);
+        body.appendChild(toolRow);
+      }
     }
 
     var more = document.createElement('button');
@@ -1170,6 +1194,7 @@
       });
     });
     setTimeout(function () {
+      reclaimMathTool(li);
       if (li.parentNode) li.remove();
       updateEmpty();
       clearBtn.hidden = state.tasks.length === 0;
@@ -1237,6 +1262,7 @@
       });
     });
     setTimeout(function () {
+      reclaimMathTool(li);
       if (li.parentNode) li.remove();
       updateEmpty();
       clearBtn.hidden = state.tasks.length === 0;
@@ -1251,6 +1277,7 @@
     if (li.classList.contains('editing')) return;
     var idx = indexOf(li.dataset.id);
     if (idx < 0) return;
+    reclaimMathTool(li);
     var task = state.tasks[idx];
     li.classList.add('editing');
 
