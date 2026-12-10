@@ -4,6 +4,11 @@
   · 사용법: 파일을 브라우저(사파리·크롬)로 열고, 아이폰/아이패드는 '홈 화면에 추가'하면 앱처럼 쓸 수 있어요.
   · 시간·타이머·목표 시각은 없어요. 숙제만 크게 보이고, 다 하면 체크해서 목록에서 사라져요.
   · 체크하면 가볍게 팝 애니메이션·작은 종소리와 함께 사라지고, 3.5초 동안 '되돌리기'가 떠요(잘못 눌렀을 때).
+  · 잘못 눌렀을 때를 위해 화면 아래에 '↩️ 방금 끝낸 거 되돌리기'가 늘 남아 있어요.
+    옆의 '오늘 끝낸 N ▾'을 누르면 오늘 끝낸 숙제를 하나씩 골라 되돌릴 수 있고,
+    '오늘 숙제 모두 끝!' 화면에서도 같은 버튼이 보여요.
+    되돌린 숙제는 원래 자리로 돌아오고, 오늘 끝낸 개수도 하나 줄어요.
+    (끝낸 기록은 이 브라우저에 저장돼서 새로고침해도 남아요)
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
     (월~목: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 전래동화 듣기·이번 주 트롤 영어 / 금·토·일: 페파피그 듣기·사이쇼키즈 듣기)
@@ -285,6 +290,15 @@
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .empty .title{margin:0;font-size:1.2rem;font-weight:900;letter-spacing:-.02em}
   .empty .sub{margin:7px 0 0;font-size:.9rem;font-weight:700;color:var(--ink-soft);line-height:1.5}
+  .empty-undo{
+    margin-top:15px;min-height:46px;padding:0 18px;border-radius:14px;
+    border:1px solid #cdeee0;background:#f2fbf7;color:#12805b;
+    font-size:.9rem;font-weight:900;letter-spacing:-.01em;
+    cursor:pointer;touch-action:manipulation;box-shadow:var(--shadow-soft);
+    transition:background .15s,transform .12s;
+  }
+  .empty-undo:hover{background:#e9fbf3}
+  .empty-undo:active{transform:scale(.97)}
 
   /* ---------- 아래 ---------- */
   footer{margin-top:18px;text-align:center;padding-bottom:8px}
@@ -299,7 +313,7 @@
 
   /* ---------- 되돌리기 토스트 ---------- */
   .toast{
-    position:fixed;left:50%;bottom:calc(18px + var(--safe-b));z-index:70;
+    position:fixed;left:50%;bottom:calc(18px + var(--undo-h,0px) + var(--safe-b));z-index:70;
     display:flex;align-items:center;gap:10px;
     padding:9px 9px 9px 16px;border-radius:99px;
     background:rgba(34,49,78,.95);color:#fff;
@@ -321,6 +335,76 @@
   }
   .toast .t-undo:hover{background:rgba(255,255,255,.26)}
   .toast .t-undo:active{transform:scale(.95)}
+
+  /* ---------- 오늘 끝낸 숙제 되돌리기 (화면 아래 고정) ---------- */
+  body.has-undo{padding-bottom:calc(26px + var(--undo-h,66px) + var(--safe-b))}
+  .undo-dock{
+    position:fixed;left:50%;bottom:calc(10px + var(--safe-b));z-index:60;
+    width:calc(100% - 24px);max-width:620px;transform:translateX(-50%);
+  }
+  .undo-bar{
+    display:flex;align-items:center;gap:7px;padding:6px;border-radius:18px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid #e2ebf7;
+    box-shadow:0 10px 26px rgba(46,72,120,.14), 0 2px 6px rgba(46,72,120,.06);
+  }
+  .undo-main{
+    flex:1 1 auto;min-width:0;height:44px;padding:0 10px;border-radius:13px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border:1px solid #cdeee0;background:#f2fbf7;color:#12805b;
+    font-size:.86rem;font-weight:900;letter-spacing:-.01em;line-height:1.2;
+    white-space:nowrap;cursor:pointer;touch-action:manipulation;
+    transition:background .15s,transform .12s;
+  }
+  .undo-main:hover{background:#e9fbf3}
+  .undo-main:active{transform:scale(.97)}
+  .undo-toggle{
+    flex:none;height:44px;padding:0 11px;border:0;border-radius:13px;background:transparent;
+    display:inline-flex;align-items:center;gap:4px;
+    color:#6b7a95;font-size:.78rem;font-weight:900;letter-spacing:-.01em;white-space:nowrap;
+    cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s,transform .12s;
+  }
+  .undo-toggle b{font-size:.84rem;font-weight:900;color:inherit;font-variant-numeric:tabular-nums}
+  .undo-toggle:hover{background:#f4f8ff;color:#2c5fd0}
+  .undo-toggle:active{transform:scale(.97)}
+  .undo-toggle .chev{display:inline-block;font-size:.7rem;transition:transform .18s}
+  .undo-toggle.open{background:#eef4ff;color:#2c5fd0}
+  .undo-toggle.open .chev{transform:rotate(180deg)}
+  .undo-panel{
+    margin-bottom:8px;padding:9px 12px 5px;border-radius:18px;
+    background:#fff;border:1px solid #e6ecf6;
+    box-shadow:0 14px 34px rgba(30,48,80,.18);
+    max-height:min(50vh,340px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    animation:undoUp .2s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes undoUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .undo-panel-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin:0 2px 4px;padding-bottom:6px;border-bottom:1px solid #eef3fb;
+    font-size:.78rem;font-weight:900;color:var(--ink-soft);letter-spacing:-.01em;
+  }
+  .undo-panel-head b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .undo-list{list-style:none;margin:0;padding:0}
+  .undo-row{display:flex;align-items:center;gap:7px;padding:7px 2px;border-bottom:1px dashed #eef3fb}
+  .undo-row:last-child{border-bottom:0}
+  .undo-row .ur-emoji{flex:none;width:22px;text-align:center;font-size:1.02rem;line-height:1}
+  .undo-row .ur-text{
+    flex:1 1 auto;min-width:0;font-size:.92rem;font-weight:800;letter-spacing:-.01em;line-height:1.35;
+    color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .undo-row .ur-badge{
+    flex:none;padding:1px 6px;border-radius:99px;background:#eef4ff;border:1px solid #dbe6fa;
+    color:#4a6cad;font-size:.62rem;font-weight:900;
+  }
+  .undo-row .ur-btn{
+    flex:none;min-height:38px;padding:0 12px;border-radius:11px;
+    border:1px solid #cdeee0;background:#f2fbf7;color:#12805b;
+    font-size:.8rem;font-weight:900;letter-spacing:-.01em;
+    cursor:pointer;touch-action:manipulation;transition:background .15s,transform .12s;
+  }
+  .undo-row .ur-btn:hover{background:#e9fbf3}
+  .undo-row .ur-btn:active{transform:scale(.95)}
 
   /* ---------- 매일 숙제 설정 시트 ---------- */
   .sheet{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
@@ -482,6 +566,7 @@
       <div class="big" id="emptyEmoji">📝</div>
       <p class="title" id="emptyTitle">아직 숙제가 없어요</p>
       <p class="sub" id="emptySub">위에 있는 <b>자주 하는 숙제</b>를 눌러도 되고, 직접 적어도 돼요.</p>
+      <button class="empty-undo" id="emptyUndo" type="button" hidden>↩️ 방금 끝낸 거 되돌리기</button>
     </div>
 
     <footer>
@@ -612,6 +697,17 @@
   <a class="tool-link tale" data-tool="tale-29" href="https://www.youtube.com/watch?v=7FbPBXQ8i3U" target="_blank" rel="noopener noreferrer" aria-label="오늘의 전래동화: 예쁜이와 버들이 (EBS 키즈, 유튜브, 새 창)"><span class="tl-k">📚 오늘의 전래동화</span><span class="tl-t">예쁜이와 버들이 →</span></a>
 </div>
 
+<div class="undo-dock" id="undoDock" hidden>
+  <div class="undo-panel" id="undoPanel" hidden>
+    <p class="undo-panel-head"><span>오늘 끝낸 숙제</span><b id="undoPanelCount">0개</b></p>
+    <ul class="undo-list" id="undoList"></ul>
+  </div>
+  <div class="undo-bar">
+    <button class="undo-main" id="undoMainBtn" type="button">↩️ 방금 끝낸 거 되돌리기</button>
+    <button class="undo-toggle" id="undoToggle" type="button" aria-expanded="false" aria-controls="undoPanel" aria-label="오늘 끝낸 숙제 목록 보기">오늘 끝낸 <b id="undoDockCount">0</b> <span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span class="t-msg" id="toastMsg">완료!</span>
   <button class="t-undo" id="toastUndo" type="button">되돌리기</button>
@@ -667,6 +763,7 @@
     { text: TROLL, days: ALL_DAYS.slice() }
   ];
   var TOAST_MS = 3500;
+  var DONE_MAX = 60;            // 오늘 끝낸 숙제 기록은 60개까지 보관해요
 
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $('list'), inputEl = $('taskInput'), emptyEl = $('empty'),
@@ -676,7 +773,11 @@
       clearBtn = $('clearAll'), soundBtn = $('soundBtn'), dailyBtn = $('dailyBtn'),
       sheetEl = $('dailySheet'), dailyListEl = $('dailyList'), dailyInputEl = $('dailyInput'),
       dailyAddFormEl = $('dailyAddForm'), dailyFillEl = $('dailyFill'),
-      toastEl = $('toast'), toastMsgEl = $('toastMsg'), toastUndoEl = $('toastUndo');
+      toastEl = $('toast'), toastMsgEl = $('toastMsg'), toastUndoEl = $('toastUndo'),
+      undoDockEl = $('undoDock'), undoPanelEl = $('undoPanel'), undoListEl = $('undoList'),
+      undoMainEl = $('undoMainBtn'), undoToggleEl = $('undoToggle'),
+      undoDockCountEl = $('undoDockCount'), undoPanelCountEl = $('undoPanelCount'),
+      emptyUndoEl = $('emptyUndo');
 
   /* ---------- 저장 ---------- */
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
@@ -710,6 +811,7 @@
     s.tasks = migrateLegacyTasks(s.tasks, oldV);
     s.cleared = Number(s.cleared) || 0;
     s.clearedDate = s.clearedDate || '';
+    s.done = normalizeDone(s.done);
     s.sound = s.sound !== false;
     s.dailyItems = normalizeSchedule(s, oldV);
     // v7: 요일표에서 빠진 'Connect 1'은 오늘 목록에서도 바로 사라져요(새로고침하면 없음).
@@ -757,8 +859,28 @@
       });
     }
     s.lastDailySeedDate = typeof s.lastDailySeedDate === 'string' ? s.lastDailySeedDate : '';
-    if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); }
+    if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); s.done = []; }
     return s;
+  }
+
+  // 오늘 끝낸 숙제 기록(되돌리기용): { id, taskId, text, emoji, daily, index, at }
+  //  · index는 그 숙제가 있던 원래 자리예요. 되돌리면 그 자리로 돌아가요.
+  function normalizeDone(raw) {
+    if (!Array.isArray(raw)) return [];
+    var out = [];
+    raw.forEach(function (d) {
+      if (!d || typeof d.text !== 'string' || !d.text.trim()) return;
+      out.push({
+        id: typeof d.id === 'string' && d.id ? d.id : uid(),
+        taskId: typeof d.taskId === 'string' ? d.taskId : '',
+        text: String(d.text).slice(0, 80),
+        emoji: typeof d.emoji === 'string' ? d.emoji : '',
+        daily: !!d.daily,
+        index: Math.max(0, Math.floor(Number(d.index) || 0)),
+        at: Number(d.at) || 0
+      });
+    });
+    return out.slice(-DONE_MAX);
   }
 
   /* ---------- 요일표 저장값 다듬기 ---------- */
@@ -1156,6 +1278,7 @@
     clearBtn.hidden = state.tasks.length === 0;
     syncQuick();
     updateTodayNote();
+    syncUndoDock();
   }
 
   function buildCard(task, index) {
@@ -1319,14 +1442,16 @@
       $('emptyEmoji').textContent = '🎉';
       $('emptyTitle').textContent = '금요일은 수학·국어 숙제 쉬는 날!';
       $('emptySub').innerHTML = '오늘은 자동으로 들어오는 숙제가 없어요.<br>하고 싶은 숙제가 있으면 위에서 추가하면 돼요.';
+      emptyUndoEl.hidden = true;
       return;
     }
-    var finished = state.cleared > 0;
+    var finished = state.cleared > 0 || state.done.length > 0;
     $('emptyEmoji').textContent = finished ? '🎉' : '📝';
     $('emptyTitle').textContent = finished ? '오늘 숙제 모두 끝!' : '아직 숙제가 없어요';
     $('emptySub').innerHTML = finished
       ? '푹 쉬어도 돼요! 오늘 ' + state.cleared + '개 끝냈어요.'
       : '위에 있는 <b>자주 하는 숙제</b>를 눌러도 되고, 직접 적어도 돼요.';
+    emptyUndoEl.hidden = !(finished && state.done.length > 0);
   }
 
   /* ---------- 추가 ---------- */
@@ -1409,8 +1534,16 @@
     var task = state.tasks.splice(idx, 1)[0];
     state.cleared += 1;
     state.clearedDate = todayStr();
-    lastAction = { kind: 'done', task: task, index: idx };
+    // 되돌리기용 기록을 남겨요 (토스트가 사라져도 화면 아래 버튼으로 되돌릴 수 있게)
+    var entry = {
+      id: uid(), taskId: task.id, text: task.text, emoji: task.emoji || '',
+      daily: !!task.daily, index: idx, at: Date.now()
+    };
+    state.done.push(entry);
+    if (state.done.length > DONE_MAX) state.done = state.done.slice(-DONE_MAX);
+    lastAction = { kind: 'done', doneId: entry.id, task: task, index: idx };
     save();
+    closeUndoPanel();
 
     li.classList.add('leaving');
     var mark = li.querySelector('.check .mark');
@@ -1423,6 +1556,7 @@
     restartAnim(doneChipEl);
     restartAnim(leftChipEl);
     syncQuick();
+    syncUndoDock();
     showToast('완료!', undoLast);
   }
 
@@ -1476,16 +1610,159 @@
     if (!lastAction) return;
     var a = lastAction;
     lastAction = null;
-    var at = Math.max(0, Math.min(a.index, state.tasks.length));
-    state.tasks.splice(at, 0, a.task);
-    if (a.kind === 'done' && state.cleared > 0) {
+    if (a.kind === 'done') {
+      if (a.doneId && undoDone(a.doneId)) return;
+      // 예전 방식으로 완료된 기록만 직접 되돌려요 (같은 숙제가 이미 있으면 넣지 않아요)
+      if (a.task && !findDuplicate(a.task.text)) restoreTask(a.task, a.index, true);
+      return;
+    }
+    restoreTask(a.task, a.index, false);
+  }
+
+  // 숙제를 원래 자리로 되돌려요 (완료·지우기 토스트의 되돌리기가 같이 써요)
+  function restoreTask(task, index, counts) {
+    if (!task) return;
+    var at = Math.max(0, Math.min(Number(index) || 0, state.tasks.length));
+    state.tasks.splice(at, 0, task);
+    if (counts && state.cleared > 0) {
       state.cleared -= 1;
       state.clearedDate = todayStr();
     }
     save();
     render();
-    flashTask(a.task.id);
+    flashTask(task.id);
   }
+
+  /* ---------- 오늘 끝낸 숙제 되돌리기 ---------- */
+  // 끝낸 기록에서 하나를 빼고, 그 숙제를 오늘 목록 원래 자리로 돌려놓아요.
+  //  · 자동(🔁) 숙제는 daily 표시까지 그대로 살려서 다음 그 요일에도 정상으로 돌아와요.
+  //  · 오늘 끝낸 개수(cleared)도 하나 줄고, 기록은 저장돼서 새로고침해도 남아요.
+  function undoDone(id) {
+    var i = -1;
+    for (var k = 0; k < state.done.length; k++) {
+      if (state.done[k].id === id) { i = k; break; }
+    }
+    if (i < 0) return false;
+    var d = state.done.splice(i, 1)[0];
+    if (state.cleared > 0) state.cleared -= 1;
+    state.clearedDate = todayStr();
+    if (lastAction && lastAction.kind === 'done' && lastAction.doneId === d.id) lastAction = null;
+    // 같은 숙제가 이미 오늘 목록에 있으면(다시 적어 넣은 경우) 중복으로 넣지 않아요
+    var dup = findDuplicate(d.text);
+    if (dup) {
+      save();
+      render();
+      flashTask(dup.id);
+      return true;
+    }
+    var task = { id: d.taskId || uid(), text: d.text, emoji: d.emoji || '', daily: !!d.daily };
+    var at = Math.max(0, Math.min(d.index, state.tasks.length));
+    state.tasks.splice(at, 0, task);
+    save();
+    render();
+    flashTask(task.id);
+    return true;
+  }
+
+  function syncUndoDock() {
+    var n = state.done.length;
+    if (!n) {
+      undoDockEl.hidden = true;
+      closeUndoPanel();
+      document.body.classList.remove('has-undo');
+      document.body.style.removeProperty('--undo-h');
+      return;
+    }
+    undoDockCountEl.textContent = n;
+    undoPanelCountEl.textContent = n + '개';
+    undoDockEl.hidden = false;
+    document.body.classList.add('has-undo');
+    if (!undoPanelEl.hidden) renderUndoList();
+    syncUndoHeight();
+  }
+
+  // 화면 아래 바(패널을 열면 그 높이까지)를 재서 본문 아래·토스트 위치를 비켜 줘요
+  function syncUndoHeight() {
+    if (undoDockEl.hidden) {
+      document.body.style.removeProperty('--undo-h');
+      return;
+    }
+    var h = undoDockEl.offsetHeight;
+    document.body.style.setProperty('--undo-h', h + 'px');
+  }
+
+  function renderUndoList() {
+    undoListEl.innerHTML = '';
+    for (var i = state.done.length - 1; i >= 0; i--) {
+      (function (d) {
+        var li = document.createElement('li');
+        li.className = 'undo-row';
+        li.dataset.id = d.id;
+        var em = document.createElement('span');
+        em.className = 'ur-emoji';
+        em.setAttribute('aria-hidden', 'true');
+        em.textContent = d.emoji || '✓';
+        var tx = document.createElement('span');
+        tx.className = 'ur-text';
+        tx.textContent = d.text;
+        li.appendChild(em);
+        li.appendChild(tx);
+        if (d.daily) {
+          var b = document.createElement('span');
+          b.className = 'ur-badge';
+          b.textContent = '🔁';
+          b.setAttribute('aria-label', '요일별 자동 숙제');
+          li.appendChild(b);
+        }
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ur-btn';
+        btn.textContent = '되돌리기';
+        btn.setAttribute('aria-label', d.text + ' 되돌리기');
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          undoDone(d.id);
+        });
+        li.appendChild(btn);
+        undoListEl.appendChild(li);
+      })(state.done[i]);
+    }
+  }
+
+  function openUndoPanel() {
+    if (!state.done.length) return;
+    renderUndoList();
+    undoPanelEl.hidden = false;
+    undoToggleEl.classList.add('open');
+    undoToggleEl.setAttribute('aria-expanded', 'true');
+    syncUndoHeight();
+  }
+
+  function closeUndoPanel() {
+    if (!undoPanelEl || undoPanelEl.hidden) return;
+    undoPanelEl.hidden = true;
+    undoToggleEl.classList.remove('open');
+    undoToggleEl.setAttribute('aria-expanded', 'false');
+    syncUndoHeight();
+  }
+
+  function undoMostRecent() {
+    if (!state.done.length) return;
+    undoDone(state.done[state.done.length - 1].id);
+  }
+
+  undoMainEl.addEventListener('click', undoMostRecent);
+  emptyUndoEl.addEventListener('click', undoMostRecent);
+  undoToggleEl.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    if (undoPanelEl.hidden) openUndoPanel();
+    else closeUndoPanel();
+  });
+  document.addEventListener('click', function (ev) {
+    if (undoPanelEl.hidden) return;
+    if (undoDockEl.contains(ev.target)) return;
+    closeUndoPanel();
+  });
 
   /* ---------- 지우기 ---------- */
   function deleteTask(li) {
@@ -1807,7 +2084,9 @@
   $('dailyClose').addEventListener('click', closeSheet);
   $('dailyBackdrop').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && !sheetEl.hidden) closeSheet();
+    if (ev.key !== 'Escape') return;
+    if (!undoPanelEl.hidden) { closeUndoPanel(); return; }
+    if (!sheetEl.hidden) closeSheet();
   });
 
   /* ---------- 소리 켜기/끄기 ---------- */
@@ -1859,6 +2138,7 @@
     if (state.clearedDate !== today) {
       state.cleared = 0;
       state.clearedDate = today;
+      state.done = [];
       save();
       redraw = true;
     }
@@ -1891,6 +2171,8 @@
   setInterval(checkRollover, 60 * 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checkRollover(); });
   window.addEventListener('focus', checkRollover);
+  window.addEventListener('resize', syncUndoHeight);
+  window.addEventListener('orientationchange', syncUndoHeight);
 
   window.addEventListener('storage', function (e) {
     if (e.key !== KEY) return;
