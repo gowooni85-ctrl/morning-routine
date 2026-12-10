@@ -1228,7 +1228,7 @@
       trollRow.className = 'troll-row';
       var tnote = document.createElement('span');
       tnote.className = 'troll-note';
-      tnote.textContent = '피클 앱 \'오늘의 트롤 영어\' 팀에서 열어 보세요';
+      tnote.textContent = '피클 앱 \'오늘의 트롤 영어\' 탭에서 열어 보세요';
       trollRow.appendChild(tnote);
     }
 
@@ -1692,8 +1692,8 @@
         var tn = document.createElement('p');
         tn.className = 'daily-note';
         tn.textContent = trollReady()
-          ? '2026-12-14(월)부터 매주 월요일에 새 편 · 이번 주 ' + trollWeek().label + '편'
-          : '2026-12-14(월)부터 들어와요 · 첫 편은 001편이에요';
+          ? '매주 월요일에 새 편이 돼요 · 이번 주 ' + trollWeek().label + '편'
+          : '12월 14일(월)부터 들어와요 · 첫 편은 001편이에요';
         li.appendChild(tn);
       }
       dailyListEl.appendChild(li);
