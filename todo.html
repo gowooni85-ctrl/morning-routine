@@ -7,7 +7,9 @@
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
     (금요일 빼고 매일: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 페파피그 듣기·사이쇼키즈 듣기)
-    영어 듣기 두 개는 카드 아래에 유튜브 바로가기 링크가 붙어요.
+    영어 듣기 두 개는 카드 아래에 그날 볼 유튜브 영상 링크가 붙어요.
+    영상은 페파피그 30편·사이쇼키즈 30편을 2026-12-10(1번째 편)부터 하루에 한 편씩,
+    30일마다 처음 편으로 돌아가며 보여 줘요.
     예전 저장값의 '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바뀌고,
     '국어 읽기'는 오늘 목록에 한 번 들어가요. '영어 스펠링'·'화상영어'·'Connect 1'은 이제 하지 않아서
     예전 판이 자동으로 넣어 둔 것만 한 번 빼고, 직접 넣은 다른 숙제·끝낸 개수·기록은 그대로 둬요.
@@ -216,13 +218,14 @@
     margin:1px 0 0 65px;            /* 체크 54px + 칸 간격 11px 만큼 들여쓰기 */
   }
   .task .tool-link{
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    width:100%;min-height:38px;padding:9px 12px;border-radius:12px;
-    font-size:.88rem;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+    display:block;width:100%;min-height:38px;padding:8px 12px 9px;border-radius:12px;
+    font-weight:800;letter-spacing:-.01em;line-height:1.3;
     text-decoration:none;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
     border:1px solid #f7d3e3;background:#fff3f8;color:#b03569;
     transition:transform .12s,background .15s;
   }
+  .task .tool-link .tl-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:0;opacity:.78}
+  .task .tool-link .tl-t{display:block;margin-top:2px;font-size:.95rem;line-height:1.25}
   .task .tool-link.scishow{border-color:#cdeee0;background:#eefaf5;color:#12805b}
   .task .tool-link:active{transform:scale(.985)}
   .task .tool-link:hover{filter:brightness(.985)}
@@ -493,10 +496,69 @@
   </div>
 </div>
 
-<!-- 영어 듣기 카드의 바로가기 링크 · 파일에 적어 둔 이 <a>를 카드가 그려질 때 그 자리로 옮겨 써요 -->
+<!-- 영어 듣기 카드의 바로가기 링크 · 파일에 적어 둔 이 <a>를 카드가 그려질 때 그 자리로 옮겨 써요.
+     페파피그 30편(peppa-0~29) · 사이쇼키즈 30편(scishow-0~29)을 2026-12-10부터 하루에 한 편씩 30일 순환해요. -->
 <div id="toolTpl" hidden>
-  <a class="tool-link peppa" data-tool="peppa" href="https://www.youtube.com/@PeppaPigOfficial" target="_blank" rel="noopener noreferrer" aria-label="페파피그 유튜브 채널 열기 (새 창)">📺 페파피그 보러 가기 →</a>
-  <a class="tool-link scishow" data-tool="scishow" href="https://www.youtube.com/@SciShowKids" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 유튜브 채널 열기 (새 창)">📺 사이쇼키즈 보러 가기 →</a>
+  <a class="tool-link peppa" data-tool="peppa-0" href="https://www.youtube.com/watch?v=_C4X8R_48n8" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Goes Swimming | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Going Swimming →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-1" href="https://www.youtube.com/watch?v=j41T3sw4GRs" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Mummy Pig's Perfect Day at the Shopping Mall | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Shopping Mall Day →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-2" href="https://www.youtube.com/watch?v=yc7cQz3U3Zk" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Goes to School Camp 🐷🏕 Peppa Pig Adventures (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">School Camp →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-3" href="https://www.youtube.com/watch?v=IGJw3NmkXE0" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Pedro's Cough and The Library 🤧📚 Peppa Pig Adventures | Peppa Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Pedro's Cough →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-4" href="https://www.youtube.com/watch?v=1-t_PSFyzXs" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa's Camper Van Holiday! 🐷🚚 Peppa Pig Adventures | Peppa Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">The Camper Van →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-5" href="https://www.youtube.com/watch?v=-IEXEn-T6PM" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa's Perfect Day 🐷🍞 Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Peppa's Perfect Day →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-6" href="https://www.youtube.com/watch?v=F5MGoX1Atnc" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig at the Hospital | Peppa Pig Boo Boo Moments (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">At the Hospital →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-7" href="https://www.youtube.com/watch?v=qHesJYLmMHw" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Train Day Special with Peppa Pig | (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Train Day →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-8" href="https://www.youtube.com/watch?v=eGb3Edtrm1s" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Makes Music Instrument with Marbles | Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Marbles Music →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-9" href="https://www.youtube.com/watch?v=Z6-nBWC8PBo" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Kylie Kangaroo Visits Peppa Pig 🇦🇺 Peppa Pig Australia Special | Family Kids Cartoon | Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Kylie Kangaroo →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-10" href="https://www.youtube.com/watch?v=rnAsh-0mWYA" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: 🎅 Peppa's Christmas Special - Santa is Here!| Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Santa is Here →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-11" href="https://www.youtube.com/watch?v=O1BUdQBcLRE" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Christmas Holidays Fun with Peppa Pig | Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Christmas Fun →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-12" href="https://www.youtube.com/watch?v=gdoshiybDNI" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa's Teacher Mr Bull | Family Kids Cartoon | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Teacher Mr Bull →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-13" href="https://www.youtube.com/watch?v=RafDio654Ws" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig's New Tree House | Family Kids Cartoon | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">The New Tree House →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-14" href="https://www.youtube.com/watch?v=fEV8_wx4iBE" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: ♨️ Peppa Pig's Puddling Pool | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Puddling Pool →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-15" href="https://www.youtube.com/watch?v=Egx3X4925n0" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Bedtime Story with Peppa Pig (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Bedtime Story →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-16" href="https://www.youtube.com/watch?v=Z3BJHrAL6Fo" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig at the Dentist | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">At the Dentist →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-17" href="https://www.youtube.com/watch?v=PXsPu1uWBng" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: 🎁 Peppa Pig's Horsey Twinkle Toes Present | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Horsey Twinkle Toes →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-18" href="https://www.youtube.com/watch?v=BZWUsQKbWTE" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Glitter Party at Peppa Pig's Playgroup | Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Glitter Party →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-19" href="https://www.youtube.com/watch?v=coCjHVx8hFM" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Loves Smelly Cheese | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Smelly Cheese →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-20" href="https://www.youtube.com/watch?v=l3rf2xe34yM" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Finding a Trolley at the Beach with Peppa Pig | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Trolley at the Beach →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-21" href="https://www.youtube.com/watch?v=HaalK-pepZE" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig and George Drive Real Diggers | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Real Diggers →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-22" href="https://www.youtube.com/watch?v=KnI9DMBE9nc" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Stories at the Police Station - Lost Dinosaur | Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Lost Dinosaur →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-23" href="https://www.youtube.com/watch?v=zInOCMSCKLI" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Official Channel | Peppa Pig at the Christmas Market (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Christmas Market →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-24" href="https://www.youtube.com/watch?v=XM-ZOpwuPe0" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: George Learns How to Scooter from Peppa Pig| Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">George's Scooter →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-25" href="https://www.youtube.com/watch?v=i2Vk5-om4dA" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig's Beach Holiday in Australia | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Beach in Australia →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-26" href="https://www.youtube.com/watch?v=oFjZ_RiMbrI" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Official Channel | Peppa Pig Learns How to Ride Bicycles Safely from Police Officer Panda (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Bicycle Safety →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-27" href="https://www.youtube.com/watch?v=maeAvp1-mL0" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Helps Out at Edmond Elephant's Birthday Party | Peppa Official Full Episodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Edmond's Birthday →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-28" href="https://www.youtube.com/watch?v=By21aLT3Qq0" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Travels Around the Whole World | Peppa Pig Official Minisodes | Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Around the World →</span></a>
+  <a class="tool-link peppa" data-tool="peppa-29" href="https://www.youtube.com/watch?v=PEl2TYVJbfo" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: 🇮🇹 Peppa Pig at the Holiday House 🇮🇹 | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Holiday House →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-0" href="https://www.youtube.com/watch?v=0jKoOUZ1GBM" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Every Kind of Volcano | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">화산은 몇 가지? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-1" href="https://www.youtube.com/watch?v=8qdYCpSW2eY" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Biggest Volcano Ever is in Space! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">우주에서 가장 큰 화산 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-2" href="https://www.youtube.com/watch?v=wfnsRi8Jgdw" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Great Elephant Toothpaste Experiment! | Summer Experiments | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">코끼리 치약 실험 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-3" href="https://www.youtube.com/watch?v=vD-ZwMjRDPU" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Water's Amazing Journey | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">물의 긴 여행 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-4" href="https://www.youtube.com/watch?v=f-FsMRCutlI" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Water Made the Grand Canyon! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">그랜드캐니언을 만든 물 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-5" href="https://www.youtube.com/watch?v=5Ssty1ejoek" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Where Can We Find Water?  | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">물은 어디에 있을까? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-6" href="https://www.youtube.com/watch?v=8ZT9Bt7VZDU" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: How Metamorphic Rocks Are Like Butterflies | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">나비 같은 변성암 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-7" href="https://www.youtube.com/watch?v=b5eGg3TxIKc" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Many Layers of Sedimentary Rocks | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">층층이 쌓인 퇴적암 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-8" href="https://www.youtube.com/watch?v=_ebd7k_lUAs" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Igneous Rocks Used to Be Liquid! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">불에서 태어난 화성암 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-9" href="https://www.youtube.com/watch?v=taOokuzR2EI" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Think Like an Engineer: The BEST Solution! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">엔지니어처럼: 좋은 답 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-10" href="https://www.youtube.com/watch?v=M6t26J-Bbkg" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Think Like an Engineer: Let's Design a Solution! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">엔지니어처럼: 문제 풀기 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-11" href="https://www.youtube.com/watch?v=KaWCDihlK5Y" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What Was the Big Bang and Other Space Questions Answered! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">우주 탄생 이야기 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-12" href="https://www.youtube.com/watch?v=XB0Er2eZn54" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Telescopes in Space! | How We Study Space | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">우주 망원경 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-13" href="https://www.youtube.com/watch?v=U7yqx1hSqlw" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Let's Look at Constellations! | How We Study Space | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">별자리 찾아보기 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-14" href="https://www.youtube.com/watch?v=ujh-dtEvyIw" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Meet the Mars Rovers! | Let's Explore Mars! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">화성 탐사차 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-15" href="https://www.youtube.com/watch?v=0b3GcLE4Vlg" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What Is the Sun? (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">태양은 무엇일까? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-16" href="https://www.youtube.com/watch?v=5l4w9HhRIrY" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Get to Know a Dinosaur! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">공룡을 만나 보자 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-17" href="https://www.youtube.com/watch?v=oXwoy-Ce1ZE" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What Happened to the Dinosaurs? (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">공룡은 어디로 갔을까? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-18" href="https://www.youtube.com/watch?v=2rcS9JuFICY" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Very Long Time of the Dinosaurs! | History of Life! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">공룡이 살던 긴 시간 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-19" href="https://www.youtube.com/watch?v=GSmBYqmz4Y4" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Blue Whales: The Biggest Animal EVER! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">가장 큰 대왕고래 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-20" href="https://www.youtube.com/watch?v=XyDNTfmFmJw" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Outrageous Octopus! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">신기한 문어 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-21" href="https://www.youtube.com/watch?v=74Z0HtrTgJM" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What's Inside a Camel's Hump? (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">낙타 혹 속엔 뭐가? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-22" href="https://www.youtube.com/watch?v=LIPsq4WXxV0" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What On Earth is a Platypus? | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">오리너구리는 무엇? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-23" href="https://www.youtube.com/watch?v=kRrDox31-wk" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Penguins, Birds That Fly in Water! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">물속을 나는 펭귄 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-24" href="https://www.youtube.com/watch?v=mzyIUsqd02s" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Antarctica: The Coldest Place on Earth! | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">남극, 가장 추운 곳 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-25" href="https://www.youtube.com/watch?v=xKubdY2mHXc" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What's a Hurricane? | Weather Science | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">허리케인이 뭐야? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-26" href="https://www.youtube.com/watch?v=BpBtRmTmbqQ" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: What is a Blizzard? | Winter Science | Weather Science | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">눈보라가 뭐야? →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-27" href="https://www.youtube.com/watch?v=6k8M6FzMBz4" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Rainiest Places on Earth | SciShow Kids (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">비가 제일 많은 곳 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-28" href="https://www.youtube.com/watch?v=KIug9Foou3s" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: The Color-Changing Celery Experiment! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">색이 변하는 셀러리 →</span></a>
+  <a class="tool-link scishow" data-tool="scishow-29" href="https://www.youtube.com/watch?v=nw8KaHglokQ" target="_blank" rel="noopener noreferrer" aria-label="사이쇼키즈 오늘의 영상: Let's Make Oobleck! (유튜브, 새 창)"><span class="tl-k">📺 오늘의 사이쇼키즈</span><span class="tl-t">오블렉 만들기 →</span></a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
@@ -515,7 +577,7 @@
     { emoji: '✏️', text: '받아쓰기' }
   ];
   var DAILY_MAX = 12;
-  var SCHEDULE_VERSION = 10;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기
+  var SCHEDULE_VERSION = 10;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 (카드 아래 링크는 채널 홈 → 매일 바뀌는 개별 영상 30편 순환으로 교체, 저장값 변화 없음)
   var SPELLING = '영어 스펠링';
   var LEGACY_QUIZ = '영어 스펠링 퀴즈';
   var OLD_UNITS = ['하상영어', '화성영어'];   // v6에서 '화상영어'로 이름을 고쳐요 (예전 저장값 자동 정리)
@@ -931,9 +993,21 @@
     return '';
   }
   var toolHtml = {};   // 같은 숙제 카드가 한 장 더 있을 때 복제할 모양
-  function takeToolLink(kind) {
+  // 30편씩 하루에 한 편: 한국 시간 2026-12-10이 0번째(peppa-0·scishow-0), 날마다 다음 편, 30일마다 처음으로
+  var VIDEO_EPOCH = Date.UTC(2026, 11, 10);
+  var VIDEO_CYCLE = 30;
+  function kstDayStart() {
+    var kst = new Date(Date.now() + 9 * 3600000);   // 한국 시간 벽시계
+    return Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+  }
+  function videoIndex() {
+    var idx = Math.floor((kstDayStart() - VIDEO_EPOCH) / 86400000) % VIDEO_CYCLE;
+    return idx < 0 ? idx + VIDEO_CYCLE : idx;
+  }
+  function videoKey(kind) { return kind + '-' + videoIndex(); }
+  function takeToolLink(key) {
     var tpl = $('toolTpl');
-    return tpl ? tpl.querySelector('a[data-tool="' + kind + '"]') : null;
+    return tpl ? tpl.querySelector('a[data-tool="' + key + '"]') : null;
   }
   // 목록을 다시 그리기 전에 링크를 보관함으로 되돌려요(고치기·지우기·완료를 거쳐도 링크가 살아남게)
   function reclaimToolLinks(root) {
@@ -1013,10 +1087,11 @@
     var toolRow = null;
     var tk = toolKind(task.text);
     if (tk) {
-      var link = takeToolLink(tk);
-      if (!link && toolHtml[tk]) {
+      var vk = videoKey(tk);
+      var link = takeToolLink(vk);
+      if (!link && toolHtml[vk]) {
         var tmp = document.createElement('div');
-        tmp.innerHTML = toolHtml[tk];
+        tmp.innerHTML = toolHtml[vk];
         link = tmp.firstChild;
       }
       if (link) {
@@ -1637,8 +1712,11 @@
   }
 
   /* ---------- 날짜가 바뀌면 오늘 끝낸 개수·요일별 숙제 다시 채우기 ---------- */
+  var lastVideoIndex = videoIndex();
   function checkRollover() {
     var redraw = false;
+    var vIdx = videoIndex();
+    if (vIdx !== lastVideoIndex) { lastVideoIndex = vIdx; redraw = true; }
     var today = todayStr();
     if (state.clearedDate !== today) {
       state.cleared = 0;
