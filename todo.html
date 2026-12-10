@@ -6,12 +6,13 @@
   · 체크하면 가볍게 팝 애니메이션·작은 종소리와 함께 사라지고, 3.5초 동안 '되돌리기'가 떠요(잘못 눌렀을 때).
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
-    (월~목: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 페파피그 듣기·사이쇼키즈 듣기·전래동화 듣기·이번 주 트롤 영어)
-    금·토·일은 수학·국어 숙제를 쉬고 영어 영상만 들어와요. '이번 주 트롤 영어'는 2026-12-14(월)부터
-    매주 월요일에 다음 편(001편 → 002편 …)으로 바뀌어요.
-    '국어 읽기' 카드 링크는 아직 없어요(읽기 페이지는 따로 만들어 두고 승인받은 뒤에 달아요).
+    (월~목: 수학숙제·눈높이 국어 5쪽·국어 읽기 / 매일: 전래동화 듣기·이번 주 트롤 영어 / 금·토·일: 페파피그 듣기·사이쇼키즈 듣기)
+    영어 영상 셋(페파피그·사이쇼키즈·전래동화)은 2026-12-11(금)부터, 트롤 영어는 2026-12-14(월)부터 들어와요.
+    영어 영상은 2026-12-11이 1번째 편이고, 트롤은 매주 월요일에 다음 편(001편 → 002편 …)으로 바뀌어요.
+    '국어 읽기' 카드 아래 '📖 오늘의 읽기 글 & 녹음하기'는 사파리에서 열리는 reading.html로 가요.
+    (화·수는 시, 월·목은 긴 글, 금·토·일은 지난 글을 다시 보여 줘요)
     영어 듣기·전래동화 카드는 그날 볼 유튜브 영상 링크가 붙어요.
-    영상은 페파피그 30편·사이쇼키즈 30편·EBS 전래동화 30편을 2026-12-10(1번째 편)부터 하루에 한 편씩,
+    영상은 페파피그 30편·사이쇼키즈 30편·EBS 전래동화 30편을 2026-12-11(1번째 편)부터 하루에 한 편씩,
     30일마다 처음 편으로 돌아가며 보여 줘요.
     예전 저장값의 '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바뀌고,
     '국어 읽기'는 오늘 목록에 한 번 들어가요. '영어 스펠링'·'화상영어'·'Connect 1'은 이제 하지 않아서
@@ -231,18 +232,12 @@
   .task .tool-link .tl-t{display:block;margin-top:2px;font-size:.95rem;line-height:1.25}
   .task .tool-link.scishow{border-color:#cdeee0;background:#eefaf5;color:#12805b}
   .task .tool-link.tale{border-color:#f2e2bb;background:#fff9ec;color:#8a6417}
+  .task .tool-link.reading{border-color:#d3e9c4;background:#f2fbe9;color:#3f7a34}
+  .task .tool-link.troll{border-color:#ecd39a;background:#fff6e2;color:#7d5a12}
   .task .tool-link:active{transform:scale(.985)}
   .task .tool-link:hover{filter:brightness(.985)}
 
   /* ---------- 이번 주 트롤 영어 ---------- */
-  .task .troll-row{
-    grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-    margin:2px 0 0 65px;
-  }
-  .troll-note{
-    font-size:.73rem;font-weight:800;color:#a08a5e;line-height:1.45;
-    background:#fffaf0;border:1px dashed #f0e0bd;border-radius:10px;padding:6px 10px;
-  }
   .body .week-badge{
     display:inline-flex;align-items:center;gap:3px;flex:none;
     padding:2px 8px;border-radius:99px;
@@ -513,15 +508,18 @@
       <button type="submit">추가</button>
     </form>
     <button class="daily-fill" id="dailyFill" type="button">지금 오늘 목록에 바로 채우기</button>
-    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학·국어 숙제는 월~목, 금·토·일은 영어 영상만 들어와요. 트롤 영어는 12월 14일(월)부터 매주 월요일에 새 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
+    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학·국어 숙제는 월~목, 페파피그·사이쇼키즈는 금·토·일, 전래동화는 매일 들어와요. 영어 영상 셋은 12월 11일(금)부터, 트롤 영어는 12월 14일(월)부터 매주 월요일에 새 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
   </div>
 </div>
 
 <!-- 카드 아래 바로가기 링크 · 파일에 적어 둔 이 <a>를 카드가 그려질 때 그 자리로 옮겨 써요.
-     페파피그 30편(peppa-0~29) · 사이쇼키즈 30편(scishow-0~29) · EBS 전래동화 30편(tale-0~29)을
-     2026-12-10부터 하루에 한 편씩 30일 순환해요. (전래동화는 EBS 키즈 [그림책 뿡뿡뿡] 재생목록에서
-     50편을 YouTube oEmbed로 확인한 뒤 30편을 골랐어요) -->
+     · 국어 읽기 → reading.html (사파리에서 열어 녹음까지)
+     · 페파피그 30편(peppa-0~29) · 사이쇼키즈 30편(scishow-0~29) · EBS 전래동화 30편(tale-0~29)을
+       2026-12-10부터 하루에 한 편씩 30일 순환해요. (전래동화는 EBS 키즈 [그림책 뿡뿡뿡] 재생목록에서
+       50편을 YouTube oEmbed로 확인한 뒤 30편을 골랐어요) -->
 <div id="toolTpl" hidden>
+  <a class="tool-link reading" data-tool="reading" href="https://gowooni85-ctrl.github.io/morning-routine/reading.html" target="_blank" rel="noopener noreferrer" aria-label="오늘의 읽기 글 &amp; 녹음하기 (새 창)"><span class="tl-k">📖 오늘의 읽기 글 &amp; 녹음하기</span><span class="tl-t">글 읽고 내 목소리 녹음해 보기 →</span></a>
+  <a class="tool-link troll" data-tool="troll" href="pickle://mini-app?id=684294f3-587f-41f7-acfc-8f99d71408f9" aria-label="오늘의 트롤 영어 열기 (피클 미니앱)"><span class="tl-k">🎬 피클 앱 미니앱</span><span class="tl-t">오늘의 트롤 영어 열기 →</span></a>
   <a class="tool-link peppa" data-tool="peppa-0" href="https://www.youtube.com/watch?v=_C4X8R_48n8" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Pig Goes Swimming | Peppa Pig Minisodes (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Going Swimming →</span></a>
   <a class="tool-link peppa" data-tool="peppa-1" href="https://www.youtube.com/watch?v=j41T3sw4GRs" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Mummy Pig's Perfect Day at the Shopping Mall | Peppa Pig Official Family Kids Cartoon (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">Shopping Mall Day →</span></a>
   <a class="tool-link peppa" data-tool="peppa-2" href="https://www.youtube.com/watch?v=yc7cQz3U3Zk" target="_blank" rel="noopener noreferrer" aria-label="페파피그 오늘의 영상: Peppa Goes to School Camp 🐷🏕 Peppa Pig Adventures (유튜브, 새 창)"><span class="tl-k">📺 오늘의 페파피그</span><span class="tl-t">School Camp →</span></a>
@@ -630,7 +628,7 @@
     { emoji: '✏️', text: '받아쓰기' }
   ];
   var DAILY_MAX = 12;
-  var SCHEDULE_VERSION = 11;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가(트롤은 2026-12-14(월)부터)
+  var SCHEDULE_VERSION = 12;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가 · 12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일, 영어 영상 셋은 2026-12-11(금)부터(그날이 1번째 편)
   var SPELLING = '영어 스펠링';
   var LEGACY_QUIZ = '영어 스펠링 퀴즈';
   var OLD_UNITS = ['하상영어', '화성영어'];   // v6에서 '화상영어'로 이름을 고쳐요 (예전 저장값 자동 정리)
@@ -644,6 +642,8 @@
   var TROLL = '이번 주 트롤 영어';   // v11: 매일 들어오되, 2026-12-14(월)부터 주 1편
   var TROLL_EPOCH = Date.UTC(2026, 11, 14);   // 2026-12-14(월) = 1주차(001편)
   var TROLL_CYCLE = 61;                        // 61주마다 처음 편으로 돌아가요
+  var VIDEO_START = Date.UTC(2026, 11, 11);    // 영어 영상 셋은 2026-12-11(금)부터 오늘 목록에 들어와요
+  var VIDEO_EPOCH = VIDEO_START;                // 그날이 1번째 편(index 0)
   var ALL_DAYS = [1, 2, 3, 4, 5, 6, 0];   // 월~일 매일 (금·토·일도)
   // 화면에는 월→일 순서로 보여요 (JS getDay(): 일=0, 월=1 … 토=6)
   var DAY_CHIPS = [
@@ -656,12 +656,13 @@
   //  v8: 이제 숙제는 이 셋뿐이었어요 — 수학숙제 · 눈높이 국어 5쪽 · 국어 읽기 (금요일은 숙제 쉬는 날)
   //  v10: 여기에 영어 듣기 두 개(페파피그·사이쇼키즈)를 매일로 더해요.
   //  v11: 수학·국어 셋은 월~목만, 영어 영상 셋(페파피그·사이쇼키즈·전래동화)과 트롤은 매일(금·토·일도).
+  //  v12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일 — 영어 영상 셋은 2026-12-11(금)부터.
   var CANON = [
     { text: '수학숙제', days: [1, 2, 3, 4] },
     { text: KOR, days: [1, 2, 3, 4] },
     { text: READING, days: [1, 2, 3, 4] },
-    { text: PEPPA, days: ALL_DAYS.slice() },
-    { text: SCISHOW, days: ALL_DAYS.slice() },
+    { text: PEPPA, days: [5, 6, 0] },
+    { text: SCISHOW, days: [5, 6, 0] },
     { text: TALE, days: ALL_DAYS.slice() },
     { text: TROLL, days: ALL_DAYS.slice() }
   ];
@@ -747,6 +748,13 @@
     //  · 오늘 하지 않는 자동 숙제(예: 금요일의 수학숙제)는 아래 요일표 정리에서 오늘 목록에서도 빠져요.
     if (oldV < 11) {
       s.tasks = addV11Tasks(s.tasks);
+    }
+    // v12: 영어 영상 셋(페파피그·사이쇼키즈·전래동화 듣기)은 2026-12-11(금)부터 오늘 목록에 들어와요.
+    //  · v11로 오늘(12/10)에 들어간 것은 오늘 목록에서만 빼고, 요일표에는 그대로 둬요(내일 다시 들어와요).
+    if (oldV < 12) {
+      s.tasks = s.tasks.filter(function (t) {
+        return !(t.daily && !!toolKind(t.text) && !videoReady());
+      });
     }
     s.lastDailySeedDate = typeof s.lastDailySeedDate === 'string' ? s.lastDailySeedDate : '';
     if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); }
@@ -848,7 +856,8 @@
   //  트롤 영어는 2026-12-14(월) 전에는 넣지 않아요(그 전에는 요일표에만 보여요).
   function addV11Tasks(tasks) {
     if (!tasks.length) return tasks;
-    var add = [TALE];
+    var add = [];
+    if (videoReady()) add.push(TALE);
     if (trollReady()) add.push(TROLL);
     add.forEach(function (text) {
       if (tasks.some(function (t) { return normName(t.text) === normName(text); })) return;
@@ -981,11 +990,13 @@
     return { idx: i, label: ('00' + (i + 1)).slice(-3) };
   }
   function trollReady() { return kstDayStart() >= TROLL_EPOCH; }
+  function videoReady() { return kstDayStart() >= VIDEO_START; }
   function isTrollTask(text) { return normName(text) === normName(TROLL); }
 
-  // 오늘 이 숙제가 들어오는지 (트롤 영어는 12/14(월) 전에는 들어오지 않아요)
+  // 오늘 이 숙제가 들어오는지 (트롤 영어는 12/14(월)부터, 영어 영상 셋은 12/11(금)부터)
   function itemActiveToday(it, dow) {
     if (isTrollTask(it.text) && !trollReady()) return false;
+    if (toolKind(it.text) && !videoReady()) return false;
     return it.days.indexOf(dow) >= 0;
   }
 
@@ -1098,14 +1109,15 @@
     if (k.indexOf('전래동화') >= 0) return 'tale';
     return '';
   }
-  // 카드 아래에 붙일 링크의 열쇠: 영어 듣기·전래동화는 그날 차례 영상, 국어 읽기는 따로 없음
+  // 카드 아래에 붙일 링크의 열쇠: 국어 읽기 → reading.html, 트롤 → 피클 미니앱, 영어 듣기·전래동화 → 그날 차례 영상
   function toolKeyFor(text) {
+    if (normName(text) === normName(READING)) return 'reading';
+    if (isTrollTask(text)) return 'troll';
     var kind = toolKind(text);
     return kind ? videoKey(kind) : '';
   }
   var toolHtml = {};   // 같은 숙제 카드가 한 장 더 있을 때 복제할 모양
-  // 30편씩 하루에 한 편: 한국 시간 2026-12-10이 0번째(peppa-0·scishow-0·tale-0), 날마다 다음 편, 30일마다 처음으로
-  var VIDEO_EPOCH = Date.UTC(2026, 11, 10);
+  // 30편씩 하루에 한 편: 한국 시간 2026-12-11이 0번째(peppa-0·scishow-0·tale-0), 날마다 다음 편, 30일마다 처음으로
   var VIDEO_CYCLE = 30;
   function kstDayStart() {
     var kst = new Date(Date.now() + 9 * 3600000);   // 한국 시간 벽시계
@@ -1221,17 +1233,6 @@
       }
     }
 
-    // 이번 주 트롤 영어는 링크 대신 피클 앱 안내 줄을 붙여요
-    var trollRow = null;
-    if (isTrollTask(task.text)) {
-      trollRow = document.createElement('div');
-      trollRow.className = 'troll-row';
-      var tnote = document.createElement('span');
-      tnote.className = 'troll-note';
-      tnote.textContent = '피클 앱 \'오늘의 트롤 영어\' 탭에서 열어 보세요';
-      trollRow.appendChild(tnote);
-    }
-
     more.addEventListener('click', function (ev) {
       ev.stopPropagation();
       var open = !actions.hidden;
@@ -1253,7 +1254,6 @@
     li.appendChild(body);
     li.appendChild(more);
     if (toolRow) li.appendChild(toolRow);
-    if (trollRow) li.appendChild(trollRow);
     li.appendChild(actions);
     fillMenu(actions, index);
     return li;
