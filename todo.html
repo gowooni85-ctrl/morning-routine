@@ -11,6 +11,8 @@
     '국어 읽기'는 오늘 목록에 한 번 들어가요. '영어 스펠링'·'화상영어'·'Connect 1'은 이제 하지 않아서
     예전 판이 자동으로 넣어 둔 것만 한 번 빼고, 직접 넣은 다른 숙제·끝낸 개수·기록은 그대로 둬요.
     상단 🔁 버튼에서 숙제마다 들어갈 요일을 보고·고치고·지울 수 있어요.
+  · '수학숙제' 카드에는 제목 바로 아래에 '🧮 디지털 교구 바로가기' 링크가 붙어요.
+    (똑똑! 수학탐험대 디지털 교구 https://www.toctocmath.kr/toctoc-tool — 새 창에서 열려요)
   · 외부 CDN·이미지·폰트 파일 없이 혼자서 동작해요.
 -->
 <html lang="ko">
@@ -209,6 +211,19 @@
     word-break:keep-all;overflow-wrap:anywhere;color:var(--ink);
   }
 
+  /* ---------- 디지털 교구 바로가기 (수학숙제 카드 제목 아래) ---------- */
+  .body .tool-row{flex:0 0 100%;display:flex;min-width:0;margin:1px 0 0}
+  .tool-link{
+    display:inline-flex;align-items:center;gap:4px;max-width:100%;
+    min-height:38px;padding:0 clamp(10px,3vw,14px);border-radius:99px;
+    background:#eafaf3;border:1px solid #cdeee0;color:#12805b;
+    font-size:clamp(.7rem,2.9vw,.8rem);font-weight:900;letter-spacing:-.01em;
+    line-height:1.2;white-space:nowrap;text-decoration:none;touch-action:manipulation;
+    transition:transform .12s,background .15s,border-color .15s,box-shadow .15s;
+  }
+  .tool-link:hover{background:#ddf6ea;border-color:#b8e6d3;box-shadow:0 2px 8px rgba(18,128,91,.10)}
+  .tool-link:active{transform:scale(.97)}
+
   .more{
     width:44px;height:44px;flex:none;border:0;border-radius:12px;background:transparent;
     color:#aab5c7;font-size:20px;font-weight:900;line-height:1;cursor:pointer;touch-action:manipulation;
@@ -393,6 +408,12 @@
     100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.85) rotate(var(--r))}
   }
 
+  /* 아주 좁은 화면(320~360px)에서는 '🔁 자동' 표시를 조금 줄여 제목·링크가 한 줄씩 깔끔하게 놓이게 해요 */
+  @media (max-width:360px){
+    .body{gap:6px}
+    .body .daily-badge{padding:2px 6px;font-size:.62rem}
+    .body .text{font-size:1.14rem}
+  }
   @media (min-width:460px){
     .counts{order:0;flex-basis:auto;margin-left:auto}
     .brand h1{font-size:1.16rem}
@@ -514,6 +535,8 @@
     { text: READING, days: [1, 2, 3, 4, 6, 0] }
   ];
   var TOAST_MS = 3500;
+  // '수학숙제' 카드에 붙이는 똑똑! 수학탐험대 디지털 교구 바로가기
+  var MATH_TOOL_URL = 'https://www.toctocmath.kr/toctoc-tool';
 
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $('list'), inputEl = $('taskInput'), emptyEl = $('empty'),
@@ -764,6 +787,9 @@
     return '🔁';
   }
 
+  // 이름에 '수학숙제'가 들어간 숙제(예: '수학숙제', '수학숙제 2장')에 디지털 교구 바로가기를 붙여요.
+  function isMathHomework(text) { return normName(text).indexOf('수학숙제') >= 0; }
+
   function dowNow() { return new Date().getDay(); }
 
   function dailyItemFor(text) {
@@ -911,6 +937,22 @@
       badge.textContent = '🔁 자동';
       badge.setAttribute('aria-label', '요일별로 자동으로 들어오는 숙제');
       body.appendChild(badge);
+    }
+    // '수학숙제'는 제목 바로 아래에 디지털 교구(똑똑! 수학탐험대) 바로가기를 붙여요.
+    //  · 카드의 완료 체크가 같이 눌리지 않게 클릭이 위로 번지지 않게 막고, 새 창에서 열어요.
+    if (isMathHomework(task.text)) {
+      var toolRow = document.createElement('div');
+      toolRow.className = 'tool-row';
+      var toolLink = document.createElement('a');
+      toolLink.className = 'tool-link';
+      toolLink.href = MATH_TOOL_URL;
+      toolLink.target = '_blank';
+      toolLink.rel = 'noopener noreferrer';
+      toolLink.textContent = '🧮 디지털 교구 바로가기 →';
+      toolLink.setAttribute('aria-label', '똑똑 수학탐험대 디지털 교구 바로가기 (새 창에서 열려요)');
+      toolLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      toolRow.appendChild(toolLink);
+      body.appendChild(toolRow);
     }
 
     var more = document.createElement('button');
