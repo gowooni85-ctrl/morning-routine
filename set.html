@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <!--
   세트 (SET) — 모양·색깔·개수·채우기 네 가지 속성으로 '세트'를 찾는 카드 게임
-  · 네 가지 놀이
+  · 세 가지 놀이
     ① 짝꿍 1장 찾기 — 카드 두 장과 세트가 되는 카드 한 장을 보기 4장에서 고르는 입문 퀴즈(10문제)
-    ② 9장 쉬운 판 — 3×3, 기본 네 가지 속성. 판에 세트가 늘 하나 이상 있게 카드를 놓아 줌
-    ③ 12장 판 — 4×3, 네 가지 속성. 세트가 없으면 '➕ 3장 더'
-    ④ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(5초 제한은 켜고 끌 수 있음)
-  · 네 가지 놀이 모두 기본이 네 가지 속성(모양·색깔·개수·채우기, 81장)이고, 위쪽 '3가지 / 4가지'로
-    세 가지 속성(채우기 빼기)으로 낮출 수 있습니다.
+    ② 12장 판 — 4×3, 세트가 없으면 '➕ 3장 더'
+    ③ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(5초 제한은 켜고 끌 수 있음)
+  · 세 놀이 모두 네 가지 속성(모양·색깔·개수·채우기, 81장)으로만 합니다.
+  · '몇 개 속성이 다른가'(1·2·3·4개 다름)가 한쪽에 쏠리지 않게, 1·2·3·4를 섞은 주머니에서 하나씩 꺼내
+    그 세트를 꼭 넣어 줍니다 — 짝꿍은 문제마다, 12장 판·대결은 판을 깔 때와 카드를 새로 채울 때.
   · 맞히면 왜 세트인지 한 줄로 알려 주고(모양 다 다름 · 색 다 빨강 …), 틀리면 어느 속성이
     어긋났는지 짧게 짚어 줍니다(색깔이 2개만 같아요!). 계산·정답을 대신 해 주지 않습니다.
   · 카드는 모두 페이지 안에서 그린 인라인 SVG. 외부 폰트·이미지·CDN 없이 혼자 동작합니다.
-  · 최고 기록은 이 브라우저의 localStorage(set_best_3attr·set_best_4attr·set_best_9_3attr·set_best_9_4attr·
-    set_best_pair3·set_best_pair4)에 저장하고, 마지막에 고른 놀이와 속성 수는 set_prefs_v2 에 저장합니다.
-    서버로 보내지 않습니다.
+  · 최고 기록은 이 브라우저의 localStorage(set_best_4attr·set_best_pair4)에 저장하고,
+    마지막에 고른 놀이·5초 설정·1·2·3·4 주머니는 set_prefs_v3 에 저장합니다. 서버로 보내지 않습니다.
 -->
 <html lang="ko" data-wide>
 <head>
@@ -105,12 +104,6 @@
   .stat.sc1{border-color:#cbe7dd;background:var(--b-soft);color:#2c7365}
   .stat.sc0 b{color:#8f3826}
   .stat.sc1 b{color:#1f6455}
-  .attrs{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line)}
-  .attrs button{
-    border:0;background:transparent;border-radius:999px;height:23px;
-    padding:0 9px;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap;letter-spacing:-.02em;
-  }
-  .attrs button.on{background:var(--ink);color:#fff}
 
   /* ---------- 판 ---------- */
   .stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px;position:relative}
@@ -360,16 +353,20 @@ var ASHORT = {s:'모양', c:'색', n:'개수', f:'채우기'};
 var PART = {s:'이', c:'이', n:'가', f:'가'};
 
 var CARD_RATIO = 0.7;          /* 카드 가로 / 세로 */
-var PREF_KEY = 'set_prefs_v2';
-var OLD_PREF_KEY = 'set_prefs_v1';
+var PREF_KEY = 'set_prefs_v3';
+var OLD_PREF_KEYS = ['set_prefs_v2', 'set_prefs_v1'];
+var ATTR_K = ['s','c','n','f'];
+var DIFFS = [1,2,3,4];
 
 var G = {
-  mode:'pair', attrs:4,
+  mode:'pair',
   deck:[], board:[], sel:[],
   judge:false, over:false,
   found:0, elapsed:0, t0:0, tick:0,
   hintLevel:0, hintSet:null,
   armed:false, armT:0,
+  bag:{pair:[], board:[]},        /* 1·2·3·4개 다름을 섞어 돌리는 주머니 */
+  lastDiff:{pair:0, board:0},
   duel:{scores:[0,0], claim:null, dead:0, cd:0, limit:false, names:['엄마','시완']},
   pair:{i:0, total:10, first:0, tries:0, a:null, b:null, ans:null, opts:[], lock:false}
 };
@@ -390,11 +387,82 @@ function shuffle(a){
 function rnd3(){ return Math.floor(Math.random()*3); }
 function copyCard(c){ return {s:c.s, c:c.c, n:c.n, f:c.f}; }
 
-function activeAttrs(){ return G.attrs; }
-function keys(){ return activeAttrs()===4 ? ['s','c','n','f'] : ['s','c','n']; }
+function activeAttrs(){ return 4; }
+function keys(){ return ATTR_K; }
 
 function randomCard(){
-  return {s:rnd3(), c:rnd3(), n:rnd3(), f:(activeAttrs()===4 ? rnd3() : 0)};
+  return {s:rnd3(), c:rnd3(), n:rnd3(), f:rnd3()};
+}
+/* 두 카드에서 값이 다른 속성의 개수 = 그 세트가 '몇 개 다름'인지 */
+function diffOf(a, b){
+  var n = 0;
+  for(var i=0;i<ATTR_K.length;i++) if(a[ATTR_K[i]] !== b[ATTR_K[i]]) n++;
+  return n;
+}
+/* a 와 정확히 d 개 속성만 다른 카드를 하나 만든다 */
+function partnerOf(a, d){
+  var ks = shuffle(ATTR_K.slice()).slice(0, d);
+  var b = copyCard(a);
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i];
+    var other = [0,1,2].filter(function(v){ return v !== a[k]; });
+    b[k] = (Math.random()<0.5) ? other[0] : other[1];
+  }
+  return b;
+}
+/* 목표 '몇 개 다름' d 인 세트 한 벌(trio). avoid 에 있는 카드는 피한다 */
+function trioFor(d, avoid){
+  var used = {};
+  if(avoid) for(var u=0;u<avoid.length;u++) used[ckey(avoid[u])] = 1;
+  for(var t=0;t<80;t++){
+    var a = randomCard(), b = partnerOf(a, d), c = thirdOf(a, b);
+    if(diffOf(a, b) !== d) continue;
+    if(used[ckey(a)] || used[ckey(b)] || used[ckey(c)]) continue;
+    return [a, b, c];
+  }
+  return null;
+}
+/* 판에 '몇 개 다름' d 인 세트가 있는지 */
+function hasDiffSet(bd, d){
+  if(!bd || bd.length < 3) return false;
+  for(var i=0;i<bd.length-2;i++)
+    for(var j=i+1;j<bd.length-1;j++){
+      if(diffOf(bd[i], bd[j]) !== d) continue;
+      for(var k=j+1;k<bd.length;k++)
+        if(isSet(bd[i], bd[j], bd[k])) return true;
+    }
+  return false;
+}
+/* 지금 덱에 남은 카드들로만 '몇 개 다름' d 인 세트 한 벌을 만든다.
+   (이미 찾아서 판에서 빠진 카드는 덱에 없으니 쓸 수 없다) */
+function trioFromDeck(d, avoid){
+  if(!G.deck || G.deck.length < 3) return null;
+  var bad = {}, have = {}, i;
+  if(avoid) for(i=0;i<avoid.length;i++) bad[ckey(avoid[i])] = 1;
+  for(i=0;i<G.deck.length;i++) have[ckey(G.deck[i])] = 1;
+  for(var t=0;t<240;t++){
+    var a = G.deck[Math.floor(Math.random()*G.deck.length)];
+    var b = partnerOf(a, d), c = thirdOf(a, b);
+    if(diffOf(a, b) !== d) continue;
+    if(bad[ckey(a)] || bad[ckey(b)] || bad[ckey(c)]) continue;
+    if(!have[ckey(b)] || !have[ckey(c)]) continue;
+    return [a, b, c];
+  }
+  return null;
+}
+/* 1·2·3·4 주머니 — 다 쓰면 다시 섞어 채운다 */
+function bagOf(which){
+  var b = G.bag[which];
+  if(!b || !b.length){ b = shuffle(DIFFS.slice()); G.bag[which] = b; }
+  return b;
+}
+function peekDiff(which){ var b = bagOf(which); return b[b.length-1]; }
+function takeDiff(which){
+  var b = bagOf(which);
+  var d = b.pop();
+  G.lastDiff[which] = d;
+  savePrefs();
+  return d;
 }
 function thirdOf(a,b){
   var ks = keys(), o = {s:0,c:0,n:0,f:0};
@@ -493,30 +561,47 @@ function okLine(badges){
 }
 
 /* ================= 저장 ================= */
+/* 주머니에 담긴 값은 1·2·3·4 중 서로 다른 것만 받는다(깨진 저장값은 버리고 새로 섞는다) */
+function cleanBag(v){
+  if(!v || !v.length || v.length > 4) return [];
+  var seen = {}, out = [];
+  for(var i=0;i<v.length;i++){
+    var n = v[i];
+    if(typeof n !== 'number' || n !== (n|0) || n < 1 || n > 4 || seen[n]) return [];
+    seen[n] = 1; out.push(n);
+  }
+  return out;
+}
 function applyPrefs(p){
   if(!p || typeof p !== 'object') return;
-  if(p.mode==='pair'||p.mode==='easy'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
-  if(p.attrs===3 || p.attrs===4) G.attrs = p.attrs;
+  if(p.mode==='pair'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
   if(p.duelLimit === true) G.duel.limit = true;
+  if(p.bag && typeof p.bag === 'object'){
+    G.bag.pair = cleanBag(p.bag.pair);
+    G.bag.board = cleanBag(p.bag.board);
+  }
 }
 function loadPrefs(){
   try{
     var cur = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
     if(cur){ applyPrefs(cur); return; }
-    /* 예전(set_prefs_v1) 저장값은 놀이와 5초 설정만 이어받고,
-       속성 수는 이번부터 기본값인 네 가지로 시작한다 */
-    var old = JSON.parse(localStorage.getItem(OLD_PREF_KEY) || 'null');
-    if(old && typeof old === 'object'){
-      applyPrefs({mode:old.mode, duelLimit:old.duelLimit});
-      G.attrs = 4;
-      savePrefs();
+    /* 예전 저장값(set_prefs_v2·v1)은 놀이와 5초 설정만 이어받고,
+       없어진 설정 — '9장(easy·nine)'·'3가지(attrs:3)' — 은 기본값(짝꿍·네 가지 속성)으로 연다 */
+    for(var i=0;i<OLD_PREF_KEYS.length;i++){
+      var old = JSON.parse(localStorage.getItem(OLD_PREF_KEYS[i]) || 'null');
+      if(old && typeof old === 'object'){
+        applyPrefs({mode:old.mode, duelLimit:old.duelLimit});
+        savePrefs();
+        return;
+      }
     }
   }catch(e){}
 }
 function savePrefs(){
   try{
     localStorage.setItem(PREF_KEY, JSON.stringify({
-      mode:G.mode, attrs:G.attrs, duelLimit:G.duel.limit
+      mode:G.mode, duelLimit:G.duel.limit,
+      bag:{pair:G.bag.pair.slice(), board:G.bag.board.slice()}
     }));
   }catch(e){}
 }
@@ -542,28 +627,23 @@ function saveBest(key, rec){
 
 /* ================= 덱 ================= */
 function makeDeck(){
-  var ks = keys(), d = [];
-  for(var s=0;s<3;s++)for(var c=0;c<3;c++)for(var n=0;n<3;n++){
-    var fMax = (activeAttrs()===4) ? 3 : 1;
-    for(var f=0;f<fMax;f++) d.push({s:s,c:c,n:n,f:f});
-  }
+  var d = [];
+  for(var s=0;s<3;s++)for(var c=0;c<3;c++)for(var n=0;n<3;n++)for(var f=0;f<3;f++)
+    d.push({s:s,c:c,n:n,f:f});
   return d;
 }
-/* 세트가 반드시 하나 들어가게 나눠 준다 */
+/* 판에는 '목표 세트' 한 벌(1·2·3·4개 다름을 순서대로)이 꼭 들어가게 깜는다.
+   나머지 카드는 81장 덱에서 중복 없이 채운다. */
 function dealBoard(n){
   var all = shuffle(makeDeck());
-  var a = all[0], b = null;
-  for(var i=1;i<all.length;i++){ if(!sameCard(all[i],a)){ b = all[i]; break; } }
-  if(!b) b = all[1];
-  var c = thirdOf(a,b);
-  var seed = [a,b,c];
+  var d = takeDiff('board');
+  var t = trioFor(d) || [];
   var used = {};
-  seed.forEach(function(x){ used[ckey(x)] = 1; });
+  for(var i=0;i<t.length;i++) used[ckey(t[i])] = 1;
   var rest = all.filter(function(x){ return !used[ckey(x)]; });
-  shuffle(rest);
-  var board = seed.slice();
-  for(var j=0;j<n-3 && j<rest.length;j++) board.push(rest[j]);
-  G.deck = rest.slice(n-3);
+  var board = t.slice();
+  for(var j=0;j<n-t.length && j<rest.length;j++) board.push(rest[j]);
+  G.deck = rest.slice(n - t.length);
   return shuffle(board);
 }
 
@@ -591,33 +671,25 @@ function fitBoard(){
 }
 
 /* ================= 화면 그리기 ================= */
-var MODES = [['pair','① 짝꿍'],['easy','② 9장'],['board','③ 12장'],['duel','④ 대결']];
+/* 세 가지 놀이 */
+var MODES = [['pair','① 짝꿍'],['board','② 12장'],['duel','③ 대결']];
 
 function renderSeg(){
   $('seg').innerHTML = MODES.map(function(m){
     return '<button type="button" data-act="mode" data-mode="'+m[0]+'" class="'+(G.mode===m[0]?'on':'')+'">'+m[1]+'</button>';
   }).join('');
 }
-function attrToggleHTML(){
-  return '<span class="attrs">'
-    + '<button type="button" data-act="attrs" data-n="3" class="'+(G.attrs===3?'on':'')+'">3가지</button>'
-    + '<button type="button" data-act="attrs" data-n="4" class="'+(G.attrs===4?'on':'')+'">4가지</button>'
-    + '</span>';
-}
 function renderHud(){
   var out = '';
   if(G.mode==='pair'){
-    out = attrToggleHTML()
-      + '<span class="stat">문제 <b>' + Math.min(G.pair.i+1, G.pair.total) + '</b>/' + G.pair.total + '</span>'
+    out = '<span class="stat">문제 <b>' + Math.min(G.pair.i+1, G.pair.total) + '</b>/' + G.pair.total + '</span>'
       + '<span class="stat">한 번에 맞힌 <b>' + G.pair.first + '</b></span>';
   } else if(G.mode==='duel'){
-    out = attrToggleHTML()
-      + '<span class="stat sc0">엄마 <b id="s0">' + G.duel.scores[0] + '</b></span>'
+    out = '<span class="stat sc0">엄마 <b id="s0">' + G.duel.scores[0] + '</b></span>'
       + '<span class="stat sc1">시완 <b id="s1">' + G.duel.scores[1] + '</b></span>'
       + '<button type="button" class="stat' + (G.duel.limit?' on':'') + '" data-act="limit">⏱ 5초</button>';
   } else {
-    out = attrToggleHTML()
-      + '<span class="stat">찾은 세트 <b id="foundStat">' + G.found + '</b></span>'
+    out = '<span class="stat">찾은 세트 <b id="foundStat">' + G.found + '</b></span>'
       + '<span class="stat">남은 카드 <b id="deckStat">' + G.deck.length + '</b></span>'
       + '<span class="stat" id="timeStat">' + fmt(G.elapsed) + '</span>';
   }
@@ -631,9 +703,7 @@ function renderFooter(){
     return '<button type="button" class="btn'+(G.armed?' danger':'')+'" data-act="restart">'
       + (G.armed ? '정말 새로?' : '🔄 새 게임') + '</button>';
   }
-  if(m==='easy'){
-    f.innerHTML = '<button type="button" class="btn" data-act="hint">💡 힌트</button>' + restartBtn();
-  } else if(m==='board'){
+  if(m==='board'){
     f.innerHTML = '<button type="button" class="btn" data-act="hint">💡 힌트</button>'
       + '<button type="button" class="btn" data-act="add3">➕ 3장 더</button>'
       + restartBtn();
@@ -709,8 +779,7 @@ function startMode(mode, initial){
 }
 
 function startBoard(){
-  var n = (G.mode==='easy') ? 9 : 12;
-  G.board = dealBoard(n);
+  G.board = dealBoard(12);
   G.found = 0;
   G.elapsed = 0;
   G.sel = [];
@@ -824,27 +893,46 @@ function judgeBoard(){
 }
 
 function takeSet(idx){
-  var keep = [];
+  var keep = [], filled = [];
   for(var i=0;i<G.board.length;i++){
     if(idx.indexOf(i)>=0){
-      if(G.deck.length) keep.push(G.deck.pop());
+      if(G.deck.length){ keep.push(G.deck.pop()); filled.push(keep.length-1); }
     } else keep.push(G.board[i]);
   }
   G.board = keep;
-  /* 쉬운 판은 리필한 뒤에도 세트가 꼭 하나 있게 맞춰 준다 */
-  if(G.mode==='easy' && G.deck.length){
-    var guard = 0;
-    while(!findSet(G.board) && G.deck.length && guard++ < 60){
-      G.board[Math.floor(Math.random()*G.board.length)] = G.deck.pop();
-    }
-    /* 그래도 없으면 마지막 안전장치 — 아무 두 장과 세트가 되는 카드를 한 장 끼워 넣는다 */
-    if(!findSet(G.board) && G.board.length>=3){
-      var t = thirdOf(G.board[0], G.board[1]);
-      var at = -1;
-      for(var d=0; d<G.deck.length; d++){ if(sameCard(G.deck[d], t)){ at = d; break; } }
-      G.board[2] = (at>=0) ? G.deck.splice(at,1)[0] : t;
-    }
+  /* 새로 채운 세 자리에 '목표 세트'(1·2·3·4개 다름 순환)를 놓아, 판을 오래 해도 그 맛이 골고루 나오게 한다.
+     판에 세트가 아예 없을 때는 건드리지 않는다 — '➕ 3장 더'를 쓸 수 있게. */
+  placeTargetSet(filled);
+}
+
+/* 카드를 새로 채운 자리(slots 3칸)에 목표 '몇 개 다름'의 세트를 놓는다. */
+function placeTargetSet(slots){
+  if(!slots || slots.length !== 3) return false;
+  if(G.deck.length < 3) return false;          /* 덱이 얼마 안 남았으면 그대로 */
+  if(!findSet(G.board)) return false;          /* 세트 없는 판은 그대로 */
+  var d = peekDiff('board');
+  /* 그 맛이 이미 판에 있으면 그대로 두고 다음 목표로 넘긴다 */
+  if(hasDiffSet(G.board, d)){ takeDiff('board'); return false; }
+  /* 판에 있는 12장을 피하고, 덱에 남은 카드로만 만든다 */
+  var t = trioFromDeck(d, G.board);
+  if(!t) return false;
+  var at = [];
+  for(var i=0;i<3;i++){
+    var j = deckIndex(t[i]);
+    if(j < 0) return false;
+    at.push(j);
   }
+  var back = slots.map(function(i){ return G.board[i]; });
+  for(var k=0;k<3;k++) G.board[slots[k]] = t[k];
+  at.sort(function(x,y){ return y-x; });
+  for(var m=0;m<3;m++) G.deck.splice(at[m], 1);
+  for(var n=0;n<back.length;n++) G.deck.push(back[n]);
+  takeDiff('board');
+  return true;
+}
+function deckIndex(c){
+  for(var i=0;i<G.deck.length;i++) if(sameCard(G.deck[i], c)) return i;
+  return -1;
 }
 
 function autoAddForDuel(){
@@ -873,12 +961,8 @@ function finishBoard(){
     showOver(emoji, title, '두 사람 다 잘 찾았어요', rows);
     return;
   }
-  var key = (G.mode==='easy')
-    ? ('set_best_9_' + activeAttrs() + 'attr')
-    : ('set_best_' + activeAttrs() + 'attr');
+  var key = 'set_best_4attr';
   var prev = getBest(key);
-  /* 예전 9장 기록(set_best_9)은 세 가지 속성 때만 이어서 견준다 */
-  if(!prev && G.mode==='easy' && activeAttrs()===3) prev = getBest('set_best_9');
   var rec = {sets:G.found, secs:G.elapsed, at:Date.now()};
   var fresh = isBetter(rec, prev);
   if(fresh){ try{ localStorage.setItem(key, JSON.stringify(rec)); }catch(e){} }
@@ -973,10 +1057,11 @@ function makeDecoys(c, a, b){
 function nextPair(){
   var p = G.pair;
   if(p.i >= p.total){ finishPair(); return; }
-  var a = randomCard(), b = randomCard(), guard = 0;
-  while(sameCard(a,b) && guard++ < 80) b = randomCard();
-  if(sameCard(a,b)) b = randomCard();
-  var c = thirdOf(a,b);
+  /* 이번 문제는 '몇 개 다름'인지 — 1·2·3·4를 섞은 주머니에서 하나씩 꺼낸다 */
+  var d = takeDiff('pair');
+  var a = randomCard(), b = partnerOf(a, d);
+  for(var t=0;t<12 && diffOf(a,b)!==d;t++){ a = randomCard(); b = partnerOf(a, d); }
+  var c = thirdOf(a, b);
   var opts = makeDecoys(c,a,b).concat([c]);
   shuffle(opts);
   p.a = a; p.b = b; p.ans = c; p.opts = opts; p.lock = false; p.tries = 0;
@@ -1028,7 +1113,7 @@ function pickOpt(i){
 }
 function finishPair(){
   var p = G.pair;
-  var key = 'set_best_pair' + activeAttrs();
+  var key = 'set_best_pair4';
   var prev = getBest(key);
   var fresh = saveBest(key, {correct:p.first, total:p.total, at:Date.now()});
   var foot;
@@ -1076,14 +1161,6 @@ function onAct(act, el){
   if(act==='mode'){
     var m = el.getAttribute('data-mode');
     if(m && m!==G.mode) startMode(m);
-    return;
-  }
-  if(act==='attrs'){
-    var n = +el.getAttribute('data-n');
-    if(n===G.attrs) return;
-    G.attrs = n;
-    startMode(G.mode);
-    savePrefs();
     return;
   }
   if(act==='hint'){ hint(); return; }
@@ -1162,7 +1239,9 @@ setTimeout(function(){ if(!$('boardView').hidden) fitBoard(); }, 60);
 window.__set = {
   state: function(){
     return {
-      mode:G.mode, attrs:G.attrs, activeAttrs:activeAttrs(),
+      mode:G.mode, activeAttrs:activeAttrs(),
+      bag:{pair:G.bag.pair.slice(), board:G.bag.board.slice()},
+      lastDiff:{pair:G.lastDiff.pair, board:G.lastDiff.board},
       deck:G.deck.length, board:G.board.map(copyCard),
       found:G.found, elapsed:G.elapsed, over:G.over,
       sel:G.sel.slice(), hintLevel:G.hintLevel, hintSet:G.hintSet,
@@ -1174,9 +1253,14 @@ window.__set = {
   isSet: isSet,
   thirdOf: thirdOf,
   describe: describe,
+  diffOf: diffOf,
+  partnerOf: partnerOf,
+  trioFor: trioFor,
+  hasDiffSet: hasDiffSet,
   findSet: function(bd){ return findSet(bd); },
   dealBoard: function(n){ return dealBoard(n); },
-  setMode: function(m, attrs){ if(attrs) G.attrs = attrs; startMode(m); },
+  placeTargetSet: placeTargetSet,
+  setMode: function(m){ startMode(m); },
   setBoard: function(cards, deck){
     G.board = cards.map(copyCard);
     G.deck = (deck||[]).map(copyCard);
