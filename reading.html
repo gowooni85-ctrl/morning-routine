@@ -5,6 +5,9 @@
   · 30편(동시 12 · 이야기 7 · 옛이야기 3 · 알아보기 8)을 요일에 맞춰 보여 줘요.
     화·수요일 = 시 12편 순서대로(6주에 한 바퀴) / 월·목요일 = 이야기·옛이야기·알아보기 18편 순서대로(9주에 한 바퀴)
     / 금·토·일은 바로 앞 월·목 글을 '다시 읽기'로 보여 줘요. (한국 시간 기준)
+  · 오른쪽 위 배지(‘시 3번째’ · ‘지난 목요일 글’ …)를 누르면 글 목록 시트가 열려요.
+    시 12편 · 긴 글 18편 중 아무 글이나 골라 다시 읽을 수 있고, 다른 글을 보는 동안에는
+    위에 ‘오늘 글 「…」 보기’ 줄이 떠서 한 번에 오늘 글로 돌아올 수 있어요.
   · 글 아래 💡 생각 질문 하나로 엄마와 이야기를 나누고, 읽은 생각을 피클 채팅·전화로 카일리에게 말해 봐요.
   · 🎙️ 녹음 시작 → 그만 녹음 → ▶ 내 목소리 듣기 로 바로 다시 들어요.
     (마이크 녹음은 https 페이지에서만 되고, 사파리 첫 녹음 때 '마이크 허용'을 눌러 주세요.)
@@ -82,11 +85,15 @@
   .brand h1{margin:0;font-size:1.06rem;font-weight:900;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand p{margin:1px 0 0;font-size:.74rem;font-weight:800;color:var(--ink-faint)}
   .daychip{
-    flex:none;display:inline-flex;align-items:baseline;gap:3px;
-    padding:6px 11px;border-radius:99px;background:var(--leaf-pale);
+    flex:none;display:inline-flex;align-items:center;gap:5px;
+    min-height:36px;padding:0 10px 0 12px;border-radius:99px;background:var(--leaf-pale);
     border:1px solid #d6ebc8;color:#42762f;font-size:.76rem;font-weight:900;white-space:nowrap;
+    cursor:pointer;touch-action:manipulation;box-shadow:0 2px 6px rgba(111,174,91,.14);
+    transition:transform .12s,background .15s,box-shadow .15s;
   }
-  .daychip b{font-size:.95rem;font-variant-numeric:tabular-nums}
+  .daychip:hover{background:#e7f4dd}
+  .daychip:active{transform:scale(.96)}
+  .daychip .cv{font-size:.6rem;line-height:1;opacity:.7;transform:translateY(1px)}
 
   /* ---------- 읽기 종이 ---------- */
   .paper{
@@ -222,6 +229,83 @@
 
   .foot{margin:16px 2px 0;text-align:center;font-size:.76rem;font-weight:800;color:#a6b6a8;line-height:1.6}
 
+  /* ---------- 지금은 다른 글 (오늘 글로 돌아가기) ---------- */
+  .backbar{
+    margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:9px 13px;border-radius:16px;background:var(--cream);border:1px solid var(--cream-line);
+  }
+  .backbar .bb-txt{
+    flex:1 1 auto;min-width:0;font-size:.8rem;font-weight:800;color:#8a6a1e;line-height:1.45;
+    word-break:keep-all;
+  }
+  .bb-btn{
+    flex:none;min-height:40px;padding:0 13px;border-radius:12px;cursor:pointer;
+    background:#fff;border:1px solid #ecd9a9;color:#8a6a1e;
+    font-size:.82rem;font-weight:900;letter-spacing:-.01em;touch-action:manipulation;
+    transition:transform .12s,background .15s;
+  }
+  .bb-btn:hover{background:#fffdf5}
+  .bb-btn:active{transform:scale(.98)}
+
+  /* ---------- 글 목록 (아래에서 올라오는 시트) ---------- */
+  body.sheet-open{overflow:hidden}
+  .sheetwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-scrim{position:absolute;inset:0;background:rgba(43,58,47,.3);animation:fade .18s ease-out}
+  .sheet{
+    position:relative;width:100%;max-width:560px;max-height:86dvh;
+    display:flex;flex-direction:column;
+    background:var(--paper);border:1px solid var(--line);border-bottom:0;
+    border-radius:24px 24px 0 0;padding:15px 14px calc(14px + var(--safe-b));
+    box-shadow:0 -12px 40px rgba(74,104,66,.18);animation:rise .22s ease-out;
+  }
+  @keyframes rise{from{transform:translateY(22px);opacity:.55}to{transform:none;opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet-head{display:flex;align-items:center;gap:8px}
+  .sheet-title{flex:1 1 auto;font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
+  .sheet-x{
+    flex:none;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);font-size:.92rem;font-weight:900;cursor:pointer;
+    display:grid;place-items:center;touch-action:manipulation;
+  }
+  .sheet-x:active{transform:scale(.95)}
+  .sheet-sub{margin:6px 0 0;font-size:.78rem;font-weight:800;color:var(--ink-faint);line-height:1.5;word-break:keep-all}
+  .tabs{display:flex;gap:5px;margin-top:11px;padding:4px;border-radius:14px;background:#f4f8ef;border:1px solid var(--line)}
+  .tabs button{
+    flex:1 1 0;min-height:38px;border:0;border-radius:10px;background:transparent;
+    color:#6c8068;font-size:.86rem;font-weight:900;cursor:pointer;touch-action:manipulation;
+    transition:background .15s,color .15s;
+  }
+  .tabs button[aria-selected="true"]{background:#fff;color:#3f7a34;box-shadow:0 1px 4px rgba(74,104,66,.14)}
+  .sheet-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:10px;padding:1px 1px 2px}
+  .item{
+    width:100%;display:flex;align-items:center;gap:9px;min-height:52px;
+    margin-bottom:6px;padding:8px 10px;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    touch-action:manipulation;transition:background .14s,border-color .14s,transform .1s;
+  }
+  .item:hover{background:#f8fdf4}
+  .item:active{transform:scale(.99)}
+  .item .num{
+    flex:none;width:23px;height:23px;border-radius:8px;display:grid;place-items:center;
+    background:#f2f8ec;color:#5f8b52;font-size:.7rem;font-weight:900;font-variant-numeric:tabular-nums;
+  }
+  .item .it{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .item .t{font-size:.97rem;font-weight:900;letter-spacing:-.02em;line-height:1.32;word-break:keep-all;color:var(--ink)}
+  .item .m{font-size:.71rem;font-weight:800;color:var(--ink-faint)}
+  .item .date{flex:none;font-size:.71rem;font-weight:900;color:#a8b8a9;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .item .pill{
+    flex:none;padding:3px 8px;border-radius:99px;white-space:nowrap;
+    font-size:.68rem;font-weight:900;background:#eaf6e1;border:1px solid #d3e8c5;color:#3f7a34;
+  }
+  .item .pill.cur{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  .item.on{border-color:#bcdcaa;background:#f5fbef}
+  .item.today{border-color:#d9ebcb;background:#fbfdf6}
+
+  @media (min-width:720px){
+    .sheetwrap{align-items:center;padding:24px}
+    .sheet{max-height:80vh;border-radius:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  }
+
   @media (min-width:720px){
     .paper{border-radius:26px}
     .rec .rec-btns{max-width:520px}
@@ -239,10 +323,16 @@
       <h1>오늘의 국어 읽기</h1>
       <p id="dateLabel"></p>
     </div>
-    <span class="daychip" id="dayChip">1일째</span>
+    <button class="daychip" id="dayChip" type="button" aria-haspopup="dialog" aria-label="다른 글 골라 읽기">
+      <span id="dayChipLabel">시 1번째</span><span class="cv" aria-hidden="true">▾</span>
+    </button>
   </header>
 
   <main>
+    <div class="backbar" id="backBar" hidden>
+      <span class="bb-txt" id="bbTxt"></span>
+      <button class="bb-btn" id="bbBtn" type="button"></button>
+    </div>
     <article class="paper" aria-labelledby="readTitle">
       <div class="kindrow">
         <span class="kind" id="kindBadge">시</span>
@@ -292,8 +382,24 @@
       <p class="rec-tip">처음 녹음할 때 사파리가 <b>마이크 사용</b>을 물으면 <b>허용</b>을 눌러 주세요. 녹음한 소리는 이 기기 안에만 있고, 새로 고치면 사라져요.</p>
     </section>
 
-    <p class="foot">화·수는 시, 월·목은 긴 글 · 금·토·일은 지난 글을 다시 읽어요</p>
+    <p class="foot">화·수는 시, 월·목은 긴 글 · 금·토·일은 지난 글을 다시 읽어요<br>오른쪽 위 버튼을 누르면 지난 글도 골라 읽을 수 있어요</p>
   </main>
+</div>
+
+<div class="sheetwrap" id="sheet" hidden>
+  <div class="sheet-scrim" id="sheetScrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle">📚 글 목록</div>
+      <button class="sheet-x" id="sheetClose" type="button" aria-label="글 목록 닫기">✕</button>
+    </div>
+    <p class="sheet-sub" id="sheetSub"></p>
+    <div class="tabs" role="tablist" aria-label="글 종류">
+      <button type="button" role="tab" id="tabPoem" aria-selected="true" aria-controls="sheetList">시 12편</button>
+      <button type="button" role="tab" id="tabProse" aria-selected="false" aria-controls="sheetList">긴 글 18편</button>
+    </div>
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
 </div>
 
 <audio id="recAudio" preload="metadata" playsinline></audio>
@@ -553,7 +659,7 @@
     "s": [
      [
       "아침에 일어나 창문을 보니 세상이 하얗습니다. 밤새 눈이 내린 것입니다. 시완이는 잠옷 바람으로 창가에 붙어 섰습니다.",
-      "마당에는 새 발자국이 하나, 둘, 셋 찍혀 있습니다. 어젯밤에 고양이가 다녀간 모양입니다.",
+      "마당에는 작은 발자국이 하나, 둘, 셋 찍혀 있습니다. 어젯밤에 고양이가 다녀간 모양입니다.",
       "\"엄마, 눈이 우리를 기다리고 있어요!\" 시완이가 소리쳤습니다.",
       "장갑을 껴도 손이 시렸지만, 시완이는 눈사람을 하나 만들었습니다. 눈사람은 오후가 되자 조금씩 작아졌습니다.",
       "\"내일도 있지 않을까요?\" 하고 시완이가 물었습니다. 엄마가 웃으며 말했습니다. \"눈은 다시 와도, 오늘 눈은 오늘뿐이야.\""
@@ -634,7 +740,7 @@
     "s": [
      [
       "옛날에 가난한 엄마와 오누이가 살았습니다. 어느 날 엄마가 떡을 팔러 가다가 호랑이를 만났습니다.",
-      "호랑이는 엄마를 잡아먹고 엄마 옷을 입고 집으로 왔습니다. 오누이는 문틈으로 손을 보았습니다. \"우리 엄마 손은 이렇게 까실까실하지 않아요!\"",
+      "호랑이는 엄마를 잡아먹고 엄마 옷을 입고 집으로 왔습니다. 오누이는 문틈으로 들어온 손을 보았습니다. \"우리 엄마 손은 이렇게 까실까실하지 않아요!\"",
       "오누이는 재빨리 도망쳐 나무 위로 올라갔습니다. 호랑이는 이빨로 나무를 베기 시작했습니다.",
       "그때 하늘에서 새끼줄이 내려왔습니다. 오누이는 줄을 잡고 하늘로 올라갔습니다. 동생은 해가 되고, 누나는 달이 되었습니다."
      ]
@@ -777,7 +883,7 @@
     "t": "그림자는 왜 생길까요?",
     "s": [
      [
-      "그림자는 빛이 물체를 지나가지 못해서 생깁니다. 해가 밝을수록 그림자가 진하게 보입니다.",
+      "그림자는 빛이 물체를 지나가지 못해서 생깁니다. 햇빛이 밝을수록 그림자가 진하게 보입니다.",
       "아침에는 그림자가 길고, 점심에는 짧습니다. 해가 높이 떠 있으면 그림자가 발밑으로 모이기 때문입니다.",
       "저녁에는 다시 그림자가 길어집니다. 그림자를 보면 지금이 몇 시쯤인지 짐작할 수도 있습니다.",
       "우리는 그림자 덕분에 물건이 어디 있는지, 어떤 모양인지도 알 수 있습니다."
@@ -842,21 +948,48 @@
     return { list: PROSE, i: (slotNo(isProseDay, slotMs) - 1) % PROSE.length, exact: false, slotDow: dowOf(slotMs) };
   }
 
-  /* ---------- 오늘의 글 그리기 ---------- */
-  function renderPiece() {
-    var k = kstNow();
-    var sel = pieceFor(k);
-    var p = sel.list[sel.i];
-    var total = sel.list.length;
+  /* ---------- 화면 그리기 ----------
+     TODAY = 오늘 차례인 글 / view = 지금 보고 있는 글(다른 글을 골랐으면 그 글)
+     ================================= */
+  var TODAY = null;
+  var view = null;
+  var sheetTab = 'poem';
+
+  function isTodayPiece() {
+    return !!TODAY && view.list === TODAY.sel.list && view.i === TODAY.sel.i;
+  }
+  function fmtDate(ms) {
+    var d = new Date(ms);
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + WEEK[d.getUTCDay()];
+  }
+  // 그 종류의 글이 지금까지 어느 날에 나왔는지 (아직 안 나온 편은 null)
+  function slotDates(isKind, len) {
+    var out = [], t, n = 0, todo = len, todayMs = kstDayStart();
+    for (var i = 0; i < todo; i++) out.push(null);
+    for (t = EPOCH; t <= todayMs; t += 86400000) {
+      if (isKind(dowOf(t))) { n++; out[(n - 1) % len] = t; }
+    }
+    return out;
+  }
+  function todayLabel(sel) {
+    return sel.exact
+      ? (sel.list === POEMS ? '시 ' : '긴 글 ') + (sel.i + 1) + '번째'
+      : '지난 ' + WEEK[sel.slotDow] + '요일 글';
+  }
+
+  function paint() {
+    var k = TODAY.k, sel = TODAY.sel;
+    var p = view.list[view.i];
+    var total = view.list.length;
     var isPoem = p.k === '시';
+    var onToday = isTodayPiece();
+    var kindWord = isPoem ? '시' : '긴 글';
 
     $('dateLabel').textContent = k.m + '월 ' + k.d + '일 ' + WEEK[k.dow] + '요일';
-    $('dayChip').textContent = sel.exact
-      ? (isPoem ? '시 ' : '긴 글 ') + (sel.i + 1) + '번째'
-      : '지난 ' + WEEK[sel.slotDow] + '요일 글';
-    $('dayNum').textContent = sel.exact
-      ? WEEK[k.dow] + '요일 · ' + (isPoem ? '시 ' : '긴 글 ') + total + '편 중 ' + (sel.i + 1) + '번째'
-      : WEEK[k.dow] + '요일 · ' + WEEK[sel.slotDow] + '요일 글을 다시 보여 줘요';
+
+    var chipTxt = todayLabel(sel);
+    $('dayChipLabel').textContent = chipTxt;
+    $('dayChip').setAttribute('aria-label', '다른 글 골라 읽기 · 오늘은 ' + chipTxt);
 
     var badge = $('kindBadge');
     badge.textContent = p.k;
@@ -879,8 +1012,115 @@
     });
 
     $('thinkQ').textContent = p.q;
+
+    $('dayNum').textContent = onToday
+      ? (sel.exact
+          ? WEEK[k.dow] + '요일 · ' + kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째'
+          : WEEK[k.dow] + '요일 · ' + WEEK[sel.slotDow] + '요일 글을 다시 보여 줘요')
+      : kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째 · 골라 읽는 중';
+
+    var back = $('backBar');
+    if (onToday) {
+      back.hidden = true;
+    } else {
+      back.hidden = false;
+      $('bbTxt').textContent = '다른 글을 보고 있어요 · 「' + p.t + '」';
+      $('bbBtn').textContent = '↩ 오늘 글 「' + sel.list[sel.i].t + '」 보기';
+    }
+
     document.title = p.t + ' · 오늘의 국어 읽기';
-    lastKey = dayKey();
+  }
+
+  /* ---------- 글 목록 시트 ---------- */
+  function makePill(txt, cls) {
+    var s = document.createElement('span');
+    s.className = 'pill' + (cls ? ' ' + cls : '');
+    s.textContent = txt;
+    return s;
+  }
+
+  function buildList(tab) {
+    var isP = tab === 'poem';
+    var list = isP ? POEMS : PROSE;
+    var dates = slotDates(isP ? isPoemDay : isProseDay, list.length);
+    var box = $('sheetList');
+    box.innerHTML = '';
+
+    list.forEach(function (p, i) {
+      var cur = (view.list === list && view.i === i);
+      var tod = (TODAY.sel.list === list && TODAY.sel.i === i);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'item' + (cur ? ' on' : '') + (tod ? ' today' : '');
+      if (cur) b.setAttribute('aria-current', 'true');
+
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = String(i + 1);
+
+      var it = document.createElement('span');
+      it.className = 'it';
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = p.t;
+      var m = document.createElement('span');
+      m.className = 'm';
+      m.textContent = p.k;
+      it.appendChild(t);
+      it.appendChild(m);
+
+      b.appendChild(num);
+      b.appendChild(it);
+
+      if (cur) b.appendChild(makePill('보는 중', 'cur'));
+      else if (tod) b.appendChild(makePill('오늘'));
+      else if (dates[i]) {
+        var d = document.createElement('span');
+        d.className = 'date';
+        d.textContent = fmtDate(dates[i]);
+        b.appendChild(d);
+      }
+
+      b.addEventListener('click', function () { choosePiece(list, i); });
+      box.appendChild(b);
+    });
+
+    // 지금 보는 글이 목록 안에 보이게
+    var onEl = box.querySelector('.item.on') || box.querySelector('.item.today');
+    if (onEl) {
+      var r1 = box.getBoundingClientRect(), r2 = onEl.getBoundingClientRect();
+      if (r2.top < r1.top || r2.bottom > r1.bottom) box.scrollTop += (r2.top - r1.top) - 8;
+    }
+  }
+
+  function paintSheet() {
+    var tp = TODAY.sel.list[TODAY.sel.i];
+    $('sheetSub').textContent = '오늘은 「' + tp.t + '」 · 다른 글을 골라 다시 읽어 보세요.';
+    $('tabPoem').textContent = '시 ' + POEMS.length + '편';
+    $('tabProse').textContent = '긴 글 ' + PROSE.length + '편';
+    $('tabPoem').setAttribute('aria-selected', sheetTab === 'poem' ? 'true' : 'false');
+    $('tabProse').setAttribute('aria-selected', sheetTab === 'prose' ? 'true' : 'false');
+    buildList(sheetTab);
+  }
+
+  function openSheet() {
+    sheetTab = (view.list === POEMS) ? 'poem' : 'prose';
+    $('sheet').hidden = false;
+    document.body.classList.add('sheet-open');
+    paintSheet();
+    try { $('sheetClose').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function closeSheet() {
+    if ($('sheet').hidden) return;
+    $('sheet').hidden = true;
+    document.body.classList.remove('sheet-open');
+    try { $('dayChip').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function choosePiece(list, i) {
+    view = { list: list, i: i };
+    paint();
+    closeSheet();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   /* ---------- 녹음 ---------- */
@@ -1082,14 +1322,42 @@
     playTime.textContent = mmss(0) + ' / ' + mmss(dur);
   });
 
+  /* ---------- 시트 열기·닫기 ---------- */
+  $('dayChip').addEventListener('click', function (e) { e.preventDefault(); openSheet(); });
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheetScrim').addEventListener('click', closeSheet);
+  $('tabPoem').addEventListener('click', function () { sheetTab = 'poem'; paintSheet(); });
+  $('tabProse').addEventListener('click', function () { sheetTab = 'prose'; paintSheet(); });
+  $('bbBtn').addEventListener('click', function () {
+    view = { list: TODAY.sel.list, i: TODAY.sel.i };
+    paint();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') closeSheet();
+  });
+
   /* ---------- 시작 · 자정 넘김 ---------- */
-  renderPiece();
+  function setToday() {
+    var k = kstNow();
+    TODAY = { k: k, sel: pieceFor(k) };
+  }
+
+  setToday();
+  view = { list: TODAY.sel.list, i: TODAY.sel.i };
+  paint();
+
   var lastKey = dayKey();
   function checkDay() {
     if (dayKey() === lastKey) return;
+    var wasToday = isTodayPiece();
     resetPlayer();
     note('');
-    renderPiece();
+    setToday();
+    if (wasToday) view = { list: TODAY.sel.list, i: TODAY.sel.i };
+    paint();
+    if (!$('sheet').hidden) paintSheet();
+    lastKey = dayKey();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   setInterval(checkDay, 60000);
