@@ -2,8 +2,8 @@
 <!--
   셧더박스 · 2인용 주사위 게임 (단일 HTML 파일, 서버·CDN 없음)
   두 가지 모드를 상단 버튼으로 바꿔 가며 놀 수 있어요.
-    ① 2인 셧더박스 (기본) — 엄마·시완이 각자 1~9 타일 한 줄. 자기 줄을 먼저 다 내리면 승리.
-    ② 더블 셔터 — 각자 앞줄(코랄 1~9)·뒷줄(노랑 1~9) 두 줄. 앞줄 숫자를 먼저 내려야
+    ① 2인 셧더박스 — 엄마·시완이 각자 1~9 타일 한 줄. 자기 줄을 먼저 다 내리면 승리.
+    ② 더블 셔터 (기본) — 각자 앞줄(코랄 1~9)·뒷줄(노랑 1~9) 두 줄. 앞줄 숫자를 먼저 내려야
        같은 칸의 뒷줄 숫자를 내릴 수 있어요(안 내려간 뒷줄은 잠김). 18개를 먼저 다 내리면 승리.
   · 위쪽 보드 = 엄마, 아래쪽 보드 = 시완. 이름을 누르면 바꿀 수 있어요.
   · 주사위 2개를 굴려 나온 합(예: 4+5=9)을, 자기 줄의 아직 열린 타일 조합으로 만들면(9 하나, 4와 5, 1·2·6 …)
@@ -16,7 +16,8 @@
   · 남은 타일 합이 6 이하가 되면 주사위 1개로 굴릴 수 있어요.
   · '마주보기'를 켜면 위쪽 보드가 180도 돌아가, 아이패드를 눕혀 두고 마주 앉아서도 바로 읽을 수 있어요.
   · 모드·이름·마주보기·연속 턴·소리 설정만 이 브라우저의 localStorage(shutthebox_v1)에 저장돼요. 서버로 보내지 않아요.
-    (모드를 바꾸면 그 모드로 새 게임을 시작해요.)
+    (모드를 바꾸면 그 모드로 새 게임을 시작해요. 2026-12-12부터 기본 모드는 '더블 셔터' —
+     예전에 저장된 모드는 v1→v2 로 한 번만 더블 셔터로 맞추고, 그 뒤에 고른 모드는 그대로 저장됩니다.)
   · 효과음은 기기 안에서 합성한 WAV이고, iOS 사파리를 위해 첫 터치에 <audio>로 미리 열어 둡니다(음소거 버튼 있음).
   · 외부 폰트·이미지·CDN 없이 혼자서 동작해요.
 -->
@@ -417,8 +418,8 @@
     <div class="bar-l">
       <span class="brand">🎲 <b>셧더박스</b></span>
       <div class="seg" id="modeSeg" role="group" aria-label="게임 모드">
-        <button type="button" data-mode="duo" class="on" aria-pressed="true">2인 셧더박스</button>
-        <button type="button" data-mode="double" aria-pressed="false">더블 셔터</button>
+        <button type="button" data-mode="duo" aria-pressed="false">2인 셧더박스</button>
+        <button type="button" data-mode="double" class="on" aria-pressed="true">더블 셔터</button>
       </div>
     </div>
     <div class="ctrls">
@@ -485,7 +486,9 @@
 
 /* ================= 설정 저장 ================= */
 var LS_KEY = 'shutthebox_v1';
-var S = { names:['엄마','시완'], facing:false, consecutive:false, sound:true, mode:'duo', assist:true };
+var SETTINGS_V = 2;   /* 2 = 기본 모드를 '더블 셔터'로 (2026-12-12) */
+var S = { v:SETTINGS_V, names:['엄마','시완'], facing:false, consecutive:false, sound:true, mode:'double', assist:true };
+var migratedSettings = false;
 
 (function loadSettings(){
   try{
@@ -505,11 +508,21 @@ var S = { names:['엄마','시완'], facing:false, consecutive:false, sound:true
     if(typeof o.assist === 'boolean') S.assist = o.assist;
     if(Array.isArray(o.slots) && o.slots.length === 5 && o.slots.every(function(v){ return typeof v === 'boolean'; })) S.slots = o.slots.slice();
     if(typeof o.slotIdx === 'number' && o.slotIdx >= 0 && o.slotIdx < 5) S.slotIdx = Math.floor(o.slotIdx);
+    /* v1 → v2 (2026-12-12): 기본 모드가 '더블 셔터'로 바뀌었다.
+       예전 저장값(v 없음/v1)은 저장돼 있던 모드가 무엇이든 이번 한 번만 더블 셔터로 맞춘다.
+       이름·마주보기·연속 턴·소리·도우미 칸(slots·slotIdx)·직접 넣은 값은 그대로 두고,
+       이후에 사용자가 모드를 바꾸면 그 선택이 v2로 그대로 저장된다(마이그레이션은 다시 돌지 않음). */
+    if(!(typeof o.v === 'number' && o.v >= SETTINGS_V)){
+      S.mode = 'double';
+      migratedSettings = true;
+    }
+    S.v = SETTINGS_V;
   }catch(e){}
 })();
 function saveSettings(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
 }
+if(migratedSettings) saveSettings();
 
 /* ================= 게임 상태 ================= */
 /* open[p][r][n-1] : p=0 위쪽(엄마) / 1 아래쪽(시완), r=0 앞줄(front) / 1 뒷줄(back), n=1~9 */
