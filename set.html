@@ -3,14 +3,17 @@
   세트 (SET) — 모양·색깔·개수·채우기 네 가지 속성으로 '세트'를 찾는 카드 게임
   · 네 가지 놀이
     ① 짝꿍 1장 찾기 — 카드 두 장과 세트가 되는 카드 한 장을 보기 4장에서 고르는 입문 퀴즈(10문제)
-    ② 9장 쉬운 판 — 3×3, 세 가지 속성. 판에 세트가 늘 하나 이상 있게 카드를 놓아 줌
-    ③ 12장 판 — 4×3, 세 가지/네 가지 속성. 세트가 없으면 '➕ 3장 더'
+    ② 9장 쉬운 판 — 3×3, 기본 네 가지 속성. 판에 세트가 늘 하나 이상 있게 카드를 놓아 줌
+    ③ 12장 판 — 4×3, 네 가지 속성. 세트가 없으면 '➕ 3장 더'
     ④ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(5초 제한은 켜고 끌 수 있음)
+  · 네 가지 놀이 모두 기본이 네 가지 속성(모양·색깔·개수·채우기, 81장)이고, 위쪽 '3가지 / 4가지'로
+    세 가지 속성(채우기 빼기)으로 낮출 수 있습니다.
   · 맞히면 왜 세트인지 한 줄로 알려 주고(모양 다 다름 · 색 다 빨강 …), 틀리면 어느 속성이
     어긋났는지 짧게 짚어 줍니다(색깔이 2개만 같아요!). 계산·정답을 대신 해 주지 않습니다.
   · 카드는 모두 페이지 안에서 그린 인라인 SVG. 외부 폰트·이미지·CDN 없이 혼자 동작합니다.
-  · 최고 기록은 이 브라우저의 localStorage(set_best_3attr·set_best_4attr·set_best_9·set_best_pair3·set_best_pair4)에
-    저장하고, 마지막에 고른 놀이와 속성 수는 set_prefs_v1 에 저장합니다. 서버로 보내지 않습니다.
+  · 최고 기록은 이 브라우저의 localStorage(set_best_3attr·set_best_4attr·set_best_9_3attr·set_best_9_4attr·
+    set_best_pair3·set_best_pair4)에 저장하고, 마지막에 고른 놀이와 속성 수는 set_prefs_v2 에 저장합니다.
+    서버로 보내지 않습니다.
 -->
 <html lang="ko" data-wide>
 <head>
@@ -349,7 +352,7 @@ var COLOR = [
 var FILL = [
   {k:'solid',   name:'꽉 채움'},
   {k:'striped', name:'빗금'},
-  {k:'outline', name:'테두리'}
+  {k:'outline', name:'빈 테두리'}
 ];
 var CNT = ['1개','2개','3개'];
 var ANAME = {s:'모양', c:'색깔', n:'개수', f:'채우기'};
@@ -357,10 +360,11 @@ var ASHORT = {s:'모양', c:'색', n:'개수', f:'채우기'};
 var PART = {s:'이', c:'이', n:'가', f:'가'};
 
 var CARD_RATIO = 0.7;          /* 카드 가로 / 세로 */
-var PREF_KEY = 'set_prefs_v1';
+var PREF_KEY = 'set_prefs_v2';
+var OLD_PREF_KEY = 'set_prefs_v1';
 
 var G = {
-  mode:'pair', attrs:3,
+  mode:'pair', attrs:4,
   deck:[], board:[], sel:[],
   judge:false, over:false,
   found:0, elapsed:0, t0:0, tick:0,
@@ -386,7 +390,7 @@ function shuffle(a){
 function rnd3(){ return Math.floor(Math.random()*3); }
 function copyCard(c){ return {s:c.s, c:c.c, n:c.n, f:c.f}; }
 
-function activeAttrs(){ return G.mode==='easy' ? 3 : G.attrs; }
+function activeAttrs(){ return G.attrs; }
 function keys(){ return activeAttrs()===4 ? ['s','c','n','f'] : ['s','c','n']; }
 
 function randomCard(){
@@ -485,18 +489,28 @@ function badgeHTML(badges){
   }).join('') + '</div>';
 }
 function okLine(badges){
-  return '딱 맞았어요! ' + badges.map(function(b){ return b.text; }).join(' · ');
+  return badges.map(function(b){ return b.text; }).join(' · ');
 }
 
 /* ================= 저장 ================= */
+function applyPrefs(p){
+  if(!p || typeof p !== 'object') return;
+  if(p.mode==='pair'||p.mode==='easy'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
+  if(p.attrs===3 || p.attrs===4) G.attrs = p.attrs;
+  if(p.duelLimit === true) G.duel.limit = true;
+}
 function loadPrefs(){
   try{
-    var p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
-    if(!p || typeof p !== 'object') return;
-    if(p.mode==='pair'||p.mode==='easy'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
-    if(p.attrs===4) G.attrs = 4;
-    if(p.attrs===3) G.attrs = 3;
-    if(p.duelLimit === true) G.duel.limit = true;
+    var cur = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+    if(cur){ applyPrefs(cur); return; }
+    /* 예전(set_prefs_v1) 저장값은 놀이와 5초 설정만 이어받고,
+       속성 수는 이번부터 기본값인 네 가지로 시작한다 */
+    var old = JSON.parse(localStorage.getItem(OLD_PREF_KEY) || 'null');
+    if(old && typeof old === 'object'){
+      applyPrefs({mode:old.mode, duelLimit:old.duelLimit});
+      G.attrs = 4;
+      savePrefs();
+    }
   }catch(e){}
 }
 function savePrefs(){
@@ -514,13 +528,14 @@ function getBest(key){
   return null;
 }
 /* 더 좋은 기록일 때만 저장한다(로드할 때 덮어쓰지 않음) */
+function isBetter(rec, cur){
+  if(!cur) return true;
+  if(typeof cur.sets === 'number') return (rec.sets > cur.sets) || (rec.sets === cur.sets && rec.secs < cur.secs);
+  if(typeof cur.correct === 'number') return rec.correct > cur.correct;
+  return false;
+}
 function saveBest(key, rec){
-  var cur = getBest(key);
-  var better = false;
-  if(!cur) better = true;
-  else if(typeof cur.sets === 'number') better = (rec.sets > cur.sets) || (rec.sets === cur.sets && rec.secs < cur.secs);
-  else if(typeof cur.correct === 'number') better = rec.correct > cur.correct;
-  if(!better) return false;
+  if(!isBetter(rec, getBest(key))) return false;
   try{ localStorage.setItem(key, JSON.stringify(rec)); }catch(e){}
   return true;
 }
@@ -559,6 +574,7 @@ function fitBoard(){
   if(!wrap || !bd) return;
   var w = wrap.clientWidth, h = wrap.clientHeight;
   if(w<40 || h<40) return;
+  h -= 10;   /* 위아래 버튼과 살짝 떨어지게 */
   var n = G.board.length;
   var cols;
   if(n<=3) cols = n;
@@ -583,7 +599,6 @@ function renderSeg(){
   }).join('');
 }
 function attrToggleHTML(){
-  if(G.mode==='easy') return '<span class="stat">3가지</span>';
   return '<span class="attrs">'
     + '<button type="button" data-act="attrs" data-n="3" class="'+(G.attrs===3?'on':'')+'">3가지</button>'
     + '<button type="button" data-act="attrs" data-n="4" class="'+(G.attrs===4?'on':'')+'">4가지</button>'
@@ -685,6 +700,11 @@ function startMode(mode, initial){
   }
   renderHud();
   renderFooter();
+  /* 위아래 바의 높이가 정해진 뒤에 카드 크기를 다시 맞춘다(모드를 바꿀 때 판이 머리말·버튼을 덮지 않게) */
+  if(mode !== 'pair'){
+    fitBoard();
+    requestAnimationFrame(function(){ fitBoard(); });
+  }
   if(!initial) savePrefs();
 }
 
@@ -814,8 +834,15 @@ function takeSet(idx){
   /* 쉬운 판은 리필한 뒤에도 세트가 꼭 하나 있게 맞춰 준다 */
   if(G.mode==='easy' && G.deck.length){
     var guard = 0;
-    while(!findSet(G.board) && G.deck.length && guard++ < 30){
+    while(!findSet(G.board) && G.deck.length && guard++ < 60){
       G.board[Math.floor(Math.random()*G.board.length)] = G.deck.pop();
+    }
+    /* 그래도 없으면 마지막 안전장치 — 아무 두 장과 세트가 되는 카드를 한 장 끼워 넣는다 */
+    if(!findSet(G.board) && G.board.length>=3){
+      var t = thirdOf(G.board[0], G.board[1]);
+      var at = -1;
+      for(var d=0; d<G.deck.length; d++){ if(sameCard(G.deck[d], t)){ at = d; break; } }
+      G.board[2] = (at>=0) ? G.deck.splice(at,1)[0] : t;
     }
   }
 }
@@ -846,10 +873,15 @@ function finishBoard(){
     showOver(emoji, title, '두 사람 다 잘 찾았어요', rows);
     return;
   }
-  var key = (G.mode==='easy') ? 'set_best_9' : ('set_best_' + activeAttrs() + 'attr');
+  var key = (G.mode==='easy')
+    ? ('set_best_9_' + activeAttrs() + 'attr')
+    : ('set_best_' + activeAttrs() + 'attr');
   var prev = getBest(key);
+  /* 예전 9장 기록(set_best_9)은 세 가지 속성 때만 이어서 견준다 */
+  if(!prev && G.mode==='easy' && activeAttrs()===3) prev = getBest('set_best_9');
   var rec = {sets:G.found, secs:G.elapsed, at:Date.now()};
-  var fresh = saveBest(key, rec);
+  var fresh = isBetter(rec, prev);
+  if(fresh){ try{ localStorage.setItem(key, JSON.stringify(rec)); }catch(e){} }
   rows = [['찾은 세트', G.found + '개'], ['걸린 시간', fmt(G.elapsed)]];
   var foot;
   if(!prev) foot = '첫 기록이에요!';
@@ -1050,12 +1082,7 @@ function onAct(act, el){
     var n = +el.getAttribute('data-n');
     if(n===G.attrs) return;
     G.attrs = n;
-    if(G.mode!=='pair'){
-      startMode(G.mode);
-    } else {
-      renderHud();
-      startMode('pair');
-    }
+    startMode(G.mode);
     savePrefs();
     return;
   }
