@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<!--
+  세트 (SET) — 모양·색깔·개수·채우기 네 가지 속성으로 '세트'를 찾는 카드 게임
+  · 네 가지 놀이
+    ① 짝꿍 1장 찾기 — 카드 두 장과 세트가 되는 카드 한 장을 보기 4장에서 고르는 입문 퀴즈(10문제)
+    ② 9장 쉬운 판 — 3×3, 세 가지 속성. 판에 세트가 늘 하나 이상 있게 카드를 놓아 줌
+    ③ 12장 판 — 4×3, 세 가지/네 가지 속성. 세트가 없으면 '➕ 3장 더'
+    ④ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(5초 제한은 켜고 끌 수 있음)
+  · 맞히면 왜 세트인지 한 줄로 알려 주고(모양 다 다름 · 색 다 빨강 …), 틀리면 어느 속성이
+    어긋났는지 짧게 짚어 줍니다(색깔이 2개만 같아요!). 계산·정답을 대신 해 주지 않습니다.
+  · 카드는 모두 페이지 안에서 그린 인라인 SVG. 외부 폰트·이미지·CDN 없이 혼자 동작합니다.
+  · 최고 기록은 이 브라우저의 localStorage(set_best_3attr·set_best_4attr·set_best_9·set_best_pair3·set_best_pair4)에
+    저장하고, 마지막에 고른 놀이와 속성 수는 set_prefs_v1 에 저장합니다. 서버로 보내지 않습니다.
+-->
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf5ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="세트">
+<meta name="description" content="모양·색깔·개수·채우기로 세트를 찾는 카드 게임 — 시완이 연습 모드">
+<title>세트 (SET) 게임</title>
+<style>
+  :root{
+    --ink:#3a3228;
+    --ink2:#6a5c4b;
+    --ink3:#a2917c;
+    --paper:#faf5ea;
+    --card:#fffdf9;
+    --line:#e8dbc4;
+    --line2:#efe6d5;
+    --good:#2f8a63;
+    --bad:#cf5a4e;
+    --gold:#d9a441;
+    --a:#c9654f;      /* 엄마 — 따뜻한 테라코타 */
+    --a-soft:#fbeae4;
+    --b:#3f8d7d;      /* 시완 — 차분한 청록 */
+    --b-soft:#e7f4ef;
+    --safe-t:env(safe-area-inset-top,0px);
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    color:var(--ink);
+    font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -16%, #fff8e7 0%, rgba(255,248,231,0) 62%),
+      radial-gradient(720px 520px at 106% 114%, #f2eee2 0%, rgba(242,238,226,0) 66%),
+      var(--paper);
+    -webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;
+    user-select:none;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  button{font-family:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+  .app{
+    height:100vh;
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    padding:var(--safe-t) env(safe-area-inset-right,0px) var(--safe-b) env(safe-area-inset-left,0px);
+    position:relative;
+  }
+
+  /* ---------- 위쪽 바 ---------- */
+  .bar{display:flex;align-items:center;gap:8px;padding:8px 12px 4px;min-width:0}
+  .brand{font-family:'Jua','Pretendard',system-ui,sans-serif;font-size:19px;line-height:1;color:var(--ink);white-space:nowrap;letter-spacing:.01em}
+  .brand i{font-style:normal;font-size:10px;font-weight:800;color:var(--ink3);letter-spacing:.12em;margin-left:4px;vertical-align:middle}
+  .seg{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line);margin-left:auto;min-width:0}
+  .seg button{
+    border:0;background:transparent;border-radius:999px;height:30px;
+    padding:0 clamp(7px,2.2vw,12px);
+    font-size:clamp(11px,2.9vw,13px);font-weight:800;color:var(--ink2);
+    letter-spacing:-.03em;white-space:nowrap;
+    transition:background .16s,color .16s;
+  }
+  .seg button.on{background:var(--ink);color:#fff}
+
+  /* ---------- 머리말 정보 ---------- */
+  .hud{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:0 12px 6px;min-height:32px;
+  }
+  .stat{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:11.5px;font-weight:800;color:var(--ink2);
+    background:rgba(255,255,255,.72);border:1px solid var(--line);
+    border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:-.02em;
+  }
+  .stat b{color:var(--ink);font-size:12.5px;font-variant-numeric:tabular-nums}
+  button.stat{cursor:pointer}
+  button.stat.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .stat.sc0{border-color:#f0d3c9;background:var(--a-soft);color:#a8472f}
+  .stat.sc1{border-color:#cbe7dd;background:var(--b-soft);color:#2c7365}
+  .stat.sc0 b{color:#8f3826}
+  .stat.sc1 b{color:#1f6455}
+  .attrs{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid var(--line)}
+  .attrs button{
+    border:0;background:transparent;border-radius:999px;height:23px;
+    padding:0 9px;font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap;letter-spacing:-.02em;
+  }
+  .attrs button.on{background:var(--ink);color:#fff}
+
+  /* ---------- 판 ---------- */
+  .stage{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 12px;position:relative}
+
+  .boardview{flex:1;min-height:0;display:flex}
+  .board{
+    display:grid;justify-content:center;align-content:center;
+    margin:auto;width:100%;height:100%;
+    gap:6px;
+  }
+
+  /* ---------- 카드 ---------- */
+  .card{
+    position:relative;display:block;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:11px;
+    box-shadow:0 1px 0 #eadfc9, 0 3px 9px rgba(122,96,60,.10);
+    padding:4%;
+    transition:transform .12s ease, box-shadow .16s ease, outline-color .16s;
+    -webkit-appearance:none;appearance:none;
+  }
+  button.card{border:0;cursor:pointer;width:100%;height:100%}
+  .card svg{display:block;width:100%;height:100%}
+  .board .card{width:100%;height:100%}
+  .card.sel{
+    outline:3px solid var(--ink);outline-offset:1px;
+    transform:translateY(-3px);
+    box-shadow:0 8px 16px rgba(122,96,60,.20);
+  }
+  .card.good{outline:3px solid var(--good);outline-offset:1px;animation:pop .42s ease;z-index:2}
+  .card.bad{outline:3px solid var(--bad);outline-offset:1px;animation:shake .36s ease;z-index:2}
+  .card.hint{outline:3px dashed var(--gold);outline-offset:2px;animation:glow 1.3s ease-in-out infinite}
+  .card.plain{cursor:default}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}18%{transform:translateX(-5px)}42%{transform:translateX(4px)}68%{transform:translateX(-2px)}}
+  @keyframes glow{0%,100%{outline-color:rgba(217,164,65,.45)}50%{outline-color:rgba(217,164,65,1)}}
+
+  /* ---------- 짝꿍 모드 ---------- */
+  .pair{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.6vh,30px);padding:clamp(2px,1.2vh,14px) 0}
+  .prompt{
+    text-align:center;font-size:clamp(12.5px,3.4vw,15px);font-weight:800;
+    color:var(--ink2);letter-spacing:-.02em;line-height:1.35;
+  }
+  .prompt b{color:var(--ink)}
+  .trio{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.6vw,10px)}
+  .trio .card,.trio .slot{
+    width:clamp(62px,min(26.5vw,18vh),200px);
+    aspect-ratio:.7;
+    flex:0 0 auto;
+  }
+  .trio .card.plain{padding:4%}
+  .op{font-size:clamp(14px,3.6vw,26px);font-weight:900;color:#cbb99c;flex:0 0 auto}
+  .slot{
+    border-radius:11px;
+    border:2px dashed #dbcbb0;
+    background:rgba(255,255,255,.46);
+    box-shadow:none;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slot .q{font-family:'Jua',system-ui,sans-serif;font-size:clamp(20px,6vw,34px);color:#cdbb9c;line-height:1}
+  .slot.filled{border:1px solid var(--line);border-style:solid;background:var(--card);padding:4%;box-shadow:0 1px 0 #eadfc9,0 3px 9px rgba(122,96,60,.10)}
+  .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.7vw,10px);width:100%;max-width:min(100%,620px);margin:0 auto}
+  .opts .card{aspect-ratio:.7;height:auto}
+  .fb{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:0 2px}
+  .fb .msg{font-size:clamp(12px,3.2vw,14px);font-weight:800;color:var(--ink2);letter-spacing:-.02em;line-height:1.35}
+  .fb .msg.bad{color:var(--bad)}
+  .fb .msg.ok{color:var(--good)}
+  .badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+  .badge{
+    font-size:clamp(10px,2.7vw,11.5px);font-weight:800;letter-spacing:-.02em;
+    border-radius:999px;padding:3px 8px;
+    background:#f4f0e5;color:var(--ink2);border:1px solid #e7dfcd;white-space:nowrap;
+  }
+  .badge.g{background:#eaf7f0;color:#1f7a55;border-color:#c9e9d8}
+
+  /* ---------- 아래 버튼 ---------- */
+  .acts{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:6px 12px 8px;
+    min-height:0;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    border:1px solid var(--line);background:rgba(255,255,255,.9);
+    border-radius:999px;height:40px;padding:0 clamp(10px,3vw,16px);
+    font-size:clamp(11.5px,3vw,13px);font-weight:800;color:var(--ink2);
+    letter-spacing:-.02em;white-space:nowrap;
+    transition:transform .1s,background .16s,color .16s,border-color .16s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.42}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.danger{background:#fbeae4;border-color:#f2c9bd;color:#a8472f}
+  .btn.claim{flex:1;min-width:0;height:46px;font-size:clamp(12.5px,3.4vw,14.5px)}
+  .btn.p0{background:var(--a-soft);border-color:#f0cdc1;color:#a8472f}
+  .btn.p1{background:var(--b-soft);border-color:#c4e4d9;color:#237264}
+  .btn.icon{width:40px;padding:0;font-size:15px;flex:0 0 auto}
+  .claimbar{
+    flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
+    height:46px;border-radius:999px;padding:0 12px;
+    font-size:clamp(11.5px,3.1vw,13px);font-weight:800;letter-spacing:-.02em;
+    border:1px solid #f0cdc1;background:var(--a-soft);color:#a8472f;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .claimbar.p1{border-color:#c4e4d9;background:var(--b-soft);color:#237264}
+  .claimbar .cd{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:22px;height:22px;border-radius:999px;background:#fff;
+    font-variant-numeric:tabular-nums;font-size:12px;color:inherit;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+  }
+
+  /* ---------- 알림 ---------- */
+  .toast{
+    position:absolute;left:50%;bottom:calc(74px + var(--safe-b));
+    transform:translate(-50%,10px);
+    max-width:92%;width:max-content;
+    background:rgba(58,50,40,.94);color:#fff;
+    border-radius:14px;padding:9px 14px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.42;
+    text-align:center;pointer-events:none;
+    opacity:0;transition:opacity .18s,transform .18s;
+    z-index:8;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast .sub{display:block;font-weight:700;font-size:11.5px;color:#e6dccb;margin-top:2px}
+
+  /* ---------- 결과 ---------- */
+  .over{
+    position:absolute;inset:0;z-index:9;
+    display:flex;align-items:center;justify-content:center;
+    padding:18px;
+    background:rgba(250,245,234,.9);
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  }
+  .app.is-over .acts{opacity:.4;pointer-events:none}
+  .sheet{
+    width:100%;max-width:330px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:20px 18px 16px;text-align:center;
+    box-shadow:0 18px 44px rgba(122,96,60,.20);
+    animation:rise .26s ease;
+  }
+  @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  .ov-e{font-size:34px;line-height:1}
+  .sheet h2{margin:6px 0 2px;font-family:'Jua',system-ui,sans-serif;font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.01em}
+  .sheet .sub{margin:0 0 12px;font-size:12px;font-weight:700;color:var(--ink3);line-height:1.4}
+  .ov-rows{display:flex;flex-direction:column;gap:6px;margin:12px 0 14px}
+  .ov-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:var(--ink2);background:#f7f2e7;border-radius:12px;padding:8px 12px}
+  .ov-row b{font-size:14.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .ov-acts{display:flex;gap:8px;justify-content:center}
+  .ov-acts .btn{flex:1}
+
+  /* ---------- 넓은 화면 ---------- */
+  @media (min-width:700px){
+    .bar{padding:12px 20px 6px}
+    .brand{font-size:23px}
+    .seg button{height:34px;font-size:13.5px}
+    .hud{padding:0 20px 8px;gap:8px}
+    .stat{font-size:12.5px;padding:4px 11px}
+    .stage{padding:0 20px}
+    .acts{padding:8px 20px 12px;gap:8px}
+    .btn{height:44px;font-size:14px}
+    .btn.claim{height:50px;font-size:15px}
+    .btn.icon{width:44px;font-size:16px}
+    .claimbar{height:50px;font-size:14px}
+    .card{border-radius:14px}
+    .slot{border-radius:14px}
+    .toast{bottom:calc(82px + var(--safe-b));font-size:14px;padding:11px 18px}
+    .toast .sub{font-size:12.5px}
+  }
+  @media (max-width:360px){
+    .brand{font-size:17px}
+    .seg button{padding:0 6px;font-size:10.5px}
+    .stat{font-size:10.5px;padding:3px 7px}
+    .btn{padding:0 9px}
+  }
+</style>
+</head>
+<body>
+<svg class="svgdefs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <pattern id="stp-coral" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45 0 0)">
+      <line x1="0" y1="0" x2="0" y2="6.4" stroke="#e04f5f" stroke-width="2.9"/>
+    </pattern>
+    <pattern id="stp-emerald" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45 0 0)">
+      <line x1="0" y1="0" x2="0" y2="6.4" stroke="#1f9d6e" stroke-width="2.9"/>
+    </pattern>
+    <pattern id="stp-purple" width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45 0 0)">
+      <line x1="0" y1="0" x2="0" y2="6.4" stroke="#6b4ce6" stroke-width="2.9"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="bar">
+    <div class="brand" id="brand">세트<i>SET</i></div>
+    <div class="seg" id="seg"></div>
+  </header>
+
+  <div class="hud" id="hud"></div>
+
+  <main class="stage" id="stage">
+    <section class="pair" id="pairView">
+      <div class="prompt" id="pPrompt">이 두 장과 <b>세트</b>가 되는 카드는?</div>
+      <div class="trio">
+        <div class="card plain" id="pA"></div>
+        <span class="op">+</span>
+        <div class="card plain" id="pB"></div>
+        <span class="op">+</span>
+        <div class="slot" id="pSlot"><span class="q">?</span></div>
+      </div>
+      <div class="opts" id="pOpts"></div>
+      <div class="fb" id="pFb"></div>
+    </section>
+
+    <section class="boardview" id="boardView" hidden>
+      <div class="board" id="board"></div>
+    </section>
+    <div class="over" id="over" hidden></div>
+  </main>
+
+  <footer class="acts" id="acts"></footer>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 기본 값 ================= */
+var SHAPE_NAME = ['마름모','타원','물결'];
+var COLOR = [
+  {k:'coral',   hex:'#e04f5f', name:'빨강'},
+  {k:'emerald', hex:'#1f9d6e', name:'초록'},
+  {k:'purple',  hex:'#6b4ce6', name:'보라'}
+];
+var FILL = [
+  {k:'solid',   name:'꽉 채움'},
+  {k:'striped', name:'빗금'},
+  {k:'outline', name:'테두리'}
+];
+var CNT = ['1개','2개','3개'];
+var ANAME = {s:'모양', c:'색깔', n:'개수', f:'채우기'};
+var ASHORT = {s:'모양', c:'색', n:'개수', f:'채우기'};
+var PART = {s:'이', c:'이', n:'가', f:'가'};
+
+var CARD_RATIO = 0.7;          /* 카드 가로 / 세로 */
+var PREF_KEY = 'set_prefs_v1';
+
+var G = {
+  mode:'pair', attrs:3,
+  deck:[], board:[], sel:[],
+  judge:false, over:false,
+  found:0, elapsed:0, t0:0, tick:0,
+  hintLevel:0, hintSet:null,
+  armed:false, armT:0,
+  duel:{scores:[0,0], claim:null, dead:0, cd:0, limit:false, names:['엄마','시완']},
+  pair:{i:0, total:10, first:0, tries:0, a:null, b:null, ans:null, opts:[], lock:false}
+};
+
+/* ================= 작은 도움 함수 ================= */
+function $(id){ return document.getElementById(id); }
+function fmt(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec/60), s = sec%60;
+  return m + ':' + (s<10?'0':'') + s;
+}
+function sameCard(a,b){ return a.s===b.s && a.c===b.c && a.n===b.n && a.f===b.f; }
+function ckey(c){ return c.s+''+c.c+''+c.n+''+c.f; }
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function rnd3(){ return Math.floor(Math.random()*3); }
+function copyCard(c){ return {s:c.s, c:c.c, n:c.n, f:c.f}; }
+
+function activeAttrs(){ return G.mode==='easy' ? 3 : G.attrs; }
+function keys(){ return activeAttrs()===4 ? ['s','c','n','f'] : ['s','c','n']; }
+
+function randomCard(){
+  return {s:rnd3(), c:rnd3(), n:rnd3(), f:(activeAttrs()===4 ? rnd3() : 0)};
+}
+function thirdOf(a,b){
+  var ks = keys(), o = {s:0,c:0,n:0,f:0};
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i];
+    o[k] = (a[k]===b[k]) ? a[k] : (3 - a[k] - b[k]);
+  }
+  return o;
+}
+function isSet(a,b,c){
+  var ks = keys();
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i], x = a[k], y = b[k], z = c[k];
+    if(!((x===y && y===z) || (x!==y && y!==z && x!==z))) return false;
+  }
+  return true;
+}
+function findSet(bd){
+  if(!bd || bd.length<3) return null;
+  for(var i=0;i<bd.length-2;i++)
+    for(var j=i+1;j<bd.length-1;j++)
+      for(var k=j+1;k<bd.length;k++)
+        if(isSet(bd[i],bd[j],bd[k])) return [i,j,k];
+  return null;
+}
+
+/* ================= 카드 그림 ================= */
+function n1(v){ return Math.round(v*10)/10; }
+function shapeMarkup(kind, cy, fill, hex, colKey){
+  var paint;
+  if(fill===2) paint = 'fill="none" stroke="'+hex+'" stroke-width="4.4" stroke-linejoin="round"';
+  else if(fill===1) paint = 'fill="url(#stp-'+colKey+')" stroke="'+hex+'" stroke-width="3" stroke-linejoin="round"';
+  else paint = 'fill="'+hex+'" stroke="'+hex+'" stroke-width="1.1" stroke-linejoin="round"';
+  if(kind===0){
+    return '<path d="M35 '+n1(cy-12)+' L55 '+n1(cy)+' L35 '+n1(cy+12)+' L15 '+n1(cy)+' Z" '+paint+'/>';
+  }
+  if(kind===1){
+    return '<ellipse cx="35" cy="'+n1(cy)+'" rx="20" ry="11.5" '+paint+'/>';
+  }
+  return '<path d="M13 '+n1(cy-6)+' Q22 '+n1(cy-13)+' 35 '+n1(cy-6)+' Q48 '+n1(cy+1)+' 57 '+n1(cy-6)
+        + ' L57 '+n1(cy+6)+' Q48 '+n1(cy+13)+' 35 '+n1(cy+6)+' Q22 '+n1(cy-1)+' 13 '+n1(cy+6)+' Z" '+paint+'/>';
+}
+function cardSVG(c){
+  var col = COLOR[c.c], f = c.f, n = c.n + 1;
+  var ys = n===1 ? [50] : (n===2 ? [31,69] : [21,50,79]);
+  var inner = '';
+  for(var i=0;i<ys.length;i++) inner += shapeMarkup(c.s, ys[i], f, col.hex, col.k);
+  return '<svg viewBox="0 0 70 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'+inner+'</svg>';
+}
+function cardLabel(c){
+  return COLOR[c.c].name + ' ' + SHAPE_NAME[c.s] + ' ' + CNT[c.n] + ' ' + FILL[c.f].name;
+}
+
+/* ================= 판정 문구 ================= */
+function describe(cards){
+  var ks = keys();
+  var badges = [], bad = [];
+  for(var i=0;i<ks.length;i++){
+    var k = ks[i];
+    var x = cards[0][k], y = cards[1][k], z = cards[2][k];
+    var same = (x===y && y===z);
+    var allDiff = (x!==y && y!==z && x!==z);
+    if(same){
+      badges.push({k:k, good:true, text:ASHORT[k] + ' 다 ' + valName(k, x)});
+    } else if(allDiff){
+      var t = (k==='n')
+        ? '개수 ' + [x,y,z].sort(function(p,q){return p-q;}).map(function(v){return v+1;}).join('·')
+        : ASHORT[k] + ' 다 다름';
+      badges.push({k:k, good:true, text:t});
+    } else {
+      bad.push(k);
+    }
+  }
+  var ok = bad.length === 0;
+  var msg = '';
+  if(!ok){
+    var names = bad.map(function(k){ return ANAME[k]; });
+    var last = ANAME[bad[bad.length-1]];
+    msg = names.join('·') + PART[bad[bad.length-1]] + ' 2개만 같아요!';
+  }
+  return {ok:ok, badges:badges, bad:bad, msg:msg};
+}
+function valName(k, v){
+  if(k==='s') return SHAPE_NAME[v];
+  if(k==='c') return COLOR[v].name;
+  if(k==='n') return CNT[v];
+  return FILL[v].name;
+}
+function badgeHTML(badges){
+  return '<div class="badges">' + badges.map(function(b){
+    return '<span class="badge'+(b.good?' g':'')+'">'+b.text+'</span>';
+  }).join('') + '</div>';
+}
+function okLine(badges){
+  return '딱 맞았어요! ' + badges.map(function(b){ return b.text; }).join(' · ');
+}
+
+/* ================= 저장 ================= */
+function loadPrefs(){
+  try{
+    var p = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+    if(!p || typeof p !== 'object') return;
+    if(p.mode==='pair'||p.mode==='easy'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
+    if(p.attrs===4) G.attrs = 4;
+    if(p.attrs===3) G.attrs = 3;
+    if(p.duelLimit === true) G.duel.limit = true;
+  }catch(e){}
+}
+function savePrefs(){
+  try{
+    localStorage.setItem(PREF_KEY, JSON.stringify({
+      mode:G.mode, attrs:G.attrs, duelLimit:G.duel.limit
+    }));
+  }catch(e){}
+}
+function getBest(key){
+  try{
+    var v = JSON.parse(localStorage.getItem(key) || 'null');
+    if(v && typeof v === 'object') return v;
+  }catch(e){}
+  return null;
+}
+/* 더 좋은 기록일 때만 저장한다(로드할 때 덮어쓰지 않음) */
+function saveBest(key, rec){
+  var cur = getBest(key);
+  var better = false;
+  if(!cur) better = true;
+  else if(typeof cur.sets === 'number') better = (rec.sets > cur.sets) || (rec.sets === cur.sets && rec.secs < cur.secs);
+  else if(typeof cur.correct === 'number') better = rec.correct > cur.correct;
+  if(!better) return false;
+  try{ localStorage.setItem(key, JSON.stringify(rec)); }catch(e){}
+  return true;
+}
+
+/* ================= 덱 ================= */
+function makeDeck(){
+  var ks = keys(), d = [];
+  for(var s=0;s<3;s++)for(var c=0;c<3;c++)for(var n=0;n<3;n++){
+    var fMax = (activeAttrs()===4) ? 3 : 1;
+    for(var f=0;f<fMax;f++) d.push({s:s,c:c,n:n,f:f});
+  }
+  return d;
+}
+/* 세트가 반드시 하나 들어가게 나눠 준다 */
+function dealBoard(n){
+  var all = shuffle(makeDeck());
+  var a = all[0], b = null;
+  for(var i=1;i<all.length;i++){ if(!sameCard(all[i],a)){ b = all[i]; break; } }
+  if(!b) b = all[1];
+  var c = thirdOf(a,b);
+  var seed = [a,b,c];
+  var used = {};
+  seed.forEach(function(x){ used[ckey(x)] = 1; });
+  var rest = all.filter(function(x){ return !used[ckey(x)]; });
+  shuffle(rest);
+  var board = seed.slice();
+  for(var j=0;j<n-3 && j<rest.length;j++) board.push(rest[j]);
+  G.deck = rest.slice(n-3);
+  return shuffle(board);
+}
+
+/* ================= 카드 크기 맞추기 ================= */
+function fitBoard(){
+  if(!G.board.length) return;
+  var wrap = $('boardView'), bd = $('board');
+  if(!wrap || !bd) return;
+  var w = wrap.clientWidth, h = wrap.clientHeight;
+  if(w<40 || h<40) return;
+  var n = G.board.length;
+  var cols;
+  if(n<=3) cols = n;
+  else if(n<=9) cols = 3;
+  else if(n<=12) cols = (w>=560 ? 4 : 3);
+  else cols = (w>=680 ? 5 : 4);
+  var rows = Math.ceil(n/cols);
+  var gap = (w>=700 ? 10 : (w>=420 ? 8 : 6));
+  var cw = Math.min((w - gap*(cols-1))/cols, ((h - gap*(rows-1))/rows) * CARD_RATIO);
+  cw = Math.max(40, Math.floor(cw));
+  bd.style.gridTemplateColumns = 'repeat('+cols+','+cw+'px)';
+  bd.style.gridAutoRows = (cw/CARD_RATIO)+'px';
+  bd.style.gap = gap+'px';
+}
+
+/* ================= 화면 그리기 ================= */
+var MODES = [['pair','① 짝꿍'],['easy','② 9장'],['board','③ 12장'],['duel','④ 대결']];
+
+function renderSeg(){
+  $('seg').innerHTML = MODES.map(function(m){
+    return '<button type="button" data-act="mode" data-mode="'+m[0]+'" class="'+(G.mode===m[0]?'on':'')+'">'+m[1]+'</button>';
+  }).join('');
+}
+function attrToggleHTML(){
+  if(G.mode==='easy') return '<span class="stat">3가지</span>';
+  return '<span class="attrs">'
+    + '<button type="button" data-act="attrs" data-n="3" class="'+(G.attrs===3?'on':'')+'">3가지</button>'
+    + '<button type="button" data-act="attrs" data-n="4" class="'+(G.attrs===4?'on':'')+'">4가지</button>'
+    + '</span>';
+}
+function renderHud(){
+  var out = '';
+  if(G.mode==='pair'){
+    out = attrToggleHTML()
+      + '<span class="stat">문제 <b>' + Math.min(G.pair.i+1, G.pair.total) + '</b>/' + G.pair.total + '</span>'
+      + '<span class="stat">한 번에 맞힌 <b>' + G.pair.first + '</b></span>';
+  } else if(G.mode==='duel'){
+    out = attrToggleHTML()
+      + '<span class="stat sc0">엄마 <b id="s0">' + G.duel.scores[0] + '</b></span>'
+      + '<span class="stat sc1">시완 <b id="s1">' + G.duel.scores[1] + '</b></span>'
+      + '<button type="button" class="stat' + (G.duel.limit?' on':'') + '" data-act="limit">⏱ 5초</button>';
+  } else {
+    out = attrToggleHTML()
+      + '<span class="stat">찾은 세트 <b id="foundStat">' + G.found + '</b></span>'
+      + '<span class="stat">남은 카드 <b id="deckStat">' + G.deck.length + '</b></span>'
+      + '<span class="stat" id="timeStat">' + fmt(G.elapsed) + '</span>';
+  }
+  $('hud').innerHTML = out;
+}
+function renderFooter(){
+  var f = $('acts'), m = G.mode;
+  if(m==='pair'){ f.innerHTML = ''; f.hidden = true; return; }
+  f.hidden = false;
+  function restartBtn(){
+    return '<button type="button" class="btn'+(G.armed?' danger':'')+'" data-act="restart">'
+      + (G.armed ? '정말 새로?' : '🔄 새 게임') + '</button>';
+  }
+  if(m==='easy'){
+    f.innerHTML = '<button type="button" class="btn" data-act="hint">💡 힌트</button>' + restartBtn();
+  } else if(m==='board'){
+    f.innerHTML = '<button type="button" class="btn" data-act="hint">💡 힌트</button>'
+      + '<button type="button" class="btn" data-act="add3">➕ 3장 더</button>'
+      + restartBtn();
+  } else {
+    if(G.duel.claim === null){
+      f.innerHTML = '<button type="button" class="btn icon" data-act="hint" aria-label="힌트">💡</button>'
+        + '<button type="button" class="btn claim p0" data-act="claim" data-p="0">🙋 엄마 세트!</button>'
+        + '<button type="button" class="btn claim p1" data-act="claim" data-p="1">🙋 시완 세트!</button>'
+        + '<button type="button" class="btn icon" data-act="restart" aria-label="새 게임">🔄</button>';
+    } else {
+      var p = G.duel.claim;
+      f.innerHTML = '<div class="claimbar'+(p===1?' p1':'')+'"><b>' + G.duel.names[p] + '</b> 카드 3장을 고르세요'
+        + (G.duel.limit ? '<span class="cd" id="cdNum">5</span>' : '')
+        + '</div><button type="button" class="btn" data-act="pass">그만</button>';
+      if(G.duel.limit) updateCd();
+    }
+  }
+}
+function updateCd(){
+  var el = $('cdNum');
+  if(!el) return;
+  el.textContent = String(Math.max(0, Math.ceil(G.duel.dead - Date.now()/1000)));
+}
+
+/* ================= 타이머 ================= */
+function startTimer(){
+  stopTimer();
+  G.t0 = Date.now() - G.elapsed*1000;
+  G.tick = setInterval(function(){
+    G.elapsed = Math.floor((Date.now()-G.t0)/1000);
+    var el = $('timeStat');
+    if(el) el.textContent = fmt(G.elapsed);
+  }, 400);
+}
+function stopTimer(){ if(G.tick){ clearInterval(G.tick); G.tick = 0; } }
+
+/* ================= 알림 ================= */
+var toastT = 0;
+function toast(msg, sub){
+  var t = $('toast');
+  t.innerHTML = msg + (sub ? '<span class="sub">'+sub+'</span>' : '');
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.classList.remove('on'); }, 2000);
+}
+
+/* ================= 놀이 시작 ================= */
+function startMode(mode, initial){
+  G.mode = mode;
+  G.over = false; G.armed = false; G.sel = []; G.judge = false;
+  G.hintLevel = 0; G.hintSet = null;
+  G.duel.claim = null;
+  stopCd();
+  $('over').hidden = true;
+  document.querySelector('.app').classList.remove('is-over');
+  renderSeg();
+  $('pairView').hidden = (mode !== 'pair');
+  $('boardView').hidden = (mode === 'pair');
+  if(mode === 'pair'){
+    $('acts').hidden = true;
+    startPair();
+  } else {
+    startBoard();
+  }
+  renderHud();
+  renderFooter();
+  if(!initial) savePrefs();
+}
+
+function startBoard(){
+  var n = (G.mode==='easy') ? 9 : 12;
+  G.board = dealBoard(n);
+  G.found = 0;
+  G.elapsed = 0;
+  G.sel = [];
+  G.hintLevel = 0; G.hintSet = null;
+  if(G.mode === 'duel') G.duel.scores = [0,0];
+  if(G.mode === 'duel') autoAddForDuel();
+  renderBoard();
+  startTimer();
+}
+
+function renderBoard(){
+  $('board').innerHTML = G.board.map(function(c,i){
+    var cls = 'card' + (G.sel.indexOf(i)>=0 ? ' sel' : '');
+    return '<button type="button" class="'+cls+'" data-card="'+i+'" aria-label="'+cardLabel(c)+'">'+cardSVG(c)+'</button>';
+  }).join('');
+  fitBoard();
+  markHint();
+}
+function markSel(){
+  var els = document.querySelectorAll('#board .card');
+  for(var i=0;i<els.length;i++){
+    var idx = +els[i].getAttribute('data-card');
+    els[i].classList.toggle('sel', G.sel.indexOf(idx)>=0);
+  }
+}
+function markHint(){
+  var els = document.querySelectorAll('#board .card');
+  for(var i=0;i<els.length;i++) els[i].classList.remove('hint');
+  if(!G.hintSet || !G.hintLevel) return;
+  for(var j=0;j<G.hintLevel && j<3;j++){
+    var el = document.querySelector('#board .card[data-card="'+G.hintSet[j]+'"]');
+    if(el) el.classList.add('hint');
+  }
+}
+function updateStats(){
+  var a = $('foundStat'); if(a) a.textContent = G.found;
+  var b = $('deckStat'); if(b) b.textContent = G.deck.length;
+  var c = $('s0'); if(c) c.textContent = G.duel.scores[0];
+  var d = $('s1'); if(d) d.textContent = G.duel.scores[1];
+}
+
+/* ================= 판 놀이 ================= */
+function onCard(i){
+  if(G.over || G.judge) return;
+  if(G.mode==='duel' && G.duel.claim===null){
+    toast('먼저 🙋 내 세트! 를 눌러 주세요');
+    return;
+  }
+  var at = G.sel.indexOf(i);
+  if(at>=0){ G.sel.splice(at,1); markSel(); return; }
+  if(G.sel.length>=3) return;
+  G.sel.push(i);
+  markSel();
+  if(G.sel.length===3) judgeBoard();
+}
+
+function judgeBoard(){
+  if(G.judge || G.over || G.sel.length!==3) return;
+  var idx = G.sel.slice();
+  var cards = idx.map(function(i){ return G.board[i]; });
+  var info = describe(cards);
+  var els = idx.map(function(i){ return document.querySelector('#board .card[data-card="'+i+'"]'); });
+  var p = (G.mode==='duel') ? G.duel.claim : -1;
+  G.judge = true;
+
+  if(info.ok){
+    els.forEach(function(el){ if(el) el.classList.add('good'); });
+    if(G.mode==='duel'){
+      G.duel.scores[p] += 1;
+      toast(G.duel.names[p] + ' +1!', okLine(info.badges));
+    } else {
+      G.found += 1;
+      toast('딱 맞았어요!', okLine(info.badges));
+    }
+    updateStats();
+    setTimeout(function(){
+      takeSet(idx);
+      G.sel = []; G.judge = false;
+      G.hintLevel = 0; G.hintSet = null;
+      if(G.mode==='duel'){
+        G.duel.claim = null; stopCd();
+        renderHud(); renderFooter();
+      }
+      renderBoard();
+      updateStats();
+      if(G.mode==='duel' && autoAddForDuel()){
+        renderBoard();
+        setTimeout(function(){ toast('판에 세트가 없어서 3장을 더 놓았어요'); }, 900);
+      }
+      checkEnd();
+    }, 520);
+  } else {
+    els.forEach(function(el){ if(el) el.classList.add('bad'); });
+    if(G.mode==='duel'){
+      G.duel.scores[p] = Math.max(0, G.duel.scores[p]-1);
+      updateStats();
+      toast(G.duel.names[p] + ' 실수!', info.msg + ' 다 같거나 다 달라야 해요.');
+    } else {
+      toast(info.msg, '다 같거나 다 달라야 해요.');
+    }
+    setTimeout(function(){
+      els.forEach(function(el){ if(el) el.classList.remove('bad'); });
+      G.sel = []; G.judge = false;
+      if(G.mode==='duel'){
+        G.duel.claim = null; stopCd();
+        renderHud(); renderFooter();
+      }
+      markSel();
+    }, 1000);
+  }
+}
+
+function takeSet(idx){
+  var keep = [];
+  for(var i=0;i<G.board.length;i++){
+    if(idx.indexOf(i)>=0){
+      if(G.deck.length) keep.push(G.deck.pop());
+    } else keep.push(G.board[i]);
+  }
+  G.board = keep;
+  /* 쉬운 판은 리필한 뒤에도 세트가 꼭 하나 있게 맞춰 준다 */
+  if(G.mode==='easy' && G.deck.length){
+    var guard = 0;
+    while(!findSet(G.board) && G.deck.length && guard++ < 30){
+      G.board[Math.floor(Math.random()*G.board.length)] = G.deck.pop();
+    }
+  }
+}
+
+function autoAddForDuel(){
+  if(G.mode!=='duel') return false;
+  if(!G.deck.length || G.board.length>=15 || findSet(G.board)) return false;
+  var n = Math.min(3, G.deck.length);
+  for(var i=0;i<n;i++) G.board.push(G.deck.pop());
+  return true;
+}
+
+function checkEnd(){
+  if(G.over) return;
+  if(G.deck.length===0 && !findSet(G.board)) finishBoard();
+}
+
+function finishBoard(){
+  G.over = true;
+  stopTimer();
+  var rows, title, emoji;
+  if(G.mode==='duel'){
+    var a = G.duel.scores[0], b = G.duel.scores[1];
+    rows = [['엄마', a + '점'], ['시완', b + '점']];
+    if(a===b){ emoji='🤝'; title='비겼어요!'; }
+    else if(a>b){ emoji='🏆'; title='엄마가 이겼어요!'; }
+    else { emoji='🏆'; title='시완이가 이겼어요!'; }
+    showOver(emoji, title, '두 사람 다 잘 찾았어요', rows);
+    return;
+  }
+  var key = (G.mode==='easy') ? 'set_best_9' : ('set_best_' + activeAttrs() + 'attr');
+  var prev = getBest(key);
+  var rec = {sets:G.found, secs:G.elapsed, at:Date.now()};
+  var fresh = saveBest(key, rec);
+  rows = [['찾은 세트', G.found + '개'], ['걸린 시간', fmt(G.elapsed)]];
+  var foot;
+  if(!prev) foot = '첫 기록이에요!';
+  else if(fresh) foot = '새 기록! (지난번 ' + prev.sets + '개)';
+  else foot = '지난 최고 ' + prev.sets + '개';
+  showOver('🎉', '판을 다 찾았어요!', foot, rows);
+}
+
+function showOver(emoji, title, sub, rows, onlyAgain){
+  var html = '<div class="sheet"><div class="ov-e">'+emoji+'</div><h2>'+title+'</h2>'
+    + (sub ? '<p class="sub">'+sub+'</p>' : '')
+    + '<div class="ov-rows">' + rows.map(function(r){
+        return '<div class="ov-row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';
+      }).join('') + '</div>'
+    + '<div class="ov-acts">'
+    + '<button type="button" class="btn primary" data-act="again">한 판 더</button>'
+    + (onlyAgain ? '' : '<button type="button" class="btn" data-act="closeOver">닫기</button>')
+    + '</div></div>';
+  var o = $('over');
+  o.innerHTML = html;
+  o.hidden = false;
+  $('toast').classList.remove('on');
+  document.querySelector('.app').classList.add('is-over');
+}
+
+/* ================= 힌트 · 3장 더 ================= */
+function hint(){
+  if(G.over) return;
+  if(G.mode==='duel' && G.duel.claim===null){
+    toast('먼저 🙋 내 세트! 를 눌러 주세요');
+    return;
+  }
+  var s = findSet(G.board);
+  if(!s){
+    toast('지금은 판에 세트가 없어요', G.mode==='board' ? '➕ 3장 더 를 눌러 보세요' : '');
+    return;
+  }
+  if(!G.hintSet || G.hintSet.join(',')!==s.join(',')){ G.hintSet = s; G.hintLevel = 0; }
+  G.hintLevel = (G.hintLevel + 1) % 3;
+  if(G.hintLevel===0) G.hintSet = null;
+  markHint();
+}
+function add3(){
+  if(G.over || G.mode!=='board') return;
+  if(!G.deck.length){ toast('더 놓을 카드가 없어요'); return; }
+  if(findSet(G.board)){ toast('아직 판에 세트가 있어요!'); return; }
+  if(G.board.length>=15){ toast('카드가 이미 많아요'); return; }
+  var n = Math.min(3, G.deck.length);
+  for(var i=0;i<n;i++) G.board.push(G.deck.pop());
+  G.hintLevel = 0; G.hintSet = null;
+  renderBoard();
+  updateStats();
+  checkEnd();
+}
+
+/* ================= 짝꿍 모드 ================= */
+function startPair(){
+  G.pair.i = 0;
+  G.pair.total = 10;
+  G.pair.first = 0;
+  nextPair();
+}
+function makeDecoys(c, a, b){
+  var ks = keys().slice();
+  shuffle(ks);
+  var used = {};
+  used[ckey(a)] = 1; used[ckey(b)] = 1; used[ckey(c)] = 1;
+  var out = [];
+  for(var t=0;t<ks.length && out.length<3;t++){
+    var k = ks[t], cand = [];
+    for(var v=0;v<3;v++){
+      if(v===c[k]) continue;
+      var d = copyCard(c); d[k] = v;
+      if(!used[ckey(d)]) cand.push(d);
+    }
+    if(cand.length){
+      var pick = cand[Math.floor(Math.random()*cand.length)];
+      used[ckey(pick)] = 1;
+      out.push(pick);
+    }
+  }
+  var guard = 0;
+  while(out.length<3 && guard++<200){
+    var r = randomCard();
+    if(!used[ckey(r)]){ used[ckey(r)] = 1; out.push(r); }
+  }
+  return out;
+}
+function nextPair(){
+  var p = G.pair;
+  if(p.i >= p.total){ finishPair(); return; }
+  var a = randomCard(), b = randomCard(), guard = 0;
+  while(sameCard(a,b) && guard++ < 80) b = randomCard();
+  if(sameCard(a,b)) b = randomCard();
+  var c = thirdOf(a,b);
+  var opts = makeDecoys(c,a,b).concat([c]);
+  shuffle(opts);
+  p.a = a; p.b = b; p.ans = c; p.opts = opts; p.lock = false; p.tries = 0;
+  renderPair();
+  renderHud();
+}
+function renderPair(){
+  var p = G.pair;
+  $('pA').innerHTML = cardSVG(p.a);
+  $('pB').innerHTML = cardSVG(p.b);
+  var slot = $('pSlot');
+  slot.className = 'slot';
+  slot.innerHTML = '<span class="q">?</span>';
+  $('pOpts').innerHTML = p.opts.map(function(c,i){
+    return '<button type="button" class="card" data-opt="'+i+'" aria-label="'+cardLabel(c)+'">'+cardSVG(c)+'</button>';
+  }).join('');
+  $('pFb').innerHTML = '<div class="msg">세트가 되는 카드를 하나 골라 보세요</div>';
+}
+function pickOpt(i){
+  var p = G.pair;
+  if(p.lock) return;
+  var c = p.opts[i];
+  var info = describe([p.a, p.b, c]);
+  var el = document.querySelector('.opts [data-opt="'+i+'"]');
+  if(info.ok){
+    p.lock = true;
+    if(p.tries === 0) p.first += 1;
+    var slot = $('pSlot');
+    slot.className = 'slot filled card';
+    slot.innerHTML = cardSVG(c);
+    slot.classList.add('good');
+    if(el) el.classList.add('good');
+    $('pFb').innerHTML = '<div class="msg ok">딱 맞았어요!</div>' + badgeHTML(info.badges);
+    renderHud();
+    setTimeout(function(){
+      p.i += 1;
+      if(p.i >= p.total) finishPair();
+      else nextPair();
+    }, 1250);
+  } else {
+    p.tries += 1;
+    if(el){
+      el.classList.add('bad');
+      setTimeout(function(){ el.classList.remove('bad'); }, 600);
+    }
+    $('pFb').innerHTML = '<div class="msg bad">' + info.msg + '</div>'
+      + '<div class="msg">다 같거나 다 달라야 해요</div>';
+  }
+}
+function finishPair(){
+  var p = G.pair;
+  var key = 'set_best_pair' + activeAttrs();
+  var prev = getBest(key);
+  var fresh = saveBest(key, {correct:p.first, total:p.total, at:Date.now()});
+  var foot;
+  if(!prev) foot = '첫 기록이에요!';
+  else if(fresh) foot = '새 기록! (지난번 ' + prev.correct + '개)';
+  else foot = '지난 최고 ' + prev.correct + '개';
+  showOver('🎉', p.first + '문제를 한 번에 맞혔어요!', foot,
+    [['한 번에 맞힌 문제', p.first + '개'], ['푼 문제', p.total + '문제']], true);
+}
+
+/* ================= 대결 ================= */
+function claim(p){
+  if(G.over || G.judge) return;
+  if(G.duel.claim !== null) return;
+  if(!findSet(G.board)){ toast('지금은 판에 세트가 없어요'); return; }
+  G.duel.claim = p;
+  G.sel = [];
+  markSel();
+  if(G.duel.limit){
+    G.duel.dead = Date.now()/1000 + 5;
+    startCd();
+  }
+  renderFooter();
+}
+function startCd(){
+  stopCd();
+  G.duel.cd = setInterval(function(){
+    if(G.duel.claim === null){ stopCd(); return; }
+    updateCd();
+    if(Date.now()/1000 >= G.duel.dead){
+      stopCd();
+      var p = G.duel.claim;
+      G.duel.claim = null;
+      G.sel = [];
+      markSel();
+      renderFooter();
+      toast('시간 초과!', G.duel.names[p] + ', 다음에 다시 찾아볼까요?');
+    }
+  }, 150);
+}
+function stopCd(){ if(G.duel.cd){ clearInterval(G.duel.cd); G.duel.cd = 0; } }
+
+/* ================= 버튼 ================= */
+function onAct(act, el){
+  if(act==='mode'){
+    var m = el.getAttribute('data-mode');
+    if(m && m!==G.mode) startMode(m);
+    return;
+  }
+  if(act==='attrs'){
+    var n = +el.getAttribute('data-n');
+    if(n===G.attrs) return;
+    G.attrs = n;
+    if(G.mode!=='pair'){
+      startMode(G.mode);
+    } else {
+      renderHud();
+      startMode('pair');
+    }
+    savePrefs();
+    return;
+  }
+  if(act==='hint'){ hint(); return; }
+  if(act==='add3'){ add3(); return; }
+  if(act==='restart'){
+    if(G.armed){
+      G.armed = false;
+      clearTimeout(G.armT);
+      startMode(G.mode);
+    } else {
+      G.armed = true;
+      toast('한 번 더 누르면 새로 시작해요');
+      renderFooter();
+      clearTimeout(G.armT);
+      G.armT = setTimeout(function(){ G.armed = false; renderFooter(); }, 2600);
+    }
+    return;
+  }
+  if(act==='claim'){ claim(+el.getAttribute('data-p')); return; }
+  if(act==='limit'){
+    G.duel.limit = !G.duel.limit;
+    savePrefs();
+    if(G.duel.claim!==null){
+      if(G.duel.limit){ G.duel.dead = Date.now()/1000 + 5; startCd(); }
+      else stopCd();
+    }
+    renderHud();
+    renderFooter();
+    return;
+  }
+  if(act==='pass'){
+    if(G.duel.claim!==null){
+      G.duel.claim = null;
+      G.sel = [];
+      stopCd();
+      markSel();
+      renderFooter();
+    }
+    return;
+  }
+  if(act==='again'){ startMode(G.mode); return; }
+  if(act==='closeOver'){
+    $('over').hidden = true;
+    document.querySelector('.app').classList.remove('is-over');
+    return;
+  }
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-act]') : null;
+  if(t){ e.preventDefault(); onAct(t.getAttribute('data-act'), t); return; }
+  var c = e.target.closest ? e.target.closest('[data-card]') : null;
+  if(c){ e.preventDefault(); onCard(+c.getAttribute('data-card')); return; }
+  var o = e.target.closest ? e.target.closest('[data-opt]') : null;
+  if(o){ e.preventDefault(); pickOpt(+o.getAttribute('data-opt')); return; }
+});
+
+var rzT = 0;
+function refit(){
+  clearTimeout(rzT);
+  rzT = setTimeout(function(){
+    if(!$('boardView').hidden) fitBoard();
+  }, 90);
+}
+window.addEventListener('resize', refit);
+window.addEventListener('orientationchange', refit);
+if(window.visualViewport) window.visualViewport.addEventListener('resize', refit);
+
+/* ================= 시작 ================= */
+loadPrefs();
+startMode(G.mode, true);
+/* 첫 화면에서 판이 화면 크기를 잡은 뒤 한 번 더 맞춘다 */
+setTimeout(function(){ if(!$('boardView').hidden) fitBoard(); }, 60);
+
+/* ================= 점검용 창구 ================= */
+window.__set = {
+  state: function(){
+    return {
+      mode:G.mode, attrs:G.attrs, activeAttrs:activeAttrs(),
+      deck:G.deck.length, board:G.board.map(copyCard),
+      found:G.found, elapsed:G.elapsed, over:G.over,
+      sel:G.sel.slice(), hintLevel:G.hintLevel, hintSet:G.hintSet,
+      pair:{i:G.pair.i, total:G.pair.total, first:G.pair.first, ans:G.pair.ans, opts:G.pair.opts.map(copyCard), a:G.pair.a, b:G.pair.b},
+      duel:{scores:G.duel.scores.slice(), claim:G.duel.claim, limit:G.duel.limit}
+    };
+  },
+  makeDeck: makeDeck,
+  isSet: isSet,
+  thirdOf: thirdOf,
+  describe: describe,
+  findSet: function(bd){ return findSet(bd); },
+  dealBoard: function(n){ return dealBoard(n); },
+  setMode: function(m, attrs){ if(attrs) G.attrs = attrs; startMode(m); },
+  setBoard: function(cards, deck){
+    G.board = cards.map(copyCard);
+    G.deck = (deck||[]).map(copyCard);
+    G.sel = []; G.judge = false; G.hintLevel = 0; G.hintSet = null;
+    renderBoard(); updateStats();
+  },
+  showOver: showOver,
+  finishBoard: finishBoard
+};
+})();
+</script>
+</body>
+</html>
