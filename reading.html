@@ -9,6 +9,7 @@
   · 🎙️ 녹음 시작 → 그만 녹음 → ▶ 내 목소리 듣기 로 바로 다시 들어요.
     (마이크 녹음은 https 페이지에서만 되고, 사파리 첫 녹음 때 '마이크 허용'을 눌러 주세요.)
     녹음한 소리는 이 기기 안에만 있고 어디로도 보내지 않아요(새로 고치면 사라져요).
+  · 녹음 버튼 아래 📞 카일리랑 통화하기 → 피클 앱 통화(pickle://call)로 바로 이어져요.
   · 외부 CDN·이미지·폰트 파일 없이 혼자서 동작해요.
 -->
 <html lang="ko">
@@ -58,7 +59,7 @@
     padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);
   }
   button{font-family:inherit;color:inherit}
-  button:focus-visible,audio:focus-visible{outline:3px solid #b9dcab;outline-offset:2px}
+  button:focus-visible,audio:focus-visible,a:focus-visible{outline:3px solid #b9dcab;outline-offset:2px}
 
   .page{max-width:720px;margin:0 auto;padding:0 clamp(14px,4.5vw,26px) calc(26px + var(--safe-b))}
 
@@ -200,6 +201,18 @@
   .again-btn:active{transform:scale(.985)}
   .again-btn:hover{background:#f5fbf1}
 
+  /* ---------- 카일리랑 통화하기 ---------- */
+  .call-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:12px;min-height:52px;padding:0 16px;border-radius:16px;
+    background:var(--leaf-pale);border:1px solid #d6ebc8;color:var(--leaf-deep);
+    font-size:.98rem;font-weight:900;letter-spacing:-.02em;text-decoration:none;
+    touch-action:manipulation;transition:transform .12s,background .15s;
+  }
+  .call-btn:active{transform:scale(.982)}
+  .call-btn:hover{background:#e7f4dd}
+  .call-btn .ico{font-size:1.05rem;line-height:1}
+
   .rec-note{
     margin:11px 0 0;font-size:.8rem;font-weight:800;line-height:1.55;
     color:#8b6a1e;background:#fffaea;border:1px solid #f2e3bd;border-radius:13px;padding:10px 12px;
@@ -272,6 +285,8 @@
         </div>
 
         <p class="rec-note" id="recNote" hidden role="status"></p>
+
+        <a class="call-btn" href="pickle://call" aria-label="카일리랑 통화하기 (피클 앱에서 통화가 열려요)"><span class="ico" aria-hidden="true">📞</span>카일리랑 통화하기</a>
       </div>
 
       <p class="rec-tip">처음 녹음할 때 사파리가 <b>마이크 사용</b>을 물으면 <b>허용</b>을 눌러 주세요. 녹음한 소리는 이 기기 안에만 있고, 새로 고치면 사라져요.</p>
