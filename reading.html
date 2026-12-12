@@ -3,9 +3,9 @@
   오늘의 국어 읽기 · 매일 새 동시·짧은 글 + 내 목소리 녹음 (단일 HTML 파일)
   · 사용법: 사파리로 열고, 아이폰/아이패드는 '홈 화면에 추가'하면 앱처럼 쓸 수 있어요.
   · 36편(동시 12 · 이야기 7 · 옛이야기 3 · 알아보기 8 · 속담 3 · 사자성어 3)을 요일에 맞춰 보여 줘요.
-    화·수요일 = 시 12편 순서대로(6주에 한 바퀴) / 월·목요일 = 이야기·옛이야기·알아보기·속담·사자성어 24편 순서대로(12주에 한 바퀴)
-    / 금·토·일은 바로 앞 월·목 글을 '다시 읽기'로 보여 줘요. (한국 시간 기준)
-  · 오른쪽 위 배지(‘시 3번째’ · ‘지난 목요일 글’ …)를 누르면 글 목록 시트가 열려요.
+    화·수요일 = 시 12편 순서대로(6주에 한 바퀴) / 월·목·금·토·일 = 이야기·옛이야기·알아보기·속담·사자성어 24편 순서대로(12주에 한 바퀴)
+    요일과 상관없이 매일매일 그 종류의 다음 편으로 넘어가요 — 금·토·일에도 새 글이 나와요. (한국 시간 기준)
+  · 오른쪽 위 배지(‘시 3번째’ · ‘긴 글 5번째’ …)를 누르면 글 목록 시트가 열려요.
     시 12편 · 긴 글 24편(속담·사자성어 6편 포함) 중 아무 글이나 골라 다시 읽을 수 있고, 다른 글을 보는 동안에는
     위에 ‘오늘 글 「…」 보기’ 줄이 떠서 한 번에 오늘 글로 돌아올 수 있어요.
   · 글 아래 💡 생각 질문 하나로 엄마와 이야기를 나누고, 읽은 생각을 피클 채팅·전화로 카일리에게 말해 봐요.
@@ -389,7 +389,7 @@
       <p class="rec-tip">처음 녹음할 때 사파리가 <b>마이크 사용</b>을 물으면 <b>허용</b>을 눌러 주세요. 녹음한 소리는 이 기기 안에만 있고, 새로 고치면 사라져요.</p>
     </section>
 
-    <p class="foot">화·수는 시, 월·목은 긴 글 · 금·토·일은 지난 글을 다시 읽어요<br>오른쪽 위 버튼을 누르면 지난 글도 골라 읽을 수 있어요</p>
+    <p class="foot">화·수는 시, 나머지 요일은 긴 글 · 매일매일 다음 편으로 넘어가요<br>오른쪽 위 버튼을 누르면 지난 글도 골라 읽을 수 있어요</p>
   </main>
 </div>
 
@@ -1013,11 +1013,11 @@
 
   /* ---------- 요일별 배치 ----------
      화·수 = 시(12편 순서대로, 6주에 한 바퀴)
-     월·목 = 이야기·옛이야기·알아보기·속담·사자성어(24편 순서대로, 12주에 한 바퀴)
-     금·토·일 = 바로 앞 월·목 글을 '다시 읽기'로 보여 줘요
+     월·목·금·토·일 = 이야기·옛이야기·알아보기·속담·사자성어(24편 순서대로, 12주에 한 바퀴)
+     → 어느 요일이든 그 종류의 '다음 편'으로 매일 한 편씩 넘어가요(금·토·일에도 새 글이 나와요).
      ============================================ */
   function isPoemDay(dow) { return dow === 2 || dow === 3; }
-  function isProseDay(dow) { return dow === 1 || dow === 4; }
+  function isProseDay(dow) { return !isPoemDay(dow); }   // 월·목·금·토·일 다섯 요일
 
   // 그날까지 그 종류의 글이 몇 번째인지 (1부터)
   function slotNo(isKind, dayMs) {
@@ -1030,16 +1030,10 @@
 
   function pieceFor(k) {
     var dayMs = kstDayStart();
-    if (isPoemDay(k.dow)) {
-      return { list: POEMS, i: (slotNo(isPoemDay, dayMs) - 1) % POEMS.length, exact: true, slotDow: k.dow };
-    }
-    if (isProseDay(k.dow)) {
-      return { list: PROSE, i: (slotNo(isProseDay, dayMs) - 1) % PROSE.length, exact: true, slotDow: k.dow };
-    }
-    var back = 1;
-    while (back < 8 && !isProseDay(dowOf(dayMs - back * 86400000))) back++;
-    var slotMs = dayMs - back * 86400000;
-    return { list: PROSE, i: (slotNo(isProseDay, slotMs) - 1) % PROSE.length, exact: false, slotDow: dowOf(slotMs) };
+    var isPoem = isPoemDay(k.dow);
+    var kind = isPoem ? isPoemDay : isProseDay;
+    var list = isPoem ? POEMS : PROSE;
+    return { list: list, i: (slotNo(kind, dayMs) - 1) % list.length, exact: true, slotDow: k.dow };
   }
 
   /* ---------- 화면 그리기 ----------
@@ -1066,9 +1060,7 @@
     return out;
   }
   function todayLabel(sel) {
-    return sel.exact
-      ? (sel.list === POEMS ? '시 ' : '긴 글 ') + (sel.i + 1) + '번째'
-      : '지난 ' + WEEK[sel.slotDow] + '요일 글';
+    return (sel.list === POEMS ? '시 ' : '긴 글 ') + (sel.i + 1) + '번째';
   }
 
   function paint() {
@@ -1108,9 +1100,7 @@
     $('thinkQ').textContent = p.q;
 
     $('dayNum').textContent = onToday
-      ? (sel.exact
-          ? WEEK[k.dow] + '요일 · ' + kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째'
-          : WEEK[k.dow] + '요일 · ' + WEEK[sel.slotDow] + '요일 글을 다시 보여 줘요')
+      ? WEEK[k.dow] + '요일 · ' + kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째'
       : kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째 · 골라 읽는 중';
 
     var back = $('backBar');
