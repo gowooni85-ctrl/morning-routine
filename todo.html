@@ -11,15 +11,17 @@
     (끝낸 기록은 이 브라우저에 저장돼서 새로고침해도 남아요)
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
-    (월~목: 수학숙제·눈높이 국어 5쪽 / 금·토·일: 페파피그 듣기·사이쇼키즈 듣기 / 매일: 국어 읽기·전래동화 듣기·이번 주 트롤 영어)
-    영어 영상 셋(페파피그·사이쇼키즈·전래동화)은 2026-12-11(금)부터, 트롤 영어는 2026-12-14(월)부터 들어와요.
-    영어 영상은 2026-12-11이 1번째 편이고, 트롤은 매주 월요일에 다음 편(001편 → 002편 …)으로 바뀌어요.
+    (월~목: 수학숙제·눈높이 국어 쓰기노트 / 금·토·일: 페파피그 듣기·사이쇼키즈 듣기 / 매일: 국어 읽기·전래동화 듣기)
+    영어 영상 셋(페파피그·사이쇼키즈·전래동화)은 2026-12-11(금)부터 들어와요.
+    영어 영상은 2026-12-11이 1번째 편이고, 30일마다 처음 편으로 돌아가요.
+    ('이번 주 트롤 영어'는 2026-12-13부터 잠시 보류 — 요일표에도 오늘 목록에도 넣지 않아요.
+     트롤 영어 미니앱 자체는 그대로 있고, 🔁 요일표에서 직접 넣으면 다시 나와요.)
     '국어 읽기' 카드 아래 '📖 오늘의 읽기 글 & 녹음하기'는 사파리에서 열리는 reading.html로 가요.
     (화·수는 시, 월·목·금·토·일은 긴 글 — 매일 다음 편으로 바뀌어요)
     영어 듣기·전래동화 카드는 그날 볼 유튜브 영상 링크가 붙어요.
     영상은 페파피그 30편·사이쇼키즈 30편·EBS 전래동화 30편을 2026-12-11(1번째 편)부터 하루에 한 편씩,
     30일마다 처음 편으로 돌아가며 보여 줘요.
-    예전 저장값의 '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바뀌고,
+    예전 저장값의 '눈높이 국어 3쪽'·'눈높이 국어 5쪽'은 '눈높이 국어 쓰기노트'로 이름만 바뀌고,
     '국어 읽기'는 매일(금·토·일도) 오늘 목록에 들어가요. '영어 스펠링'·'화상영어'·'Connect 1'은 이제 하지 않아서
     예전 판이 자동으로 넣어 둔 것만 한 번 빼고, 직접 넣은 다른 숙제·끝낸 개수·기록은 그대로 둬요.
     상단 🔁 버튼에서 숙제마다 들어갈 요일을 보고·고치고·지울 수 있어요.
@@ -593,7 +595,7 @@
       <button type="submit">추가</button>
     </form>
     <button class="daily-fill" id="dailyFill" type="button">지금 오늘 목록에 바로 채우기</button>
-    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학숙제·눈높이 국어 5쪽은 월~목, 페파피그·사이쇼키즈는 금·토·일, 국어 읽기·전래동화는 매일 들어와요. 영어 영상 셋은 12월 11일(금)부터, 트롤 영어는 12월 14일(월)부터 매주 월요일에 새 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
+    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학숙제·눈높이 국어 쓰기노트는 월~목, 페파피그·사이쇼키즈는 금·토·일, 국어 읽기·전래동화는 매일 들어와요. 영어 영상 셋은 12월 11일(금)부터 하루에 한 편씩 다음 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
   </div>
 </div>
 
@@ -724,18 +726,18 @@
     { emoji: '✏️', text: '받아쓰기' }
   ];
   var DAILY_MAX = 12;
-  var SCHEDULE_VERSION = 13;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가 · 12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일, 영어 영상 셋은 2026-12-11(금)부터(그날이 1번째 편) · 13: '국어 읽기'를 금·토·일에도(매일)
+  var SCHEDULE_VERSION = 14;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가 · 12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일, 영어 영상 셋은 2026-12-11(금)부터(그날이 1번째 편) · 13: '국어 읽기'를 금·토·일에도(매일) · 14: '이번 주 트롤 영어' 보류(요일표·오늘 목록에서 빼기) · '눈높이 국어 5쪽' → '눈높이 국어 쓰기노트'
   var SPELLING = '영어 스펠링';
   var LEGACY_QUIZ = '영어 스펠링 퀴즈';
   var OLD_UNITS = ['하상영어', '화성영어'];   // v6에서 '화상영어'로 이름을 고쳐요 (예전 저장값 자동 정리)
   var UNIT = '화상영어';
-  var KOR = '눈높이 국어 5쪽';
-  var OLD_KOR = '눈높이 국어 3쪽';
+  var KOR = '눈높이 국어 쓰기노트';            // v14: '눈높이 국어 5쪽' → '쓰기노트'
+  var OLD_KOR = ['눈높이 국어 3쪽', '눈높이 국어 5쪽'];   // 예전 이름 (이름만 바꿔요)
   var READING = '국어 읽기';
   var PEPPA = '페파피그 듣기';       // v10: 영어 듣기 두 개는 월~일 매일
   var SCISHOW = '사이쇼키즈 듣기';
   var TALE = '전래동화 듣기';       // v11: EBS 키즈 [그림책 뿡뿡뿡] 전래동화 30편을 하루에 한 편씩 (매일)
-  var TROLL = '이번 주 트롤 영어';   // v11: 매일 들어오되, 2026-12-14(월)부터 주 1편
+  var TROLL = '이번 주 트롤 영어';   // v11에서 넣었다가 v14에서 보류 — 요일표에 넣지 않아요 (나중에 다시 쓸 수 있게 상수·링크·회차 셈법은 남겨 둠)
   var TROLL_EPOCH = Date.UTC(2026, 11, 14);   // 2026-12-14(월) = 1주차(001편)
   var TROLL_CYCLE = 61;                        // 61주마다 처음 편으로 돌아가요
   var VIDEO_START = Date.UTC(2026, 11, 11);    // 영어 영상 셋은 2026-12-11(금)부터 오늘 목록에 들어와요
@@ -754,14 +756,14 @@
   //  v11: 수학·국어 셋은 월~목만, 영어 영상 셋(페파피그·사이쇼키즈·전래동화)과 트롤은 매일(금·토·일도).
   //  v12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일 — 영어 영상 셋은 2026-12-11(금)부터.
   //  v13: '국어 읽기'는 금·토·일에도 들어와요 — 읽기는 매일이에요.
+  //  v14: '이번 주 트롤 영어'는 잠시 보류 — 요일표에서 빼요. '눈높이 국어 5쪽'은 '눈높이 국어 쓰기노트'로.
   var CANON = [
     { text: '수학숙제', days: [1, 2, 3, 4] },
     { text: KOR, days: [1, 2, 3, 4] },
     { text: READING, days: ALL_DAYS.slice() },
     { text: PEPPA, days: [5, 6, 0] },
     { text: SCISHOW, days: [5, 6, 0] },
-    { text: TALE, days: ALL_DAYS.slice() },
-    { text: TROLL, days: ALL_DAYS.slice() }
+    { text: TALE, days: ALL_DAYS.slice() }
   ];
   var TOAST_MS = 3500;
   var DONE_MAX = 60;            // 오늘 끝낸 숙제 기록은 60개까지 보관해요
@@ -866,6 +868,12 @@
     if (oldV < 13) {
       s.tasks = addV13Tasks(s, s.tasks);
     }
+    // v14: '이번 주 트롤 영어'는 보류 — 예전 판이 자동(🔁)으로 넣어 둔 트롤 숙제를 오늘 목록에서 빼요.
+    //  '눈높이 국어 5쪽'(예전 '3쪽')은 '눈높이 국어 쓰기노트'로 이름만 바꿔요(id·순서·🔁 표시 그대로).
+    //  직접 적어 넣은(daily가 아닌) 숙제·다른 숙제·끝낸 개수(cleared)·소리 설정은 그대로 둬요.
+    if (oldV < 14) {
+      s.tasks = migrateV14Tasks(s.tasks);
+    }
     s.lastDailySeedDate = typeof s.lastDailySeedDate === 'string' ? s.lastDailySeedDate : '';
     if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); s.done = []; }
     return s;
@@ -911,6 +919,7 @@
   }
 
   function isOldUnit(text) { return OLD_UNITS.indexOf(text) >= 0; }
+  function isOldKor(text) { return OLD_KOR.indexOf(text) >= 0; }
   // v6: '하상영어'·'화성영어'를 '화상영어'로 이름만 바꿔요(오늘 목록). id·이모지·순서·체크·
   // 다른 숙제는 그대로 두고, 이미 '화상영어'가 있으면 겹치지 않게 옛 이름 항목만 빼요.
   function renameOldUnitTasks(tasks) {
@@ -950,23 +959,46 @@
   function isConnect(text) { return normName(text) === 'connect1'; }
   // v9: '받아쓰기'는 기기에 남아 있던 것만 정리해요 (띄어쓰기 차이는 같은 숙제로 봐요).
   function isDictation(text) { return normName(text) === normName('받아쓰기'); }
-  // v8: '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바꾸고,
+  // v8: '눈높이 국어 3쪽'은 '눈높이 국어 5쪽'으로 이름만 바꾸고(지금은 '쓰기노트'가 정식 이름),
   //  '영어 스펠링'·'화상영어'는 이제 하지 않아서 자동으로 들어온 것(🔁 daily)만 빼요.
-  //  이미 '눈높이 국어 5쪽'이 있으면 겹치지 않게 옛 것만 빼고,
+  //  이미 정식 이름이 있으면 겹치지 않게 옛 것만 빼고,
   //  직접 적어 넣은(daily가 아닌) 숙제는 이름이 같아도 그대로 둬요.
   function migrateV8Tasks(tasks) {
     var hasKor = tasks.some(function (t) { return t.text === KOR; });
     var out = [];
     tasks.forEach(function (t) {
-      if (t.text === OLD_KOR) {
-        if (!t.daily) { out.push(t); return; }     // 직접 적어 넣은 '눈높이 국어 3쪽'은 그대로
-        if (hasKor) return;                        // 이미 '눈높이 국어 5쪽'이 있으면 옛 것만 빼요
+      if (isOldKor(t.text)) {
+        if (!t.daily) { out.push(t); return; }     // 직접 적어 넣은 옛 이름은 그대로
+        if (hasKor) return;                        // 이미 정식 이름이 있으면 옛 것만 빼요
         hasKor = true;
         t.text = KOR;                              // 이름만 바꿔요 (id·순서·🔁 표시 그대로)
         out.push(t);
         return;
       }
       if (t.daily && (t.text === SPELLING || t.text === UNIT || isOldUnit(t.text))) return;
+      out.push(t);
+    });
+    return out;
+  }
+  // v14: '이번 주 트롤 영어'는 잠시 보류예요. 예전 판이 자동(🔁)으로 넣어 둔 트롤 숙제만 오늘 목록에서 빼고,
+  //  '눈높이 국어 5쪽'(예전 '3쪽')은 '눈높이 국어 쓰기노트'로 이름만 바꿔요.
+  //  직접 적어 넣은(🔁가 아닌) 숙제·id·순서·다른 숙제·끝낸 개수는 그대로 둬요.
+  function migrateV14Tasks(tasks) {
+    var hasKor = tasks.some(function (t) { return t.text === KOR; });
+    var out = [];
+    tasks.forEach(function (t) {
+      if (isTrollTask(t.text)) {
+        if (!t.daily) { out.push(t); return; }     // 직접 적어 넣은 트롤 숙제는 그대로
+        return;                                    // 예전 판이 자동으로 넣은 트롤 숙제는 빼요
+      }
+      if (isOldKor(t.text)) {
+        if (!t.daily) { out.push(t); return; }     // 직접 적어 넣은 옛 이름은 그대로
+        if (hasKor) return;                        // 이미 '눈높이 국어 쓰기노트'가 있으면 옛 것만 빼요
+        hasKor = true;
+        t.text = KOR;                              // 이름만 바꿔요 (id·순서·🔁 표시 그대로)
+        out.push(t);
+        return;
+      }
       out.push(t);
     });
     return out;
@@ -982,13 +1014,12 @@
     });
     return tasks;
   }
-  // v11: '전래동화 듣기'와 '이번 주 트롤 영어'를 오늘 목록에 넣어요(중복 없이, 뒤에 붙여요).
-  //  트롤 영어는 2026-12-14(월) 전에는 넣지 않아요(그 전에는 요일표에만 보여요).
+  // v11: '전래동화 듣기'를 오늘 목록에 넣어요(중복 없이, 뒤에 붙여요).
+  //  '이번 주 트롤 영어'는 v14에서 보류라 넣지 않아요(예전에 넣어 둔 것은 migrateV14Tasks가 빼요).
   function addV11Tasks(tasks) {
     if (!tasks.length) return tasks;
     var add = [];
     if (videoReady()) add.push(TALE);
-    if (trollReady()) add.push(TROLL);
     add.forEach(function (text) {
       if (tasks.some(function (t) { return normName(t.text) === normName(text); })) return;
       tasks.push({ id: uid(), text: text, emoji: dailyEmoji(text), daily: true });
@@ -1036,7 +1067,7 @@
         if (!text) return;
         if (oldV < 6 && isOldUnit(text)) text = UNIT;   // v6: '하상영어'·'화성영어' → '화상영어'
         if (items.some(function (x) { return x.text === text; })) return;
-        if (canonIndex(text) >= 0 || text === OLD_KOR) hadDefault = true;
+        if (canonIndex(text) >= 0 || isOldKor(text)) hadDefault = true;
         var days = (it && typeof it === 'object' && Array.isArray(it.days)) ? normDays(it.days) : null;
         items.push({ text: text, days: days });
       });
@@ -1050,7 +1081,7 @@
       //  이제 하지 않는 '영어 스펠링'·'화상영어'는 요일표에서 빼요. 다른 숙제의 요일은 그대로 둬요.
       if (oldV < 8) {
         items = items.map(function (it) {
-          return it.text === OLD_KOR ? { text: KOR, days: it.days } : it;
+          return isOldKor(it.text) ? { text: KOR, days: it.days } : it;
         });
         items = items.filter(function (it) {
           return !(it.text === SPELLING || it.text === UNIT || isOldUnit(it.text));
@@ -1072,12 +1103,27 @@
           items.push({ text: text, days: ALL_DAYS.slice() });
         });
       }
-      // v11: '전래동화 듣기'·'이번 주 트롤 영어'를 요일표에 매일로 넣어요.
-      //  수학숙제·눈높이 국어 5쪽·국어 읽기는 아래 canonDays 정리에서 월~목으로 바뀌어요.
+      // v11: '전래동화 듣기'를 요일표에 매일로 넣어요. (트롤 영어는 v14에서 보류 — 넣지 않아요)
+      //  수학숙제·눈높이 국어·국어 읽기는 아래 canonDays 정리에서 월~목으로 바뀌어요.
       if (oldV < 11) {
-        [TALE, TROLL].forEach(function (text) {
+        [TALE].forEach(function (text) {
           if (items.some(function (it) { return normName(it.text) === normName(text); })) return;
           items.push({ text: text, days: ALL_DAYS.slice() });
+        });
+      }
+      // v14: '이번 주 트롤 영어'는 보류 — 요일표에서 빼고, '눈높이 국어 5쪽'은 '눈높이 국어 쓰기노트'로 이름만 바꿔요.
+      //  (요일은 바로 아래 canonDays 정리에서 월~목으로 그대로 맞춰요)
+      if (oldV < 14) {
+        items = items.filter(function (it) { return !isTrollTask(it.text); });
+        items = items.map(function (it) {
+          return isOldKor(it.text) ? { text: KOR, days: it.days } : it;
+        });
+        var seenV14 = {};
+        items = items.filter(function (it) {
+          var k = normName(it.text);
+          if (seenV14[k]) return false;
+          seenV14[k] = true;
+          return true;
         });
       }
       // 예전 저장값(요일 구분 없음)은 정식 요일표로 옮겨요.
