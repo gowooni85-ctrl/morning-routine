@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시완일보 · 2026년 12월 13일 일요일</title>
+<style>
+@font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Regular.ttf");font-weight:400;font-display:block}
+@font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Bold.ttf");font-weight:700;font-display:block}
+@font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-ExtraBold.ttf");font-weight:800;font-display:block}
+
+:root{
+  --ink:#111111; --navy:#102A43; --navy2:#1A365D; --muted:#4E5A66;
+  --hair:#C6CDD5; --hair2:#DDE3E9; --paper:#FFFFFF; --cream:#FBF7EE;
+  --peach:#FBE7D6; --peach-ink:#96471C; --mint:#E9F3EC; --mint-ink:#2C6647;
+  --sky:#EDF3F9; --sky-ink:#1F4E79; --gold:#B8860B;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#E8EAED}
+
+/* ================= 화면(웹) ================= */
+body{font-family:"IB","NanumGothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);
+  -webkit-text-size-adjust:100%}
+.bar{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;
+  padding:10px 14px;background:rgba(16,42,67,.97);color:#fff;font-size:13px}
+.bar b{font-weight:700;letter-spacing:.02em}
+.bar .sp{flex:1}
+.bar a,.bar button{font:inherit;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:99px;
+  padding:7px 13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bar a.main{background:#fff;color:var(--navy);font-weight:700}
+.sheet{max-width:760px;margin:14px auto 28px;background:var(--paper);
+  padding:22px 20px 26px;box-shadow:0 2px 18px rgba(16,42,67,.12);border-radius:2px}
+.sheet h1,.sheet h2,.sheet h3,.sheet p,.sheet ul,.sheet figure,.sheet ol{margin:0}
+
+.mast{text-align:center;border-bottom:3px double var(--navy);padding-bottom:10px}
+.mast h1{font-size:38px;font-weight:800;letter-spacing:.06em;color:var(--navy2);
+  display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.1}
+.mast h1 svg{width:38px;height:33px;flex:none}
+.mast .date{font-size:12px;color:var(--muted);letter-spacing:.02em;margin-top:7px}
+.cheer{margin-top:10px;background:var(--cream);border-radius:8px;padding:9px 12px;
+  font-size:13.5px;line-height:1.55;color:#3B3025;text-align:left}
+.cheer b{color:var(--peach-ink)}
+.cheer .mis{display:block;margin-top:3px;font-size:12.5px;color:#5A4A38}
+.cheer .mis::before{content:"✏️ "}
+
+.kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  color:var(--peach-ink);background:var(--peach);border-radius:99px;padding:3px 10px}
+.w{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;
+  text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.2px;
+  text-underline-offset:2.5px;text-decoration-color:#8A6A4A}
+.w:active{background:#FBE3C9}
+figure img{display:block;width:100%;height:auto;border-radius:3px}
+figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
+  padding-top:4px;border-top:1px solid var(--hair2);word-break:keep-all}
+.credit{color:#7C8794}
+
+.lead{margin-top:16px;border-bottom:1px solid var(--hair);padding-bottom:14px}
+.lead h2{font-size:30px;line-height:1.22;font-weight:800;color:var(--navy);letter-spacing:-.01em;
+  margin:8px 0 6px;word-break:keep-all}
+.deck{font-size:15px;line-height:1.55;font-weight:700;color:var(--navy2);word-break:keep-all}
+.lead-body{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.lead-body p{font-size:15px;line-height:1.78;word-break:keep-all;margin-bottom:8px}
+.lead-body p:last-child{margin-bottom:0}
+
+.mid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.colA,.colB{display:flex;flex-direction:column}
+.art{padding:14px 0;border-bottom:1px solid var(--hair2)}
+.art:last-child{border-bottom:0}
+.art h3{font-size:20px;line-height:1.3;font-weight:800;color:var(--navy);margin:6px 0 7px;
+  letter-spacing:-.005em;word-break:keep-all}
+.art p{font-size:14.5px;line-height:1.76;word-break:keep-all;margin-bottom:7px}
+.art p:last-child{margin-bottom:0}
+.art .fig{margin:9px 0 2px}
+.art figure{max-width:330px}
+
+table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.4;margin-top:8px}
+th,td{border:1px solid var(--hair);padding:4px 6px;text-align:left}
+th{background:var(--sky);color:var(--navy);font-weight:700}
+td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tcap{font-size:10.5px;color:#6A7480;margin-top:5px}
+.bars{margin-top:8px}
+.bars .r{display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:center;margin-bottom:5px}
+.bars .lb{font-weight:800;color:var(--navy);font-size:12px}
+.bars .track{height:20px;background:#E7EDF3;border-radius:4px;display:flex;align-items:center;overflow:hidden}
+.bars .fill{height:100%;border-radius:4px;background:var(--navy);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:6px;color:#fff;font-weight:800;font-size:10.5px;min-width:58px}
+.bars .r:nth-child(2) .fill{background:#7FA8C9}
+.bars .axis{display:flex;justify-content:space-between;color:#6A7480;font-size:10px;padding-left:52px;margin-top:2px}
+.info{font-size:12px;line-height:1.5;background:var(--cream);border-left:3px solid #C97B4A;
+  padding:6px 9px;margin-top:8px;word-break:keep-all}
+.fact{font-size:11.5px;line-height:1.5;background:#EDF3F9;border-radius:5px;padding:6px 9px;
+  margin-top:8px;color:#243B52;word-break:keep-all}
+.fact b{color:var(--navy);margin-right:5px}
+
+.bottom{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.box{border:1px solid var(--hair);border-radius:8px;padding:11px 12px 12px;background:var(--cream)}
+.box h3{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.04em;margin-bottom:7px;
+  display:flex;align-items:center;gap:6px}
+.box h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.box .big{font-size:26px;font-weight:800;color:var(--navy2);letter-spacing:.12em;line-height:1.1}
+.box .hanja{font-size:11.5px;color:var(--muted);margin-top:3px}
+.box .mean{font-size:12.5px;line-height:1.6;margin-top:7px;word-break:keep-all}
+.box .ex{font-size:11.5px;color:#6A5540;line-height:1.55;margin-top:5px;word-break:keep-all}
+.proverb .big{font-size:17px;letter-spacing:-.01em;color:var(--navy2)}
+.quiz ol{margin:0;padding-left:0;list-style:none}
+.quiz li{font-size:12.5px;line-height:1.55;margin-bottom:7px;display:grid;
+  grid-template-columns:16px 1fr auto;gap:6px;align-items:start}
+.quiz .qn{font-weight:800;color:var(--peach-ink)}
+.ox{display:flex;gap:5px}
+.ox button{width:25px;height:25px;border-radius:50%;border:1.5px solid #A8703F;background:#fff;
+  font:inherit;font-size:12.5px;font-weight:800;color:#8A6034;cursor:pointer;line-height:1;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.ox button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.answer{font-size:10.5px;color:#7A6520;margin-top:7px}
+
+.dict{margin-top:14px;border-top:3px double var(--navy);padding-top:11px}
+.dict h3{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.dict h3 span{font-size:11px;font-weight:400;color:var(--muted)}
+.dict ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:6px 14px}
+.dict li{display:grid;grid-template-columns:66px 1fr;gap:6px;font-size:11.5px;line-height:1.5;
+  word-break:keep-all}
+.dict li button{font-weight:800;color:var(--navy2);text-align:left;justify-self:start;
+  text-decoration:none;border-bottom:1.2px dotted #9FB0C0}
+.dict li span{color:#33404C}
+
+footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
+  font-size:10px;color:#6A7480;line-height:1.55;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+#pop{position:absolute;z-index:50;max-width:290px;background:#fff;border:1px solid #B9C4CE;
+  border-radius:10px;box-shadow:0 8px 28px rgba(16,42,67,.22);padding:13px 14px;display:none}
+#pop.open{display:block}
+#pop .pw{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:5px}
+#pop .pm{font-size:13.5px;line-height:1.6;word-break:keep-all}
+#pop .pe{font-size:12.5px;color:#5C4A38;margin-top:6px;line-height:1.55;word-break:keep-all}
+#pop .pl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+#pop .pl a{font-size:12px;color:var(--navy);text-decoration:none;border:1px solid #B9C4CE;
+  border-radius:99px;padding:4px 9px}
+#pop .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:16px;color:#8A96A2;cursor:pointer}
+#pop::after{content:"";position:absolute;left:var(--ax,20px);bottom:-7px;width:12px;height:12px;
+  background:#fff;border-right:1px solid #B9C4CE;border-bottom:1px solid #B9C4CE;transform:rotate(45deg)}
+
+.mascot{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
+.mascot svg{width:66px;height:74px;flex:none}
+.mascot .say{font-size:11.5px;color:#4B3F31;background:var(--mint);border-radius:10px;
+  padding:6px 9px;line-height:1.45;max-width:160px;word-break:keep-all}
+
+/* ================= 인쇄: A4 1장 · 2단 ================= */
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,#pop{display:none!important}
+  .sheet{width:210mm;height:297mm;max-width:none;margin:0;padding:14mm;box-shadow:none;border-radius:0;
+    display:flex;flex-direction:column;overflow:hidden}
+  .sheet h2,.sheet h3{margin:0}
+
+  /* 제호 */
+  .mast{text-align:center;padding-bottom:1.8mm;border-bottom:none;position:relative}
+  .mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;
+    border-bottom:.9pt solid #102A43;box-shadow:0 1.2pt 0 #102A43}
+  .mast h1{font-size:27pt;letter-spacing:.08em;gap:2.2mm;line-height:1.02}
+  .mast h1 svg{width:9.6mm;height:8.4mm}
+  .mast .date{font-size:7pt;margin-top:1.2mm;letter-spacing:.05em;color:#40505F}
+  .cheer{margin-top:.8mm;background:#FBF7EE;border-radius:1.2mm;padding:.8mm 2.2mm;
+    font-size:6.6pt;line-height:1.4;color:#3B3025}
+  .cheer .mis{display:inline;margin:0 0 0 2mm;font-size:6.7pt;color:#5A4A38}
+
+  .kicker{font-size:6.2pt;padding:.55mm 2mm;letter-spacing:.03em}
+
+  /* 톱기사 */
+  .lead{margin-top:1.8mm;padding-bottom:1.2mm;border-bottom:.5pt solid #C6CDD5}
+  .lead h2{font-size:15pt;line-height:1.18;margin:1mm 0 .6mm;letter-spacing:-.015em}
+  .deck{font-size:7.4pt;line-height:1.38;margin:0 0 .9mm}
+  .lead-body{grid-template-columns:1fr 36mm;gap:4mm;margin-top:.8mm;align-items:start}
+  .lead-body p{font-size:7pt;line-height:1.52;margin-bottom:.8mm;text-align:justify}
+  .lead-body figure img{border-radius:.6mm}
+
+  /* 가운데 */
+  .mid{grid-template-columns:1fr 1fr;gap:0 6.5mm;margin-top:0;position:relative}
+  .mid::before{content:"";position:absolute;left:50%;top:.8mm;bottom:0;width:0;
+    border-left:.4pt solid #C6CDD5}
+  .colA{padding-right:6.5mm}
+  .art{padding:.9mm 0;border-bottom:0}
+  .art+.art{border-top:.4pt solid #D5DBE1}
+  .art h3{font-size:9.6pt;line-height:1.2;margin:.6mm 0 .8mm;letter-spacing:-.02em}
+  .art p{font-size:6.95pt;line-height:1.47;margin-bottom:.65mm;text-align:justify}
+  .art .fig{margin:1mm 0 .3mm}
+  .art figure.photo{max-width:none;width:32mm}
+  .art figure.fig:not(.photo){max-width:none;width:100%}
+  figure img{border-radius:.5mm}
+  figcaption{font-size:5.2pt;line-height:1.3;margin-top:.5mm;padding-top:.4mm}
+
+  table{font-size:5.7pt;line-height:1.25;margin-top:.8mm}
+  th,td{padding:.4mm .9mm}
+  .tcap{font-size:5.2pt;margin-top:.5mm}
+  .info{font-size:5.9pt;line-height:1.35;padding:.7mm 1.4mm;margin-top:.9mm;border-left-width:1pt}
+  .bars{margin-top:1mm}
+  .bars .r{grid-template-columns:10.5mm 1fr;gap:1mm;margin-bottom:.8mm}
+  .bars .lb{font-size:6.8pt}
+  .bars .track{height:4.6mm;border-radius:.8mm}
+  .bars .fill{padding-right:1.4mm;font-size:6.4pt;min-width:10mm}
+  .bars .axis{font-size:4.9pt;padding-left:11.5mm;margin-top:.3mm}
+  .fact{font-size:5.9pt;line-height:1.4;padding:.9mm 1.6mm;margin-top:1mm;border-radius:.8mm}
+  .fact b{margin-right:1.2mm}
+
+  /* 아래 상자 */
+  .bottom{grid-template-columns:1fr 1fr 1fr;gap:2.4mm;margin-top:1.4mm}
+  .box{border:.4pt solid #C6CDD5;border-radius:1.2mm;padding:1.1mm 1.6mm 1.2mm;background:#FBF7EE}
+  .box h3{font-size:6.8pt;margin-bottom:1mm;gap:1.2mm}
+  .box h3 .dot{width:1.3mm;height:1.3mm}
+  .box .big{font-size:11.5pt;letter-spacing:.08em;line-height:1}
+  .box .hanja{font-size:5.8pt;margin-top:.6mm}
+  .box .mean{font-size:6.2pt;line-height:1.38;margin-top:.8mm}
+  .box .ex{font-size:5.9pt;line-height:1.34;margin-top:.6mm}
+  .proverb .big{font-size:8.6pt}
+  .quiz li{font-size:6.2pt;line-height:1.3;margin-bottom:.8mm;grid-template-columns:3mm 1fr auto;gap:.7mm}
+  .ox{gap:.7mm}
+  .ox button{width:3.9mm;height:3.9mm;font-size:6pt;border-width:.6pt;cursor:default}
+  .answer{font-size:5.3pt;margin-top:.9mm}
+
+  /* 사전 */
+  .dict{margin-top:1.3mm;padding-top:1mm;border-top:none;position:relative}
+  .dict::before{content:"";position:absolute;left:0;right:0;top:0;height:0;
+    border-top:.9pt solid #102A43;box-shadow:0 .5mm 0 -.45mm #102A43}
+  .dict h3{font-size:7pt;gap:1.6mm}
+  .dict h3 span{font-size:5.8pt}
+  .dict ul{margin-top:.7mm;grid-template-columns:1fr 1fr 1fr;gap:.35mm 2.6mm}
+  .dict li{grid-template-columns:13mm 1fr;gap:.8mm;font-size:5.5pt;line-height:1.25}
+  .dict li button{border-bottom:.5pt dotted #9FB0C0}
+  footer.end{margin-top:.6mm;padding-top:.4mm;font-size:4.9pt;line-height:1.15}
+  .mascot{margin-top:1mm;gap:1.4mm}
+  .mascot svg{width:7.5mm;height:8.8mm}
+  .mascot .say{font-size:5.5pt;padding:.7mm 1.3mm;max-width:44mm;border-radius:1mm}
+}
+
+/* 아이패드·넓은 화면 */
+@media screen and (min-width:720px){
+  .lead-body{grid-template-columns:1fr 218px;gap:18px}
+  .mid{grid-template-columns:1fr 1fr;gap:0 26px;position:relative}
+  .mid::before{content:"";position:absolute;left:50%;top:8px;bottom:0;width:0;border-left:1px solid var(--hair2)}
+  .colA{padding-right:26px}
+  .bottom{grid-template-columns:1fr 1fr 1fr}
+  .dict ul{grid-template-columns:1fr 1fr;gap:7px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="bar no-print">
+  <b>📰 시완일보</b>
+  <span class="sp"></span>
+  <a class="main" href="assets/ilbo/siwan-ilbo-today.pdf" download>PDF로 저장</a>
+  <button onclick="window.print()">인쇄</button>
+</div>
+
+<main class="sheet" id="sheet">
+
+  <header class="mast">
+    <h1><svg viewBox="0 0 46 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="2" y="5" width="24" height="31" rx="2.6" fill="#FFFFFF" stroke="#102A43" stroke-width="2.2"/>
+      <rect x="12" y="2.5" width="32" height="35" rx="2.6" fill="#FBF7EE" stroke="#102A43" stroke-width="2.2"/>
+      <rect x="16" y="7" width="24" height="6" rx="1.4" fill="#C97B4A"/>
+      <path d="M16,18 h24 M16,23 h24 M16,28 h24 M16,33 h16" stroke="#1A365D" stroke-width="2" stroke-linecap="round"/>
+    </svg>시완일보</h1>
+    <div class="date">제2호 &nbsp;·&nbsp; 2026년 12월 13일 일요일 &nbsp;·&nbsp; 예비 초1 에디션</div>
+    <p class="cheer"><b>시완아, 오늘도 세상은 신기한 이야기로 가득해!</b><span class="mis">오늘의 작은 미션 — 기사 하나를 골라 가족에게 소리 내어 읽어 주고, 가장 신기한 낱말 하나 골라 보기</span></p>
+  </header>
+
+  <section class="lead">
+    <span class="kicker">시사 · 세계</span>
+    <h2>20개 나라 지도자들, 내일 미국에 모여요</h2>
+    <p class="deck">경제가 큰 20개 나라가 머리를 맞대는 ‘G20 정상회의’가 열려요.</p>
+    <div class="lead-body">
+      <div>
+        <p>세계에서 경제가 큰 20개 나라 지도자들이 한자리에 모이는 <button class="w" data-k="정상회의">정상회의</button>가 12월 14일부터 이틀 동안 미국 마이애미에서 열려요.</p>
+        <p>올해는 미국이 <button class="w" data-k="의장국">의장국</button>이 되어 트럼프 대통령이 회의를 이끌고, 우리나라 이재명 대통령도 오늘 출국해 참석해요.</p>
+        <p>첫날에는 ‘성장과 규제 풀기’, 둘째 날에는 ‘에너지’와 ‘혁신’을 이야기해요.</p>
+        <p>나라마다 사정이 달라도, 함께 머리를 맞대면 큰 문제를 조금씩 풀어 갈 수 있어요.</p>
+        <p class="fact"><b>G20 한눈에</b> 세계 경제의 80%를 함께 만드는 20개 나라 · 1년에 한 번 모여요 · 올해 의장국은 미국</p>
+      </div>
+      <figure>
+        <img src="assets/ilbo/out-g20.jpg" alt="G20 정상회의 지도자 단체 사진">
+        <figcaption>지난해 열린 G20 정상회의. <span class="credit">사진 · 일본 내각홍보실</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mid">
+    <div class="colA">
+
+      <article class="art">
+        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">경제 · 생활</span>
+        <h3>주유소 기름값, 30주째 내려갔어요</h3>
+        <p>12월 둘째 주 전국 주유소의 <button class="w" data-k="휘발유">휘발유</button> 평균값은 리터에 1,852.2원으로, 지난주보다 1.2원 내렸어요.</p>
+        <p><button class="w" data-k="경유">경유</button>도 1,840.1원으로 0.6원 내리면서, 기름값이 30주 내리 내려갔어요. 기름값은 세계의 석유 값과 여러 나라 경제 사정에 따라 오르내려요.</p>
+        <p>기름값이 내려가면 자동차 타고 멀리 갈 때 드는 돈도 줄어요.</p>
+        <figure class="fig">
+          <div class="bars">
+            <div class="r"><span class="lb">휘발유</span><span class="track"><span class="fill" style="width:92.6%">1,852.2원</span></span></div>
+            <div class="r"><span class="lb">경유</span><span class="track"><span class="fill" style="width:92%">1,840.1원</span></span></div>
+          </div>
+          <div class="tcap">12월 둘째 주 전국 평균(리터, 막대는 2,000원까지). 지난주보다 휘발유 1.2원, 경유 0.6원 내렸어요. <span class="credit">오피넷</span></div>
+        </figure>
+      </article>
+
+      <article class="art">
+        <span class="kicker">역사 · 발굴</span>
+        <h3>2,200년 전 철갑옷, 진시황릉 옆에서</h3>
+        <p>중국 시안의 진시황릉 옆 무덤 ‘M1’을 <button class="w" data-k="발굴">발굴</button>하다가 철로 만든 <button class="w" data-k="비늘갑옷">비늘갑옷</button> 조각 800~1,200개가 나왔어요.</p>
+        <p>연구팀은 2013~2023년에 무덤을 <button class="w" data-k="발굴">발굴</button>했어요. 조각을 이어 보니 약 10kg짜리 갑옷 한 벌로 보여요. 지금까지 중국에서 나온 것 중 가장 이른 ‘완전한’ 철 비늘갑옷일 수 있다고 해요.</p>
+        <p>2,200여 년 전 진시황의 병마용은 흙으로 만든 인형이지만, 진짜 청동 칼과 창을 들고 있지요.</p>
+        <p>철갑옷은 가죽 비늘갑옷(4~5kg)보다 두 배쯤 무거워서, 입으면 힘들었을 것 같아요.</p>
+      </article>
+
+      <article class="art">
+        <span class="kicker" style="background:#E9F3EC;color:#2C6647">스포츠 · 배드민턴</span>
+        <h3>서승재·김원호, 34분 만에 결승</h3>
+        <p>세계 랭킹 1위 서승재·김원호 선수가 12월 12일 중국 항저우에서 열린 배드민턴 준결승에서 덴마크 조를 2-0으로 이겼어요.</p>
+        <p>점수는 21-12, 21-8이었고 경기는 34분 만에 끝났어요. 두 선수는 조별리그 세 경기를 모두 이겨 1위로 올라왔어요.</p>
+        <p><button class="w" data-k="결승">결승</button>은 12월 13일이고, 2년 연속 우승에 도전해요.</p>
+        <table>
+          <tr><th>준결승</th><th>1게임</th><th>2게임</th><th>시간</th></tr>
+          <tr><td>한국-덴마크</td><td class="n">21-12</td><td class="n">21-8</td><td class="n">34분</td></tr>
+        </table>
+      </article>
+
+      <div class="mascot">
+        <svg viewBox="-34 -58 62 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="0" cy="-26" r="29" fill="#E9F3EC"/>
+          <g transform="translate(2,0)">
+            <path d="M-8,-12 C-23,-14 -29,-31 -21,-43 C-17,-49 -9,-48 -8,-41" fill="none" stroke="#96704F" stroke-width="14.6" stroke-linecap="round"/>
+            <path d="M-8,-12 C-23,-14 -29,-31 -21,-43 C-17,-49 -9,-48 -8,-41" fill="none" stroke="#F1C6A1" stroke-width="11.4" stroke-linecap="round"/>
+            <path d="M17.5,-35.5 C18.5,-42 15,-47.5 9.5,-49.2 C3.5,-51 -1.5,-47.6 -2.8,-42.6 C-3.6,-38.6 -4.6,-34.6 -7.6,-30.6 C-11.6,-24.6 -12.8,-15.4 -10.8,-7.4 C-9,-0.6 -3,1.6 2.2,0.4 C7.6,-0.8 11.6,-4.6 12.8,-10.2 C14,-15.6 13.4,-19.6 14.4,-24.6 C15.2,-29 16.8,-31.4 17.5,-35.5 Z" fill="#F9E2C9" stroke="#96704F" stroke-width="2.2" stroke-linejoin="round"/>
+            <ellipse cx="3.4" cy="-14" rx="6.2" ry="7.4" fill="#FFF4E6"/>
+            <ellipse cx="-6.2" cy="-1.2" rx="5.4" ry="3" fill="#F6D5B4" stroke="#96704F" stroke-width="1.9"/>
+            <ellipse cx="5.4" cy="-1.2" rx="5.4" ry="3" fill="#F6D5B4" stroke="#96704F" stroke-width="1.9"/>
+            <path d="M2.2,-46.6 q -2.6,-8 3.8,-6.6 q 2.6,2.6 2.4,7.6 z" fill="#F9E2C9" stroke="#96704F" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M11.4,-49.6 q 2,-8.2 6.8,-5.4 q 1.4,3 -0.4,6.6 z" fill="#F9E2C9" stroke="#96704F" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="9.4" cy="-38.8" r="2" fill="#453529"/>
+            <circle cx="9.2" cy="-39.5" r="0.7" fill="#FFFFFF"/>
+            <circle cx="16.2" cy="-35.6" r="1.7" fill="#B9774F"/>
+            <path d="M12.6,-32.4 q 2.2,2.2 4.3,-0.6" fill="none" stroke="#8A6249" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="5.6" cy="-33.8" rx="2.6" ry="1.7" fill="#F6B394" opacity="0.5"/>
+            <ellipse cx="11.6" cy="-20.2" rx="3" ry="2.2" fill="#F6D5B4" stroke="#96704F" stroke-width="1.6"/>
+          </g>
+        </svg>
+        <p class="say">다 읽었으면 OX 퀴즈도 풀어 봐!</p>
+      </div>
+
+    </div>
+
+    <div class="colB">
+
+      <article class="art">
+        <span class="kicker" style="background:#FBF7EE;color:#96471C">문화 · 전시</span>
+        <h3>4,600년 전 이집트 미라, 서울에 왔어요</h3>
+        <p>미국 뉴욕 브루클린박물관의 고대 이집트 <button class="w" data-k="유물">유물</button> 150여 점이 서울 예술의전당 서예박물관에 왔어요.</p>
+        <p>12월 11일부터 내년 4월 11일까지 볼 수 있고, 실제 사람 <button class="w" data-k="미라">미라</button> 2점과 고양이 미라도 있어요.</p>
+        <p>미라는 죽은 사람의 몸을 오래 간직하려고 붕대로 감아 둔 것이에요.</p>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-coffin.jpg" alt="이집트 관과 미라">
+          <figcaption>관에 누워 있는 미라 · 사진 LindyEgypt(CC BY-SA)</figcaption>
+        </figure>
+        <p class="info"><b>2026.12.11.~2027.4.11.</b> · 예술의전당 서예박물관 · 어린이 15,000원 · 월요일 쉼</p>
+      </article>
+
+      <article class="art">
+        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">과학 · 우주</span>
+        <h3>소행성 흙에서 ‘생명의 재료’ 찾았어요</h3>
+        <p>NASA 우주선이 2023년 9월 24일 지구로 가져온 <button class="w" data-k="소행성">소행성</button> ‘베누’의 흙에서 생명의 재료가 나왔어요.</p>
+        <p>과학자들은 12월 11일, 세포가 에너지를 쓸 때 쓰는 ATP라는 <button class="w" data-k="분자">분자</button>의 한 부분을 찾았다고 발표했어요.</p>
+        <p>45억 년 된 베누 흙에서는 전에 아미노산 14가지도 나왔어요. 생명체가 살았던 것은 아니고, 생명의 재료가 우주에서 저절로 만들어질 수 있다는 뜻이에요.</p>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-bennu.jpg" alt="소행성 베누에서 가져온 흙과 돌">
+          <figcaption>베누에서 가져온 흙과 돌 · 사진 NASA</figcaption>
+        </figure>
+        <svg viewBox="0 0 300 30" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="베누 탐사 연표">
+          <line x1="8" y1="15" x2="292" y2="15" stroke="#C6CDD5" stroke-width="1.2"/>
+          <g fill="#102A43"><circle cx="16" cy="15" r="2.8"/><circle cx="102" cy="15" r="2.8"/>
+            <circle cx="188" cy="15" r="2.8"/><circle cx="282" cy="15" r="2.8"/></g>
+          <g font-family="IB" font-size="7.6" fill="#102A43" text-anchor="middle">
+            <text x="18" y="9">2016.9</text><text x="18" y="27">발사</text>
+            <text x="102" y="9">2020.10</text><text x="102" y="27">흙 채취</text>
+            <text x="188" y="9">2023.9</text><text x="188" y="27">지구 도착</text>
+            <text x="276" y="9">2026.12</text><text x="276" y="27">재료 발견</text>
+          </g>
+        </svg>
+      </article>
+
+
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="box idiom">
+      <h3><span class="dot"></span>오늘의 사자성어</h3>
+      <div class="big">日就月將</div>
+      <div class="hanja">(날 일, 나아갈 취, 달 월, 장차 장)</div>
+      <p class="mean">날마다 나아가고 달마다 자란다는 뜻이에요. 조금씩이라도 꾸준히 하면 어느새 크게 자라요.</p>
+      <p class="ex">예) 매일 일기를 쓰면 글쓰기가 日就月將 늘어요.</p>
+    </div>
+
+    <div class="box proverb">
+      <h3><span class="dot"></span>오늘의 속담</h3>
+      <div class="big">백지장도 맞들면 낫다</div>
+      <p class="mean">아주 쉬운 일도 여럿이 힘을 모으면 더 쉽게 끝낼 수 있다는 뜻이에요.</p>
+      <p class="ex">예) 가방 정리도 둘이 하면 금방 끝나요.</p>
+    </div>
+
+    <div class="box quiz">
+      <h3><span class="dot"></span>연필 OX 퀴즈</h3>
+      <ol>
+        <li><span class="qn">1</span><span>G20 정상회의는 미국 마이애미에서 열려요.</span>
+          <span class="ox"><button data-q="1" data-a="O">O</button><button data-q="1" data-a="X">X</button></span></li>
+        <li><span class="qn">2</span><span>이번 주 휘발유 값은 지난주보다 올랐어요.</span>
+          <span class="ox"><button data-q="2" data-a="O">O</button><button data-q="2" data-a="X">X</button></span></li>
+        <li><span class="qn">3</span><span>진시황릉 옆 철갑옷은 약 10kg이에요.</span>
+          <span class="ox"><button data-q="3" data-a="O">O</button><button data-q="3" data-a="X">X</button></span></li>
+        <li><span class="qn">4</span><span>베누 흙에서 살아 있는 생명체를 찾았어요.</span>
+          <span class="ox"><button data-q="4" data-a="O">O</button><button data-q="4" data-a="X">X</button></span></li>
+      </ol>
+      <p class="answer">정답은 맨 아래 아주 작게!</p>
+    </div>
+  </section>
+
+  <section class="dict">
+    <h3>미니 사전 <span>웹·미니앱에서 낱말을 누르면 뜻이 나와요</span></h3>
+    <ul>
+      <li><button class="w" data-k="정상회의">정상회의</button><span>여러 나라의 가장 높은 사람이 만나 의논하는 회의</span></li>
+      <li><button class="w" data-k="의장국">의장국</button><span>여럿이 모이는 회의에서 진행을 맡은 나라</span></li>
+      <li><button class="w" data-k="휘발유">휘발유</button><span>자동차에 넣어 힘을 내게 하는 가벼운 기름</span></li>
+      <li><button class="w" data-k="경유">경유</button><span>화물차처럼 힘이 센 자동차에 넣는 기름</span></li>
+      <li><button class="w" data-k="미라">미라</button><span>죽은 사람의 몸을 오래 간직하려고 감아 둔 것</span></li>
+      <li><button class="w" data-k="유물">유물</button><span>옛사람이 남긴 물건으로, 역사를 알려 주는 보물</span></li>
+      <li><button class="w" data-k="발굴">발굴</button><span>땅속에 묻힌 옛 물건을 조심조심 파내는 일</span></li>
+      <li><button class="w" data-k="비늘갑옷">비늘갑옷</button><span>작은 쇳조각을 물고기 비늘처럼 겹쳐 만든 갑옷</span></li>
+      <li><button class="w" data-k="결승">결승</button><span>마지막으로 우승을 가리는 가장 중요한 경기</span></li>
+      <li><button class="w" data-k="소행성">소행성</button><span>태양 둘레를 도는, 행성보다 작은 돌덩어리</span></li>
+      <li><button class="w" data-k="분자">분자</button><span>아주 작은 알갱이들이 뭉쳐 이루어진 물질의 단위</span></li>
+    </ul>
+  </section>
+
+  <footer class="end">
+    <span>자료 · 연합뉴스·KBS·KTV(2026.12.12) · NASA(2026.12.11) · Antiquity(2026.11.26) · 예술의전당 · BWF<br>
+    사진 · 일본 내각홍보실·LindyEgypt·NASA / 만든 날 2026.12.13. · 시완일보 편집부</span>
+    <span>OX 정답 1.O 2.X 3.O 4.X</span>
+  </footer>
+
+</main>
+
+<div id="pop" role="dialog" aria-label="미니 사전">
+  <button class="x" aria-label="닫기">✕</button>
+  <div class="pw"></div>
+  <div class="pm"></div>
+  <div class="pe"></div>
+  <div class="pl">
+    <a class="d1" href="#" target="_blank" rel="noopener">표준국어대사전</a>
+    <a class="d2" href="#" target="_blank" rel="noopener">네이버 국어사전</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WORDS = {
+    "정상회의": {m:"여러 나라의 가장 높은 사람들이 만나 함께 의논하는 회의예요.", e:"G20 정상회의에 20개 나라 지도자가 모여요."},
+    "의장국":   {m:"여럿이 모이는 회의에서 순서를 맡아 진행하는 나라예요.", e:"올해 G20 의장국은 미국이에요."},
+    "휘발유":   {m:"자동차에 넣어 불을 붙여 힘을 내게 하는 가벼운 기름이에요.", e:"휘발유 값이 리터에 1,852.2원이에요."},
+    "경유":     {m:"화물차나 버스처럼 힘이 센 자동차에 많이 넣는 기름이에요.", e:"경유는 리터에 1,840.1원이에요."},
+    "미라":     {m:"죽은 사람의 몸을 오래 간직하려고 붕대로 감아 둔 것이에요.", e:"이집트 미라를 직접 볼 수 있어요."},
+    "유물":     {m:"옛날 사람이 남긴 물건으로, 지금은 역사를 알려 주는 보물이에요.", e:"박물관에 이집트 유물 150여 점이 왔어요."},
+    "발굴":     {m:"땅속에 묻혀 있던 옛 물건을 조심조심 파내는 일이에요.", e:"무덤을 10년 동안 발굴했어요."},
+    "비늘갑옷": {m:"작은 쇳조각을 물고기 비늘처럼 겹쳐 만든 갑옷이에요.", e:"철 비늘갑옷은 무게가 약 10kg이에요."},
+    "결승":     {m:"마지막으로 우승을 가리는 가장 중요한 경기예요.", e:"결승은 12월 13일에 열려요."},
+    "소행성":   {m:"태양 둘레를 도는, 행성보다 작은 돌덩어리예요.", e:"베누는 지구에서 멀리 있는 소행성이에요."},
+    "분자":     {m:"아주 작은 알갱이들이 뭉쳐 만들어진 물질의 작은 단위예요.", e:"ATP는 세포가 에너지를 쓰는 분자예요."}
+  };
+  var pop = document.getElementById('pop'), cur = null;
+
+  function open(el){
+    var k = el.getAttribute('data-k'), d = WORDS[k];
+    if(!d) return;
+    pop.querySelector('.pw').textContent = k;
+    pop.querySelector('.pm').textContent = d.m;
+    pop.querySelector('.pe').textContent = '예) ' + d.e;
+    pop.querySelector('.d1').href = 'https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=' + encodeURIComponent(k);
+    pop.querySelector('.d2').href = 'https://ko.dict.naver.com/#/search?query=' + encodeURIComponent(k);
+    pop.classList.add('open');
+    var r = el.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = Math.min(Math.max(8, r.left + r.width/2 - w/2), window.innerWidth - w - 8);
+    var top = r.top + window.scrollY - h - 10;
+    if(r.top - h - 10 < 0){ top = r.bottom + window.scrollY + 10; }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+    pop.style.setProperty('--ax', Math.max(12, Math.min(w-24, r.left - left + r.width/2)) + 'px');
+    cur = el;
+  }
+  function close(){ pop.classList.remove('open'); cur = null; }
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest ? ev.target.closest('.w') : null;
+    if(t){ ev.preventDefault(); open(t); return; }
+    if(ev.target.closest && ev.target.closest('#pop')) return;
+    close();
+  }, true);
+  pop.querySelector('.x').addEventListener('click', close);
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  window.addEventListener('scroll', function(){ if(pop.classList.contains('open')) close(); }, {passive:true});
+
+  document.querySelectorAll('.ox button').forEach(function(b){
+    var key = 'ox_' + b.dataset.q, saved = null;
+    try{ saved = localStorage.getItem(key); }catch(e){}
+    mark(b.dataset.q, saved);
+    b.addEventListener('click', function(){
+      var cur2 = null;
+      try{ cur2 = localStorage.getItem(key); }catch(e){}
+      var next = (cur2 === b.dataset.a) ? '' : b.dataset.a;
+      try{ if(next) localStorage.setItem(key, next); else localStorage.removeItem(key); }catch(e){}
+      mark(b.dataset.q, next);
+    });
+  });
+  function mark(q, val){
+    document.querySelectorAll('.ox button[data-q="'+q+'"]').forEach(function(x){
+      x.classList.toggle('on', !!val && x.dataset.a === val);
+    });
+  }
+})();
+</script>
+</body>
+</html>
