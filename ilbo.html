@@ -54,16 +54,8 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
   padding-top:4px;border-top:1px solid var(--hair2);word-break:keep-all}
 .credit{color:#7C8794}
 
-.lead{margin-top:16px;border-bottom:1px solid var(--hair);padding-bottom:14px}
-.lead h2{font-size:30px;line-height:1.22;font-weight:800;color:var(--navy);letter-spacing:-.01em;
-  margin:8px 0 6px;word-break:keep-all}
-.deck{font-size:15px;line-height:1.55;font-weight:700;color:var(--navy2);word-break:keep-all}
-.lead-body{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
-.lead-body p{font-size:15px;line-height:1.78;word-break:keep-all;margin-bottom:8px}
-.lead-body p:last-child{margin-bottom:0}
-
 .mid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
-.colA,.colB{display:flex;flex-direction:column}
+.colA,.colB{display:flex;flex-direction:column;min-width:0}
 .art{padding:14px 0;border-bottom:1px solid var(--hair2)}
 .art:last-child{border-bottom:0}
 .art h3{font-size:20px;line-height:1.3;font-weight:800;color:var(--navy);margin:6px 0 7px;
@@ -71,36 +63,14 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
 .art p{font-size:14.5px;line-height:1.76;word-break:keep-all;margin-bottom:7px}
 .art p:last-child{margin-bottom:0}
 .art .fig{margin:9px 0 2px}
-.art figure{max-width:330px}
+.art figure.photo{width:100%}
+.art figure.photo img{height:150px;object-fit:cover;object-position:center}
 
-table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.4;margin-top:8px}
-th,td{border:1px solid var(--hair);padding:4px 6px;text-align:left}
-th{background:var(--sky);color:var(--navy);font-weight:700}
-td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.tcap{font-size:10.5px;color:#6A7480;margin-top:5px}
-.bars{margin-top:8px}
-.bars .r{display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:center;margin-bottom:5px}
-.bars .lb{font-weight:800;color:var(--navy);font-size:12px}
-.bars .track{height:20px;background:#E7EDF3;border-radius:4px;display:flex;align-items:center;overflow:hidden}
-.bars .fill{height:100%;border-radius:4px;background:var(--navy);display:flex;align-items:center;
-  justify-content:flex-end;padding-right:6px;color:#fff;font-weight:800;font-size:10.5px;min-width:58px}
-.bars .r:nth-child(2) .fill{background:#7FA8C9}
-.bars .axis{display:flex;justify-content:space-between;color:#6A7480;font-size:10px;padding-left:52px;margin-top:2px}
 .info{font-size:12px;line-height:1.5;background:var(--cream);border-left:3px solid #C97B4A;
   padding:6px 9px;margin-top:8px;word-break:keep-all}
 .fact{font-size:11.5px;line-height:1.5;background:#EDF3F9;border-radius:5px;padding:6px 9px;
   margin-top:8px;color:#243B52;word-break:keep-all}
 .fact b{color:var(--navy);margin-right:5px}
-.mediarow{display:flex;gap:10px;align-items:stretch;margin-top:9px}
-.mediarow figure{margin:0;flex:none;width:150px}
-.tl{flex:1;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--muted);
-  line-height:1.3;border-left:1.5px solid var(--hair);padding-left:11px;margin-left:5px}
-.tl span{position:relative;display:block;white-space:nowrap}
-.tl span::before{content:"";position:absolute;left:-13.5px;top:4px;width:6px;height:6px;border-radius:50%;
-  background:var(--navy2)}
-.tl .th{font-weight:800;color:var(--navy);font-size:11.5px}
-.tl .th::before{display:none}
-.tl b{font-weight:800;color:var(--navy);font-size:11.5px;margin-right:4px;letter-spacing:-.01em}
 
 .bottom{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
 .box{border:1px solid var(--hair);border-radius:8px;padding:11px 12px 12px;background:var(--cream)}
@@ -108,7 +78,6 @@ td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
   display:flex;align-items:center;gap:6px}
 .box h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
 .box .big{font-size:26px;font-weight:800;color:var(--navy2);letter-spacing:.12em;line-height:1.1}
-.box .hanja{font-size:11.5px;color:var(--muted);margin-top:3px}
 .idiom .giant{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px}
 .idiom .ko{font-size:33px;font-weight:800;color:var(--navy2);letter-spacing:.02em;line-height:1.06}
 .idiom .hj{font-size:15px;font-weight:700;color:#8894A2;letter-spacing:.08em;line-height:1}
@@ -154,10 +123,10 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
 #pop::after{content:"";position:absolute;left:var(--ax,20px);bottom:-7px;width:12px;height:12px;
   background:#fff;border-right:1px solid #B9C4CE;border-bottom:1px solid #B9C4CE;transform:rotate(45deg)}
 
-.mascot{display:flex;align-items:flex-end;gap:8px;margin-top:14px}
-.mascot svg{width:66px;height:74px;flex:none}
+.mascot{display:flex;align-items:flex-end;gap:8px;margin-top:12px}
+.mascot svg{width:60px;height:68px;flex:none}
 .mascot .say{font-size:11.5px;color:#4B3F31;background:var(--mint);border-radius:10px;
-  padding:6px 9px;line-height:1.45;max-width:160px;word-break:keep-all}
+  padding:6px 9px;line-height:1.45;max-width:170px;word-break:keep-all}
 
 /* ================= 인쇄: A4 1장 · 2단 ================= */
 @media print{
@@ -170,99 +139,72 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .sheet h2,.sheet h3{margin:0}
 
   /* 제호 */
-  .mast{text-align:center;padding-bottom:1.8mm;border-bottom:none;position:relative}
+  .mast{text-align:center;padding-bottom:1.4mm;border-bottom:none;position:relative}
   .mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;
     border-bottom:.9pt solid #102A43;box-shadow:0 1.2pt 0 #102A43}
-  .mast h1{font-size:27pt;letter-spacing:.08em;gap:2.2mm;line-height:1.02}
-  .mast h1 svg{width:9.6mm;height:8.4mm}
-  .mast .date{font-size:7pt;margin-top:1.2mm;letter-spacing:.05em;color:#40505F}
-  .cheer{margin-top:.8mm;background:#FBF7EE;border-radius:1.2mm;padding:.8mm 2.2mm;
-    font-size:6.6pt;line-height:1.4;color:#3B3025}
-  .cheer .mis{display:inline;margin:0 0 0 2mm;font-size:6.7pt;color:#5A4A38}
+  .mast h1{font-size:24.5pt;letter-spacing:.08em;gap:2.2mm;line-height:1.02}
+  .mast h1 svg{width:9.2mm;height:8mm}
+  .mast .date{font-size:6.7pt;margin-top:.8mm;letter-spacing:.05em;color:#40505F}
+  .cheer{margin-top:.6mm;background:#FBF7EE;border-radius:1.2mm;padding:.55mm 2.2mm;
+    font-size:6.5pt;line-height:1.4;color:#3B3025}
+  .cheer .mis{display:inline;margin:0 0 0 2mm;font-size:6.6pt;color:#5A4A38}
 
-  .kicker{font-size:6.2pt;padding:.55mm 2mm;letter-spacing:.03em}
+  .kicker{font-size:6.2pt;padding:.5mm 2mm;letter-spacing:.03em}
 
-  /* 톱기사 */
-  .lead{margin-top:1.8mm;padding-bottom:1.2mm;border-bottom:.5pt solid #C6CDD5}
-  .lead h2{font-size:15pt;line-height:1.18;margin:1mm 0 .6mm;letter-spacing:-.015em}
-  .deck{font-size:7.4pt;line-height:1.38;margin:0 0 .9mm}
-  .lead-body{grid-template-columns:1fr 36mm;gap:4mm;margin-top:.8mm;align-items:start}
-  .lead-body p{font-size:7pt;line-height:1.52;margin-bottom:.8mm;text-align:justify}
-  .lead-body figure img{border-radius:.6mm}
-
-  /* 가운데 */
-  .mid{grid-template-columns:1fr 1fr;gap:0 6.5mm;margin-top:0;position:relative}
-  .mid::before{content:"";position:absolute;left:50%;top:.8mm;bottom:0;width:0;
+  /* 2단 기사 */
+  .mid{grid-template-columns:1fr 1fr;gap:0 6.5mm;margin-top:1.2mm;position:relative}
+  .mid::before{content:"";position:absolute;left:50%;top:.6mm;bottom:0;width:0;
     border-left:.4pt solid #C6CDD5}
   .colA{padding-right:6.5mm}
-  .art{padding:.5mm 0;border-bottom:0}
+  .art{padding:.55mm 0 .45mm;border-bottom:0}
   .art+.art{border-top:.4pt solid #D5DBE1}
-  .art h3{font-size:9.6pt;line-height:1.2;margin:.5mm 0 .7mm;letter-spacing:-.02em}
-  .art p{font-size:6.95pt;line-height:1.47;margin-bottom:.55mm;text-align:justify}
-  .art .fig{margin:1mm 0 .3mm}
-  .art figure.photo{max-width:none;width:32mm}
-  .art figure.photo.lg{width:54mm}
-  .art figure.photo.sm{width:26mm}
-  .art figure.fig:not(.photo){max-width:none;width:100%}
+  .art h3{font-size:9.3pt;line-height:1.18;margin:.65mm 0 .5mm;letter-spacing:-.02em}
+  .art p{font-size:6.8pt;line-height:1.43;margin-bottom:.35mm;text-align:justify}
+  .art .fig{margin:.8mm 0 .2mm}
+  .art figure.photo{max-width:none;width:100%}
+  .art figure.photo img{height:23.7mm;border-radius:.5mm}
   figure img{border-radius:.5mm}
-  figcaption{font-size:5.2pt;line-height:1.3;margin-top:.5mm;padding-top:.4mm}
+  figcaption{font-size:5.1pt;line-height:1.25;margin-top:.4mm;padding-top:.35mm}
 
-  table{font-size:5.7pt;line-height:1.25;margin-top:.8mm}
-  th,td{padding:.3mm .9mm}
-  .tcap{font-size:5.2pt;margin-top:.5mm}
-  .info{font-size:5.9pt;line-height:1.35;padding:.7mm 1.4mm;margin-top:.9mm;border-left-width:1pt}
-  .bars{margin-top:.8mm}
-  .bars .r{grid-template-columns:10.5mm 1fr;gap:1mm;margin-bottom:.5mm}
-  .bars .lb{font-size:6.8pt}
-  .bars .track{height:3.6mm;border-radius:.8mm}
-  .bars .fill{padding-right:1.4mm;font-size:6.4pt;min-width:10mm}
-  .bars .axis{display:none}
-  .fact{font-size:5.9pt;line-height:1.4;padding:.9mm 1.6mm;margin-top:1mm;border-radius:.8mm}
-  .fact b{margin-right:1.2mm}
-  .mediarow{gap:2.5mm;margin-top:.9mm}
-  .mediarow figure{width:26mm}
-  .tl{padding-left:2.2mm;margin-left:1mm;font-size:5.1pt;line-height:1.2;border-left-width:.5pt}
-  .tl span::before{left:-2.85mm;top:.5mm;width:1.05mm;height:1.05mm;background:#1A365D}
-  .tl .th{font-size:5.2pt}
-  .tl b{font-size:5.2pt;margin-right:.8mm}
+  .fact{font-size:5.8pt;line-height:1.35;padding:.7mm 1.4mm;margin-top:.7mm;border-radius:.8mm}
+  .fact b{margin-right:1mm}
+  .info{font-size:5.8pt;line-height:1.35;padding:.7mm 1.3mm;margin-top:.7mm;border-left-width:.9pt}
 
   /* 아래 상자 */
-  .bottom{grid-template-columns:1fr 1fr 1fr;gap:2.4mm;margin-top:1.3mm}
-  .box{border:.4pt solid #C6CDD5;border-radius:1.2mm;padding:1.1mm 1.6mm 1.2mm;background:#FBF7EE}
-  .box h3{font-size:6.8pt;margin-bottom:1mm;gap:1.2mm}
+  .bottom{grid-template-columns:1fr 1fr 1fr;gap:2.4mm;margin-top:.9mm}
+  .box{border:.4pt solid #C6CDD5;border-radius:1.2mm;padding:.85mm 1.4mm .95mm;background:#FBF7EE}
+  .box h3{font-size:6.7pt;margin-bottom:.9mm;gap:1.2mm}
   .box h3 .dot{width:1.3mm;height:1.3mm}
-  .box .big{font-size:11.5pt;letter-spacing:.08em;line-height:1}
-  .box .hanja{font-size:5.8pt;margin-top:.6mm}
-  .box .mean{font-size:6.2pt;line-height:1.38;margin-top:.8mm}
-  .box .ex{font-size:5.9pt;line-height:1.34;margin-top:.6mm}
-  .proverb .big{font-size:8.6pt}
-  .idiom .giant{gap:1.6mm;margin-top:.4mm}
-  .idiom .ko{font-size:15.5pt;line-height:1.02;letter-spacing:.01em}
-  .idiom .hj{font-size:6.6pt;letter-spacing:.06em}
-  .idiom .hun{font-size:5.9pt;margin-top:.7mm;line-height:1.3}
-  .quiz li{font-size:6.2pt;line-height:1.3;margin-bottom:.65mm;grid-template-columns:3mm 1fr auto;gap:.7mm}
-  .ox{gap:.7mm}
-  .ox button{width:3.9mm;height:3.9mm;font-size:6pt;border-width:.6pt;cursor:default}
-  .answer{font-size:5.3pt;margin-top:.9mm}
+  .box .big{font-size:10.5pt;letter-spacing:.06em;line-height:1.05}
+  .box .mean{font-size:6pt;line-height:1.34;margin-top:.6mm}
+  .box .ex{font-size:5.7pt;line-height:1.3;margin-top:.45mm}
+  .proverb .big{font-size:8.4pt}
+  .idiom .giant{gap:1.6mm;margin-top:.3mm}
+  .idiom .ko{font-size:15pt;line-height:1.02;letter-spacing:.01em}
+  .idiom .hj{font-size:6.4pt;letter-spacing:.06em}
+  .idiom .hun{font-size:5.8pt;margin-top:.6mm;line-height:1.28}
+  .quiz li{font-size:6.1pt;line-height:1.28;margin-bottom:.6mm;grid-template-columns:3mm 1fr auto;gap:.6mm}
+  .ox{gap:.6mm}
+  .ox button{width:3.8mm;height:3.8mm;font-size:5.9pt;border-width:.6pt;cursor:default}
+  .answer{font-size:5.2pt;margin-top:.5mm}
 
   /* 사전 */
-  .dict{margin-top:1.3mm;padding-top:1mm;border-top:none;position:relative}
+  .dict{margin-top:.9mm;padding-top:.85mm;border-top:none;position:relative}
   .dict::before{content:"";position:absolute;left:0;right:0;top:0;height:0;
     border-top:.9pt solid #102A43;box-shadow:0 .5mm 0 -.45mm #102A43}
-  .dict h3{font-size:7pt;gap:1.6mm}
-  .dict h3 span{font-size:5.8pt}
-  .dict ul{margin-top:.7mm;grid-template-columns:1fr 1fr 1fr;gap:.35mm 2.6mm}
-  .dict li{grid-template-columns:13mm 1fr;gap:.8mm;font-size:5.5pt;line-height:1.25}
+  .dict h3{font-size:6.7pt;gap:1.5mm}
+  .dict h3 span{font-size:5.7pt}
+  .dict ul{margin-top:.5mm;grid-template-columns:1fr 1fr 1fr;gap:.25mm 2.4mm}
+  .dict li{grid-template-columns:12.5mm 1fr;gap:.6mm;font-size:5.25pt;line-height:1.16}
   .dict li button{border-bottom:.5pt dotted #9FB0C0}
-  footer.end{margin-top:.6mm;padding-top:.4mm;font-size:4.9pt;line-height:1.15}
+  footer.end{margin-top:.4mm;padding-top:.3mm;font-size:4.65pt;line-height:1.12}
   .mascot{margin-top:1mm;gap:1.4mm}
-  .mascot svg{width:7.5mm;height:8.8mm}
-  .mascot .say{font-size:5.5pt;padding:.7mm 1.3mm;max-width:44mm;border-radius:1mm}
+  .mascot svg{width:5.6mm;height:6.6mm}
+  .mascot .say{font-size:5.2pt;padding:.6mm 1.2mm;max-width:42mm;border-radius:1mm}
 }
 
 /* 아이패드·넓은 화면 */
 @media screen and (min-width:720px){
-  .lead-body{grid-template-columns:1fr 218px;gap:18px}
   .mid{grid-template-columns:1fr 1fr;gap:0 26px;position:relative}
   .mid::before{content:"";position:absolute;left:50%;top:8px;bottom:0;width:0;border-left:1px solid var(--hair2)}
   .colA{padding-right:26px}
@@ -289,78 +231,50 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
       <rect x="16" y="7" width="24" height="6" rx="1.4" fill="#C97B4A"/>
       <path d="M16,18 h24 M16,23 h24 M16,28 h24 M16,33 h16" stroke="#1A365D" stroke-width="2" stroke-linecap="round"/>
     </svg>시완일보</h1>
-    <div class="date">제2호 &nbsp;·&nbsp; 2026년 12월 13일 일요일 &nbsp;·&nbsp; 예비 초1 에디션</div>
-    <p class="cheer"><b>시완아, 오늘도 세상은 신기한 이야기로 가득해!</b><span class="mis">오늘의 작은 미션 — 기사 하나를 골라 가족에게 소리 내어 읽어 주고, 가장 신기한 낱말 하나 골라 보기</span></p>
+    <div class="date">제2호 &nbsp;·&nbsp; 2026년 12월 13일 일요일 &nbsp;·&nbsp; 예비 초1 재미 소재 특집</div>
+    <p class="cheer"><b>시완아, 오늘 신문은 온통 신기한 것투성이야!</b><span class="mis">오늘의 작은 미션 — 기사 6개 중 제일 신기한 것 하나 골라 가족에게 읽어 주기</span></p>
   </header>
-
-  <section class="lead">
-    <span class="kicker">시사 · 세계</span>
-    <h2>20개 나라 지도자들, 내일 미국에 모여요</h2>
-    <p class="deck">경제가 큰 20개 나라가 머리를 맞대는 ‘G20 정상회의’가 열려요.</p>
-    <div class="lead-body">
-      <div>
-        <p>세계에서 경제가 큰 20개 나라 지도자들이 한자리에 모이는 <button class="w" data-k="정상회의">정상회의</button>가 12월 14일부터 이틀 동안 미국 마이애미에서 열려요.</p>
-        <p>올해는 미국이 <button class="w" data-k="의장국">의장국</button>이 되어 트럼프 대통령이 회의를 이끌고, 우리나라 이재명 대통령도 오늘 출국해 참석해요.</p>
-        <p>첫날에는 ‘성장과 규제 풀기’, 둘째 날에는 ‘에너지’와 ‘혁신’을 이야기해요.</p>
-        <p>나라마다 사정이 달라도, 함께 머리를 맞대면 큰 문제를 조금씩 풀어 갈 수 있어요.</p>
-        <p class="fact"><b>G20 한눈에</b> 세계 경제의 80%를 함께 만드는 20개 나라 · 1년에 한 번 모여요 · 올해 의장국은 미국</p>
-      </div>
-      <figure>
-        <img src="assets/ilbo/out-g20.jpg" alt="G20 정상회의 지도자 단체 사진">
-        <figcaption>지난해 열린 G20 정상회의. <span class="credit">사진 · 일본 내각홍보실</span></figcaption>
-      </figure>
-    </div>
-  </section>
 
   <section class="mid">
     <div class="colA">
 
       <article class="art">
-        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">경제 · 생활</span>
-        <h3>주유소 기름값, 30주째 내려갔어요</h3>
-        <p>12월 둘째 주 전국 주유소의 <button class="w" data-k="휘발유">휘발유</button> 평균값은 리터에 1,852.2원으로, 지난주보다 1.2원 내렸어요.</p>
-        <p><button class="w" data-k="경유">경유</button>도 1,840.1원으로 0.6원 내리면서, 기름값이 30주 내리 내려갔어요. 기름값은 세계의 석유 값과 여러 나라 경제 사정에 따라 오르내려요.</p>
-        <p>기름값이 내려가면 자동차 타고 멀리 갈 때 드는 돈도 줄어요.</p>
-        <figure class="fig">
-          <div class="bars">
-            <div class="r"><span class="lb">휘발유</span><span class="track"><span class="fill" style="width:92.6%">1,852.2원</span></span></div>
-            <div class="r"><span class="lb">경유</span><span class="track"><span class="fill" style="width:92%">1,840.1원</span></span></div>
-          </div>
-          <div class="tcap">12월 둘째 주 전국 평균(리터, 막대는 2,000원까지). <span class="credit">오피넷</span></div>
+        <span class="kicker">시사 · 바다</span>
+        <h3>바다를 살피는 ‘사이보그 해파리’</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-jelly.jpg" alt="작은 센서 장치를 단 해파리가 바닷속을 헤엄치는 모습">
+          <figcaption>해파리 아래에 주황색 장치를 달았어요. <span class="credit">사진 · Biomimetics(MDPI)</span></figcaption>
         </figure>
+        <p>미국 과학자들이 살아 있는 해파리 등에 아주 작은 장치를 붙였어요. 이렇게 만든 해파리를 <button class="w" data-k="사이보그">사이보그</button> 해파리라고 불러요.</p>
+        <p>장치가 해파리 근육을 살짝 건드리면 해파리는 아래로 헤엄쳐 내려가고, 정해진 깊이에 닿으면 스스로 둥실 떠올라요.</p>
+        <p>플로리다 바다에서는 25미터가 넘는 깊이까지 내려가 물의 온도를 쟀어요. 한 대 만드는 데 7만 원쯤밖에 안 들고 힘도 아주 조금 써요.</p>
+        <p>바다 온도를 자주 재면 지구가 더워지는 것을 빨리 알아챌 수 있어요. 해파리가 바다를 지키는 척척박사가 된 셈이지요.</p>
       </article>
 
       <article class="art">
-        <span class="kicker" style="background:#F1EDFA;color:#584a8a">과학 · 우주</span>
-        <h3>소행성 흙에서 ‘생명의 재료’ 찾았어요</h3>
-        <p>NASA 우주선이 2023년 9월 24일 지구로 가져온 <button class="w" data-k="소행성">소행성</button> ‘베누’의 흙에서 생명의 재료가 나왔어요.</p>
-        <p>과학자들은 12월 11일, 세포가 에너지를 쓸 때 쓰는 ATP라는 <button class="w" data-k="분자">분자</button>의 한 부분을 찾았다고 발표했어요.</p>
-        <p>45억 년 된 베누 흙에서는 전에 아미노산 14가지도 나왔어요. 생명체가 살았던 것은 아니고, 생명의 재료가 우주에서 저절로 만들어질 수 있다는 뜻이에요.</p>
-        <div class="mediarow">
-          <figure class="fig photo sm">
-            <img src="assets/ilbo/out-bennu.jpg" alt="소행성 베누에서 가져온 흙과 돌">
-            <figcaption>베누 흙과 돌 · 사진 NASA</figcaption>
-          </figure>
-          <div class="tl" role="img" aria-label="베누 탐사 연표">
-            <span class="th">베누 탐사 연표</span>
-            <span><b>2016.9</b>발사</span>
-            <span><b>2020.10</b>흙 채취</span>
-            <span><b>2023.9</b>지구 도착</span>
-            <span><b>2026.12</b>재료 발견</span>
-          </div>
-        </div>
+        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">경제 · 생활</span>
+        <h3>10분 만에 완판! 크리스마스 과자 달력</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-xmas.jpg" alt="크리스마스 한정판 과자 세트와 어드벤트 캘린더">
+          <figcaption>루돌프 쿠키 만들기 세트와 과자 달력. <span class="credit">사진 · 오리온</span></figcaption>
+        </figure>
+        <p>크리스마스를 기다리며 하루에 한 칸씩 열어 과자를 꺼내 먹는 ‘어드벤트 캘린더’가 아주 인기가 많아요.</p>
+        <p>해태제과는 12월 10일부터 24일까지 하루씩 먹을 과자 15가지를 상자에 담았어요. 지난해엔 10분 만에 <button class="w" data-k="완판">완판</button>돼 올해는 5,000개로 늘렸어요.</p>
+        <p>오리온은 초코펜으로 루돌프와 눈사람 쿠키를 만드는 세트를 냈어요. 6~8천 원짜리 과자에 초코펜과 예쁜 포장을 더해 16,500원짜리 세트가 됐지요.</p>
+        <p>회사는 ‘크리스마스에만 살 수 있어요’라는 마음으로 손님이 지갑을 열게 만들어요. 이걸 크리스마스 마케팅이라고 해요.</p>
       </article>
 
       <article class="art">
-        <span class="kicker" style="background:#E9F3EC;color:#2C6647">스포츠 · 배드민턴</span>
-        <h3>서승재·김원호, 34분 만에 결승</h3>
-        <p>세계 랭킹 1위 서승재·김원호 선수가 12월 12일 중국 항저우에서 열린 배드민턴 준결승에서 덴마크 조를 2-0으로 이겼어요.</p>
-        <p>점수는 21-12, 21-8이었고 경기는 34분 만에 끝났어요. 두 선수는 조별리그 세 경기를 모두 이겨 1위로 올라왔어요.</p>
-        <p><button class="w" data-k="결승">결승</button>은 12월 13일이고, 2년 연속 우승에 도전해요.</p>
-        <table>
-          <tr><th>준결승</th><th>1게임</th><th>2게임</th><th>시간</th></tr>
-          <tr><td>한국-덴마크</td><td class="n">21-12</td><td class="n">21-8</td><td class="n">34분</td></tr>
-        </table>
+        <span class="kicker" style="background:#F1EDFA;color:#584a8a">과학 · 로봇</span>
+        <h3>코끼리 코처럼 휘고, 친구와 합체!</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-teco.jpg" alt="늘어나고 구부러지는 테코봇 세 대">
+          <figcaption>두 대가 집게발로 붙어 다리처럼 이어졌어요. <span class="credit">사진 · 콜로라도주립대</span></figcaption>
+        </figure>
+        <p>미국 콜로라도주립대 연구팀이 코끼리 코처럼 자유자재로 휘는 로봇 ‘테코봇’을 만들었어요.</p>
+        <p>딱딱한 관절 대신 탄소 막대와 고무줄 그물로 이어져 있어서, 몸을 쭉 늘였다가 오므리고 어느 쪽으로든 구부릴 수 있어요.</p>
+        <p>양 끝 집게발로 물건을 집고, 다른 테코봇을 꽉 잡아 사슬·고리처럼 <button class="w" data-k="합체">합체</button>해요. 여럿이 이어지면 멀리 있거나 높은 곳의 물건도 집어 와요.</p>
+        <p>사람이 붙여 주지 않아도 카메라로 짝을 찾아 스스로 붙는 것도 해냈어요. 로봇들이 힘을 모으면 못 하는 일이 없지요.</p>
       </article>
 
     </div>
@@ -368,26 +282,42 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
     <div class="colB">
 
       <article class="art">
-        <span class="kicker" style="background:#FBF7EE;color:#96471C">문화 · 전시</span>
-        <h3>4,600년 전 이집트 미라, 서울에 왔어요</h3>
-        <p>미국 뉴욕 브루클린박물관의 고대 이집트 <button class="w" data-k="유물">유물</button> 150여 점이 서울 예술의전당에 왔어요.</p>
-        <p>실제 사람 <button class="w" data-k="미라">미라</button> 2점과 고양이 미라, 4,600년 전 왕의 얼굴을 새긴 두상도 있어요.</p>
-        <p>59세 남성 ‘데메트리오스’의 얼굴을 그린 미라도 있지요.</p>
-        <p>미라는 죽은 사람의 몸을 오래 간직하려고 붕대로 감아 둔 것이에요.</p>
-        <figure class="fig photo lg">
-          <img src="assets/ilbo/out-coffin.jpg" alt="이집트 관과 미라">
-          <figcaption>관에 누워 있는 미라 · 사진 LindyEgypt(CC BY-SA)</figcaption>
+        <span class="kicker" style="background:#E9F3EC;color:#2C6647">스포츠 · 태권도</span>
+        <h3>어린이 태권왕, 미국 큰 경기장에 떴다!</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-tk.jpg" alt="미국 워싱턴DC 노스웨스트 스타디움에서 태권도 시범을 하는 어린이들">
+          <figcaption>미국 노스웨스트 스타디움 개막 쇼. <span class="credit">사진 · 대한태권도협회</span></figcaption>
         </figure>
-        <p class="info"><b>2026.12.11.~2027.4.11.</b> · 예술의전당 서예박물관 · 어린이 15,000원 · 월요일 쉼</p>
+        <p>32대 1의 치열한 경쟁을 뚫고 뽑힌 어린이 태권도 선수 8명이 있어요. SBS Sports ‘내일은 태권왕’의 주인공 ‘태권왕즈’예요.</p>
+        <p>지난해 8월, 이 가운데 글로벌 홍보대사로 뽑힌 4명이 미국으로 날아가 라디오 방송에도 나오고, 미국 태권도장에서 친구들과 겨루기도 했어요.</p>
+        <p>8월 18일에는 6만 7,000명이 들어가는 커다란 미식축구 경기장 개막 쇼에 섰어요. 나태주 단장, 미국 시범단과 함께 품새와 격파, 군무를 멋지게 보여 줬지요.</p>
+        <p>국내 겨루기에서는 어른 국가대표도 쉽게 못 하던 고난도 <button class="w" data-k="뒤후려차기">뒤후려차기</button>를 해낸 친구도 있었어요.</p>
       </article>
 
       <article class="art">
-        <span class="kicker">역사 · 발굴</span>
-        <h3>2,200년 전 철갑옷, 진시황릉 옆에서</h3>
-        <p>중국 시안의 진시황릉 옆 무덤 ‘M1’을 <button class="w" data-k="발굴">발굴</button>하다가 철로 만든 <button class="w" data-k="비늘갑옷">비늘갑옷</button> 조각 800~1,200개가 나왔어요.</p>
-        <p>연구팀은 2013~2023년에 무덤을 <button class="w" data-k="발굴">발굴</button>했어요. 조각을 이어 보니 약 10kg짜리 갑옷 한 벌로 보여요. 지금까지 중국에서 나온 것 중 가장 이른 ‘완전한’ 철 비늘갑옷일 수 있다고 해요.</p>
-        <p>2,200여 년 전 진시황의 병마용은 흙으로 만든 인형이지만, 진짜 청동 칼과 창을 들고 있지요.</p>
-        <p>철갑옷은 가죽 비늘갑옷(4~5kg)보다 두 배쯤 무거워서, 입으면 힘들었을 것 같아요.</p>
+        <span class="kicker" style="background:#FBF7EE;color:#96471C">문화 · 전시</span>
+        <h3>내 키보다 큰 150cm 장난감 마을</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-pm.jpg" alt="체험 테이블에서 플레이모빌 인형을 직접 놓아 보는 아이들">
+          <figcaption>아이가 직접 인형과 집을 놓아 마을을 만들어요. <span class="credit">사진 · 경기문화재단</span></figcaption>
+        </figure>
+        <p>경기도 수원 경기상상캠퍼스에서 장난감 ‘플레이모빌’로 꾸민 전시가 열리고 있어요. 2027년 3월 1일까지예요.</p>
+        <p>전시장에는 높이가 150cm나 되는 초대형 플레이모빌 <button class="w" data-k="피규어">피규어</button>가 서 있어요. 해적, 농부, 건설 노동자 인형이 어린이 키를 훌쩍 넘지요.</p>
+        <p>체험 테이블 6개에서는 인형과 소품을 직접 옮겨 놓으며 나만의 마을 이야기를 만들 수 있어요.</p>
+        <p>관람료는 2,000원이고 월요일은 쉬어요.</p>
+      </article>
+
+      <article class="art">
+        <span class="kicker">역사 · 옛날 이야기</span>
+        <h3>장난감 인형들이 줄을 당겨 큰 돌을 세웠어요</h3>
+        <figure class="fig photo">
+          <img src="assets/ilbo/out-stone.jpg" alt="플레이모빌 인형들로 재현한 스톤헨지와 고인돌을 세우는 장면">
+          <figcaption>스톤헨지를 세우는 플레이모빌 디오라마. <span class="credit">사진 · 경기문화재단</span></figcaption>
+        </figure>
+        <p>같은 전시에는 옛사람들의 생활을 장난감으로 재현한 <button class="w" data-k="디오라마">디오라마</button>도 있어요. 구석기 사냥, 신석기 농사, 청동기 마을이 작은 인형과 소품으로 펼쳐지지요.</p>
+        <p>가장 눈에 띄는 것은 영국 <button class="w" data-k="스톤헨지">스톤헨지</button>와 우리나라 <button class="w" data-k="고인돌">고인돌</button>을 만드는 장면이에요. 인형들이 밧줄을 당기고 통나무 지렛대를 받치고, 소 두 마리가 힘을 보태요.</p>
+        <p>스톤헨지는 4,500년 전, 고인돌은 3,000년 전쯤에 만들어졌어요. 그때는 크레인도 트럭도 없었는데 사람들은 힘을 모아 몇 톤짜리 돌을 옮겼어요.</p>
+        <p>전시에 가면 인형들이 어디에 서서 힘을 보태는지 하나하나 찾아보세요.</p>
       </article>
 
       <div class="mascot">
@@ -421,27 +351,27 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
       <h3><span class="dot"></span>오늘의 사자성어</h3>
       <div class="giant"><span class="ko">일취월장</span><span class="hj">日就月將</span></div>
       <div class="hun">날 일 · 나아갈 취 · 달 월 · 장차 장</div>
-      <p class="mean">날마다 나아가고 달마다 자란다는 뜻이에요. 조금씩이라도 꾸준히 하면 어느새 크게 자라요.</p>
-      <p class="ex">예) 매일 일기를 쓰면 글쓰기가 일취월장 늘어요.</p>
+      <p class="mean">날마다 나아가고 달마다 자란다는 뜻이에요. 꾸준히 하면 어느새 크게 자라요.</p>
+      <p class="ex">예) 매일 일기를 쓰면 글쓰기가 일취월장 자라요.</p>
     </div>
 
     <div class="box proverb">
       <h3><span class="dot"></span>오늘의 속담</h3>
-      <div class="big">백지장도 맞들면 낫다</div>
-      <p class="mean">아주 쉬운 일도 여럿이 힘을 모으면 더 쉽게 끝낼 수 있다는 뜻이에요.</p>
-      <p class="ex">예) 가방 정리도 둘이 하면 금방 끝나요.</p>
+      <div class="big">티끌 모아 태산</div>
+      <p class="mean">작은 것도 하나씩 모으면 큰 것이 돼요. 과자 달력처럼요.</p>
+      <p class="ex">예) 저금통에 하루 100원씩 모으면 1년에 36,500원!</p>
     </div>
 
     <div class="box quiz">
       <h3><span class="dot"></span>연필 OX 퀴즈</h3>
       <ol>
-        <li><span class="qn">1</span><span>G20 정상회의는 미국 마이애미에서 열려요.</span>
+        <li><span class="qn">1</span><span>사이보그 해파리는 살아 있는 해파리예요.</span>
           <span class="ox"><button data-q="1" data-a="O">O</button><button data-q="1" data-a="X">X</button></span></li>
-        <li><span class="qn">2</span><span>이번 주 휘발유 값은 지난주보다 올랐어요.</span>
+        <li><span class="qn">2</span><span>테코봇은 다른 로봇과 붙을 수 없어요.</span>
           <span class="ox"><button data-q="2" data-a="O">O</button><button data-q="2" data-a="X">X</button></span></li>
-        <li><span class="qn">3</span><span>진시황릉 옆 철갑옷은 약 10kg이에요.</span>
+        <li><span class="qn">3</span><span>과자 달력은 하루에 한 칸씩 열어요.</span>
           <span class="ox"><button data-q="3" data-a="O">O</button><button data-q="3" data-a="X">X</button></span></li>
-        <li><span class="qn">4</span><span>베누 흙에서 살아 있는 생명체를 찾았어요.</span>
+        <li><span class="qn">4</span><span>150cm 인형은 시완이 키보다 작아요.</span>
           <span class="ox"><button data-q="4" data-a="O">O</button><button data-q="4" data-a="X">X</button></span></li>
       </ol>
       <p class="answer">정답은 맨 아래 아주 작게!</p>
@@ -451,23 +381,21 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   <section class="dict">
     <h3>미니 사전 <span>웹·미니앱에서 낱말을 누르면 뜻이 나와요</span></h3>
     <ul>
-      <li><button class="w" data-k="정상회의">정상회의</button><span>여러 나라의 가장 높은 사람이 만나 의논하는 회의</span></li>
-      <li><button class="w" data-k="의장국">의장국</button><span>여럿이 모이는 회의에서 진행을 맡은 나라</span></li>
-      <li><button class="w" data-k="휘발유">휘발유</button><span>자동차에 넣어 힘을 내게 하는 가벼운 기름</span></li>
-      <li><button class="w" data-k="경유">경유</button><span>화물차처럼 힘이 센 자동차에 넣는 기름</span></li>
-      <li><button class="w" data-k="미라">미라</button><span>죽은 사람의 몸을 오래 간직하려고 감아 둔 것</span></li>
-      <li><button class="w" data-k="유물">유물</button><span>옛사람이 남긴 물건으로, 역사를 알려 주는 보물</span></li>
-      <li><button class="w" data-k="발굴">발굴</button><span>땅속에 묻힌 옛 물건을 조심조심 파내는 일</span></li>
-      <li><button class="w" data-k="비늘갑옷">비늘갑옷</button><span>작은 쇳조각을 물고기 비늘처럼 겹쳐 만든 갑옷</span></li>
-      <li><button class="w" data-k="결승">결승</button><span>마지막으로 우승을 가리는 가장 중요한 경기</span></li>
-      <li><button class="w" data-k="소행성">소행성</button><span>태양 둘레를 도는, 행성보다 작은 돌덩어리</span></li>
-      <li><button class="w" data-k="분자">분자</button><span>아주 작은 알갱이들이 뭉쳐 이루어진 물질의 단위</span></li>
+      <li><button class="w" data-k="사이보그">사이보그</button><span>생물 몸에 기계 장치를 붙여 만든 것</span></li>
+      <li><button class="w" data-k="완판">완판</button><span>준비한 물건이 하나도 남지 않고 다 팔린 것</span></li>
+      <li><button class="w" data-k="합체">합체</button><span>여럿이 하나로 붙어 뭉치는 것</span></li>
+      <li><button class="w" data-k="뒤후려차기">뒤후려차기</button><span>뒤로 돌아 발을 휘둘러 차는 태권도 기술</span></li>
+      <li><button class="w" data-k="디오라마">디오라마</button><span>어떤 장면을 입체 모형으로 꾸민 것</span></li>
+      <li><button class="w" data-k="스톤헨지">스톤헨지</button><span>영국에 있는 커다란 돌 원 모양 유적</span></li>
+      <li><button class="w" data-k="고인돌">고인돌</button><span>큰 돌을 받침돌 위에 올린 옛날 무덤</span></li>
+      <li><button class="w" data-k="피규어">피규어</button><span>사람이나 동물을 작게 만든 인형</span></li>
+      <li><button class="w" data-k="시범">시범</button><span>사람들 앞에서 기술을 보여 주는 것</span></li>
     </ul>
   </section>
 
   <footer class="end">
-    <span>자료 · 연합뉴스·KBS·KTV(2026.12.12) · NASA(2026.12.11) · Antiquity(2026.11.26) · 예술의전당 · BWF<br>
-    사진 · 일본 내각홍보실·LindyEgypt·NASA / 만든 날 2026.12.13. · 시완일보 편집부</span>
+    <span>자료 · Biomimetics(MDPI, 2026.5) · 조선일보 키즈·해태제과·오리온(2026.12) · 콜로라도주립대·Nature Machine Intelligence(2026.11) · SBS Sports·대한태권도협회(2025.8) · 경기문화재단(2026.12)<br>
+    사진 · Biomimetics(MDPI, CC BY) · 오리온 · 콜로라도주립대 · 대한태권도협회 · 경기문화재단 / 만든 날 2026.12.13. · 시완일보 편집부</span>
     <span>OX 정답 1.O 2.X 3.O 4.X</span>
   </footer>
 
@@ -487,17 +415,15 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
 <script>
 (function(){
   var WORDS = {
-    "정상회의": {m:"여러 나라의 가장 높은 사람들이 만나 함께 의논하는 회의예요.", e:"G20 정상회의에 20개 나라 지도자가 모여요."},
-    "의장국":   {m:"여럿이 모이는 회의에서 순서를 맡아 진행하는 나라예요.", e:"올해 G20 의장국은 미국이에요."},
-    "휘발유":   {m:"자동차에 넣어 불을 붙여 힘을 내게 하는 가벼운 기름이에요.", e:"휘발유 값이 리터에 1,852.2원이에요."},
-    "경유":     {m:"화물차나 버스처럼 힘이 센 자동차에 많이 넣는 기름이에요.", e:"경유는 리터에 1,840.1원이에요."},
-    "미라":     {m:"죽은 사람의 몸을 오래 간직하려고 붕대로 감아 둔 것이에요.", e:"이집트 미라를 직접 볼 수 있어요."},
-    "유물":     {m:"옛날 사람이 남긴 물건으로, 지금은 역사를 알려 주는 보물이에요.", e:"박물관에 이집트 유물 150여 점이 왔어요."},
-    "발굴":     {m:"땅속에 묻혀 있던 옛 물건을 조심조심 파내는 일이에요.", e:"무덤을 10년 동안 발굴했어요."},
-    "비늘갑옷": {m:"작은 쇳조각을 물고기 비늘처럼 겹쳐 만든 갑옷이에요.", e:"철 비늘갑옷은 무게가 약 10kg이에요."},
-    "결승":     {m:"마지막으로 우승을 가리는 가장 중요한 경기예요.", e:"결승은 12월 13일에 열려요."},
-    "소행성":   {m:"태양 둘레를 도는, 행성보다 작은 돌덩어리예요.", e:"베누는 지구에서 멀리 있는 소행성이에요."},
-    "분자":     {m:"아주 작은 알갱이들이 뭉쳐 만들어진 물질의 작은 단위예요.", e:"ATP는 세포가 에너지를 쓰는 분자예요."}
+    "사이보그": {m:"살아 있는 생물의 몸에 기계 장치를 붙여 만든 것이에요.", e:"해파리에 센서를 붙여 사이보그 해파리를 만들었어요."},
+    "완판":     {m:"준비한 물건이 하나도 남지 않고 모두 팔린 것이에요.", e:"과자 달력 3,000개가 10분 만에 완판됐어요."},
+    "합체":     {m:"여럿이 하나로 붙어 뭉치는 것이에요.", e:"테코봇 두 대가 합체해 사슬처럼 길어져요."},
+    "뒤후려차기": {m:"몸을 뒤로 돌리며 발을 휘둘러 차는 어려운 태권도 기술이에요.", e:"어린 선수가 뒤후려차기를 멋지게 해냈어요."},
+    "디오라마": {m:"어떤 장소나 이야기를 입체 모형으로 꾸며 놓은 것이에요.", e:"장난감 인형으로 만든 옛날 마을 디오라마를 봐요."},
+    "스톤헨지": {m:"영국에 있는, 큰 돌을 원 모양으로 세운 4,500년 전 유적이에요.", e:"스톤헨지는 큰 돌을 세워 만든 거대한 원이에요."},
+    "고인돌":   {m:"큰 돌을 받침돌 위에 올려 만든 옛날의 무덤이에요.", e:"우리나라 고인돌은 3,000년 전쯤 만들어졌어요."},
+    "피규어":   {m:"사람이나 동물을 작게 만들어 손에 쥐고 놀 수 있는 인형이에요.", e:"150cm짜리 커다란 피규어와 사진을 찍어요."},
+    "시범":     {m:"사람들 앞에서 기술이나 재주를 보여 주는 것이에요.", e:"경기장에서 태권도 시범을 보여 줬어요."}
   };
   var pop = document.getElementById('pop'), cur = null;
 
