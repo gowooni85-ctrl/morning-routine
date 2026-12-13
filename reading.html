@@ -1060,6 +1060,10 @@
     for (t = EPOCH; t <= todayMs; t += 86400000) {
       if (isKind(dowOf(t))) { n++; out[(n - 1) % len] = t; }
     }
+    // 12/11(EPOCH 다음 날)은 100% 문학으로 개편하기 전 설명문이 떴던 자리예요.
+    // 지금 배열의 그 자리 글은 아직 한 번도 읽지 않았으니 목록에 날짜를 붙이지 않아요.
+    var skip = EPOCH + 86400000;
+    for (var j = 0; j < out.length; j++) { if (out[j] === skip) out[j] = null; }
     return out;
   }
   function todayLabel(sel) {
