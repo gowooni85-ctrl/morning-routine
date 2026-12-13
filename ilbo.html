@@ -505,7 +505,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   }, true);
   pop.querySelector('.x').addEventListener('click', close);
   window.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
-  window.addEventListener('scroll', function(){ if(pop.classList.contains('open')) close(); }, {passive:true});
+  window.addEventListener('resize', function(){ if(pop.classList.contains('open')) close(); });
 
   document.querySelectorAll('.ox button').forEach(function(b){
     var key = 'ox_' + b.dataset.q, saved = null;
