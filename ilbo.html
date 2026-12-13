@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시완일보 · 2026년 12월 13일 일요일</title>
+<title>시완일보 · 2026년 12월 14일 월요일</title>
 <style>
 @font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Regular.ttf");font-weight:400;font-display:block}
 @font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Bold.ttf");font-weight:700;font-display:block}
@@ -42,7 +42,6 @@ body{font-family:"IB","NanumGothic","Apple SD Gothic Neo",sans-serif;color:var(-
   font-size:13.5px;line-height:1.55;color:#3B3025;text-align:left}
 .cheer b{color:var(--peach-ink)}
 .cheer .mis{display:block;margin-top:3px;font-size:12.5px;color:#5A4A38}
-.cheer .mis::before{content:""}
 .cheer .mis b{color:var(--peach-ink);font-weight:800}
 
 .kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
@@ -74,6 +73,16 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
   margin-top:8px;color:#243B52;word-break:keep-all}
 .fact b{color:var(--navy);margin-right:5px}
 
+.tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px}
+.tbl th{font-weight:800;color:var(--navy);text-align:left;padding:4px 6px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:#F4F7FA}
+.tbl td{padding:4px 6px;border-bottom:1px solid var(--hair2);color:#22303C}
+.tbl td.n{text-align:right;font-weight:800;color:var(--navy2);white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.stats span{background:#EDF3F9;border-radius:6px;padding:6px 4px;text-align:center;
+  font-size:10.5px;color:#33475C;line-height:1.3}
+.stats b{display:block;font-size:15px;color:var(--navy2);line-height:1.1;margin-bottom:2px}
+
 .bottom{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
 .box{border:1px solid var(--hair);border-radius:8px;padding:11px 12px 12px;background:var(--cream)}
 .box h3{font-size:13px;font-weight:800;color:var(--navy);letter-spacing:.04em;margin-bottom:7px;
@@ -82,7 +91,7 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
 .box .big{font-size:26px;font-weight:800;color:var(--navy2);letter-spacing:.12em;line-height:1.1}
 .idiom .giant{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px}
 .idiom .ko{font-size:33px;font-weight:800;color:var(--navy2);letter-spacing:.02em;line-height:1.06}
-.idiom .hj{font-family:"IBHJ",sans-serif;font-size:15px;font-weight:400;color:#8894A2;letter-spacing:.08em;line-height:1}
+.idiom .hj{font-family:"IBHJ",sans-serif;font-size:15px;font-weight:400;color:#6F7E8E;letter-spacing:.08em;line-height:1}
 .idiom .hun{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4;word-break:keep-all}
 .box .mean{font-size:12.5px;line-height:1.6;margin-top:7px;word-break:keep-all}
 .box .ex{font-size:11.5px;color:#6A5540;line-height:1.55;margin-top:5px;word-break:keep-all}
@@ -102,12 +111,12 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
 .dict h3{font-size:13.5px;font-weight:800;color:var(--navy);letter-spacing:.02em;
   display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .dict h3 span{font-size:11px;font-weight:400;color:var(--muted)}
-.dict ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:6px 14px}
-.dict li{display:grid;grid-template-columns:66px 1fr;gap:6px;font-size:11.5px;line-height:1.5;
-  word-break:keep-all}
-.dict li button{font-weight:800;color:var(--navy2);text-align:left;justify-self:start;
+.dict ul{list-style:none;margin:9px 0 0;padding:0;column-count:1;column-gap:14px}
+.dict li{display:flex;gap:6px;font-size:11.5px;line-height:1.5;margin-bottom:6px;
+  break-inside:avoid;word-break:keep-all}
+.dict li button{flex:0 0 66px;white-space:nowrap;font-weight:800;color:var(--navy2);text-align:left;
   text-decoration:none;border-bottom:1.2px dotted #9FB0C0}
-.dict li span{color:#33404C}
+.dict li span{flex:1;min-width:0;color:#33404C;white-space:nowrap}
 
 footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   font-size:10px;color:#6A7480;line-height:1.55;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -139,6 +148,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .sheet{width:210mm;height:297mm;max-width:none;margin:0;padding:14mm;box-shadow:none;border-radius:0;
     display:flex;flex-direction:column;overflow:hidden}
   .sheet h2,.sheet h3{margin:0}
+  .sheet > header,.sheet > section,.sheet > footer{flex:0 0 auto}
 
   /* 제호 */
   .mast{text-align:center;padding-bottom:1.4mm;border-bottom:none;position:relative}
@@ -158,13 +168,13 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .mid::before{content:"";position:absolute;left:50%;top:.6mm;bottom:0;width:0;
     border-left:.4pt solid #C6CDD5}
   .colA{padding-right:6.5mm}
-  .art{padding:.55mm 0 .45mm;border-bottom:0}
+  .art{padding:.45mm 0 .35mm;border-bottom:0}
   .art+.art{border-top:.4pt solid #D5DBE1}
-  .art h3{font-size:9.3pt;line-height:1.18;margin:.65mm 0 .5mm;letter-spacing:-.02em}
-  .art p{font-size:6.8pt;line-height:1.40;margin-bottom:.32mm;text-align:justify}
+  .art h3{font-size:9.3pt;line-height:1.16;margin:.55mm 0 .45mm;letter-spacing:-.02em}
+  .art p{font-size:6.8pt;line-height:1.38;margin-bottom:.26mm;text-align:justify}
   .art .fig{margin:.8mm 0 .2mm}
   .art figure.photo{max-width:none;width:100%}
-  .art figure.photo img{height:24.3mm;border-radius:.5mm}
+  .art figure.photo img{height:17.6mm;border-radius:.5mm}
   figure img{border-radius:.5mm}
   figcaption{font-size:5.1pt;line-height:1.25;margin-top:.4mm;padding-top:.35mm}
 
@@ -172,9 +182,16 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .fact b{margin-right:1mm}
   .info{font-size:5.8pt;line-height:1.35;padding:.7mm 1.3mm;margin-top:.7mm;border-left-width:.9pt}
 
+  .tbl{margin-top:.7mm;font-size:5.8pt}
+  .tbl th{padding:.3mm 1mm;border-top-width:.4pt;border-bottom-width:.4pt}
+  .tbl td{padding:.3mm 1mm;border-bottom-width:.3pt}
+  .stats{grid-template-columns:repeat(3,1fr);gap:.8mm;margin-top:.8mm}
+  .stats span{padding:.7mm .5mm;font-size:5.4pt;border-radius:.8mm;line-height:1.2}
+  .stats b{font-size:7.6pt;margin-bottom:.3mm}
+
   /* 아래 상자 */
-  .bottom{grid-template-columns:1fr 1fr 1fr;gap:2.4mm;margin-top:.9mm}
-  .box{border:.4pt solid #C6CDD5;border-radius:1.2mm;padding:.85mm 1.4mm .95mm;background:#FBF7EE}
+  .bottom{grid-template-columns:1fr 1fr 1fr;gap:2.4mm;margin-top:.5mm}
+  .box{border:.4pt solid #C6CDD5;border-radius:1.2mm;padding:.75mm 1.4mm .85mm;background:#FBF7EE}
   .box h3{font-size:6.7pt;margin-bottom:.9mm;gap:1.2mm}
   .box h3 .dot{width:1.3mm;height:1.3mm}
   .box .big{font-size:10.5pt;letter-spacing:.06em;line-height:1.05}
@@ -185,21 +202,22 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .idiom .ko{font-size:15pt;line-height:1.02;letter-spacing:.01em}
   .idiom .hj{font-family:"IBHJ",sans-serif;font-size:6.6pt;letter-spacing:.06em}
   .idiom .hun{font-size:5.8pt;margin-top:.6mm;line-height:1.28}
-  .quiz li{font-size:6.1pt;line-height:1.28;margin-bottom:.6mm;grid-template-columns:3mm 1fr auto;gap:.6mm}
+  .quiz li{font-size:6.1pt;line-height:1.26;margin-bottom:.5mm;grid-template-columns:3mm 1fr auto;gap:.6mm}
   .ox{gap:.6mm}
   .ox button{width:3.8mm;height:3.8mm;font-size:5.9pt;border-width:.6pt;cursor:default}
   .answer{font-size:5.2pt;margin-top:.5mm}
 
   /* 사전 */
-  .dict{margin-top:.9mm;padding-top:.85mm;border-top:none;position:relative}
+  .dict{margin-top:.6mm;padding-top:.85mm;border-top:none;position:relative}
   .dict::before{content:"";position:absolute;left:0;right:0;top:0;height:0;
     border-top:.9pt solid #102A43;box-shadow:0 .5mm 0 -.45mm #102A43}
   .dict h3{font-size:6.7pt;gap:1.5mm}
   .dict h3 span{font-size:5.7pt}
-  .dict ul{margin-top:.5mm;grid-template-columns:1fr 1fr 1fr;gap:.25mm 2.4mm}
-  .dict li{grid-template-columns:12.5mm 1fr;gap:.6mm;font-size:5.25pt;line-height:1.16}
-  .dict li button{border-bottom:.5pt dotted #9FB0C0}
-  footer.end{margin-top:.4mm;padding-top:.3mm;font-size:4.65pt;line-height:1.12}
+  .dict ul{margin-top:.5mm;column-count:3;column-gap:2.4mm}
+  .dict li{font-size:5.2pt;line-height:1.28;margin-bottom:.5mm;gap:.6mm}
+  .dict li button{flex:0 0 12.5mm;border-bottom:.5pt dotted #9FB0C0}
+  .dict li span{flex:1;min-width:0;white-space:nowrap}
+  footer.end{margin-top:.2mm;padding-top:.3mm;font-size:4.65pt;line-height:1.12}
   .mascot{margin-top:1mm;gap:1.4mm}
   .mascot svg{width:5.6mm;height:6.6mm}
   .mascot .say{font-size:5.2pt;padding:.6mm 1.2mm;max-width:42mm;border-radius:1mm}
@@ -211,7 +229,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .mid::before{content:"";position:absolute;left:50%;top:8px;bottom:0;width:0;border-left:1px solid var(--hair2)}
   .colA{padding-right:26px}
   .bottom{grid-template-columns:1fr 1fr 1fr}
-  .dict ul{grid-template-columns:1fr 1fr;gap:7px 22px}
+  .dict ul{column-count:2;column-gap:22px}
 }
 </style>
 </head>
@@ -233,50 +251,55 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
       <rect x="16" y="7" width="24" height="6" rx="1.4" fill="#C97B4A"/>
       <path d="M16,18 h24 M16,23 h24 M16,28 h24 M16,33 h16" stroke="#1A365D" stroke-width="2" stroke-linecap="round"/>
     </svg>시완일보</h1>
-    <div class="date">제2호 &nbsp;·&nbsp; 2026년 12월 13일 일요일 &nbsp;·&nbsp; 예비 초1 재미 소재 특집</div>
-    <p class="cheer"><b>시완아, 오늘 신문은 온통 신기한 것투성이야!</b><span class="mis"><b>오늘의 작은 미션</b> — 기사 6개 중 제일 신기한 것 하나 골라 가족에게 읽어 주기</span></p>
+    <div class="date">제3호 &nbsp;·&nbsp; 2026년 12월 14일 월요일 &nbsp;·&nbsp; 별똥별 · 장난감 · 화석 특집</div>
+    <p class="cheer"><b>시완아, 오늘 밤엔 하늘을 올려다보며 소원을 빌어 봐!</b><span class="mis"><b>오늘의 작은 미션</b> — 밤 11시에 불을 끄고 창밖 하늘을 5분 동안 가만히 올려다보기</span></p>
   </header>
 
   <section class="mid">
     <div class="colA">
 
       <article class="art">
-        <span class="kicker">시사 · 바다</span>
-        <h3>바다를 살피는 ‘사이보그 해파리’</h3>
+        <span class="kicker">시사 · 하늘</span>
+        <h3>오늘 밤 11시, 별똥별 150개가 쏟아져요</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-jelly.jpg" alt="작은 센서 장치를 단 해파리가 바닷속을 헤엄치는 모습">
-          <figcaption>해파리 아래에 주황색 장치를 달았어요. <span class="credit">사진 · Biomimetics(MDPI)</span></figcaption>
+          <img src="assets/ilbo/out-meteor.jpg" alt="밤하늘에 별똥별이 여러 줄로 길게 그어진 모습과 천문대 돔">
+          <figcaption>별똥별이 밤하늘을 가로질러 길게 빛나요. <span class="credit">사진 · NSF NOIRLab (CC BY 4.0)</span></figcaption>
         </figure>
-        <p>미국 과학자들이 살아 있는 해파리 등에 아주 작은 장치를 붙였어요. 이렇게 만든 해파리를 <button class="w" data-k="사이보그">사이보그</button> 해파리라고 불러요.</p>
-        <p>장치가 해파리 근육을 살짝 건드리면 해파리는 아래로 헤엄쳐 내려가고, 정해진 깊이에 닿으면 스스로 둥실 떠올라요.</p>
-        <p>플로리다 바다에서는 25미터가 넘는 깊이까지 내려가 물의 온도를 쟀어요. 한 대 만드는 데 7만 원쯤밖에 안 들고 힘도 아주 조금 써요.</p>
-        <p>바다 온도를 자주 재면 지구가 더워지는 것을 빨리 알아챌 수 있어요. 해파리가 바다를 지키는 척척박사가 된 셈이지요.</p>
+        <p>오늘 밤 11시쯤 ‘쌍둥이자리 <button class="w" data-k="유성우">유성우</button>’가 가장 많이 쏟아져요. 하늘이 아주 어두우면 1시간에 150개까지 볼 수 있대요.</p>
+        <p>유성우는 우주를 떠돌던 작은 돌부스러기가 지구 공기와 부딪혀 타면서 빛을 내는 거예요. 별똥별이 잠깐 반짝하고 사라지는 것도 그래서예요.</p>
+        <p>이 별똥별들은 <button class="w" data-k="소행성">소행성</button> ‘파에톤’이 우주에 흩뿌린 부스러기예요. 혜성이 아니라 소행성에서 온 유성우라서 더 특별하지요.</p>
+        <p>다행히 오늘 밤은 달이 일찍 져서 하늘이 캄캄해요. 망원경은 필요 없어요. 불빛이 적은 곳에서 하늘을 넓게 바라보세요.</p>
       </article>
 
       <article class="art">
-        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">경제 · 생활</span>
-        <h3>10분 만에 완판! 크리스마스 과자 달력</h3>
+        <span class="kicker" style="background:#EDF3F9;color:#1F4E79">경제 · 물가</span>
+        <h3>햄버거보다 장난감이 더 비싸졌어요</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-xmas.jpg" alt="크리스마스 한정판 과자 세트와 어드벤트 캘린더">
-          <figcaption>루돌프 쿠키 만들기 세트와 과자 달력. <span class="credit">사진 · 오리온</span></figcaption>
+          <img src="assets/ilbo/out-toys.jpg" alt="햄버거와 감자튀김 옆에 놓인 치이카와 해피밀 장난감">
+          <figcaption>감자튀김 옆에 놓인 치이카와 장난감. <span class="credit">사진 · 아주경제</span></figcaption>
         </figure>
-        <p>크리스마스를 기다리며 하루에 한 칸씩 열어 과자를 꺼내 먹는 ‘어드벤트 캘린더’가 아주 인기가 많아요.</p>
-        <p>해태제과는 12월 10일부터 24일까지 하루씩 먹을 과자 15가지를 상자에 담았어요. 지난해엔 10분 만에 <button class="w" data-k="완판">완판</button>돼 올해는 5,000개로 늘렸어요.</p>
-        <p>오리온은 초코펜으로 루돌프와 눈사람 쿠키를 만드는 세트를 냈어요. 6~8천 원짜리 과자에 초코펜과 예쁜 포장을 더해 16,500원짜리 세트가 됐지요.</p>
-        <p>회사는 ‘크리스마스에만 살 수 있어요’라는 마음으로 손님이 지갑을 열게 만들어요. 이걸 크리스마스 마케팅이라고 해요.</p>
+        <p>맥도날드가 12월 10일 ‘치이카와’ 장난감이 든 해피밀을 내놨는데, 새벽 4시부터 줄을 서는 어른들이 많았어요.</p>
+        <p>해피밀 한 세트는 4,800원이에요. 그런데 그 안에 든 장난감이 <button class="w" data-k="중고 거래">중고 거래</button>에서 하나에 8,000원부터 15,000원까지 팔려요.</p>
+        <p>장난감 4개를 모두 모으려면 해피밀을 네 번 사야 해요. 4종 세트는 5만 원쯤에 거래되고 있어요.</p>
+        <p>회사가 ‘지금만 살 수 있어요’라고 하며 물량을 적게 만들면 사람 마음은 더 급해져요. 17일에는 두 번째 장난감 4종이 또 나온대요.</p>
+        <table class="tbl">
+          <tr><td>해피밀 세트 하나</td><td class="n">4,800원</td></tr>
+          <tr><td>장난감 하나(중고 거래)</td><td class="n">8,000~15,000원</td></tr>
+          <tr><td>장난감 4종 세트</td><td class="n">약 5만 원</td></tr>
+        </table>
       </article>
 
       <article class="art">
-        <span class="kicker" style="background:#F1EDFA;color:#584a8a">과학 · 로봇</span>
-        <h3>코끼리 코처럼 휘고, 친구와 합체!</h3>
+        <span class="kicker" style="background:#F1EDFA;color:#584a8a">과학 · 새</span>
+        <h3>4,000마일을 날아간 벌새, 등에 쌀알보다 작은 배낭</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-teco.jpg" alt="늘어나고 구부러지는 테코봇 세 대">
-          <figcaption>두 대가 집게발로 붙어 다리처럼 이어졌어요. <span class="credit">사진 · 콜로라도주립대</span></figcaption>
+          <img src="assets/ilbo/out-hummer.jpg" alt="사람 손 위의 벌새 등에 붙어 있는 아주 작은 위치추적기">
+          <figcaption>벌새 등에 붙인 파란 장치가 위치추적기예요. <span class="credit">사진 · BBC Newsround</span></figcaption>
         </figure>
-        <p>미국 콜로라도주립대 연구팀이 코끼리 코처럼 자유자재로 휘는 로봇 ‘테코봇’을 만들었어요.</p>
-        <p>딱딱한 관절 대신 탄소 막대와 고무줄 그물로 이어져 있어서, 몸을 쭉 늘였다가 오므리고 어느 쪽으로든 구부릴 수 있어요.</p>
-        <p>양 끝 집게발로 물건을 집고, 다른 테코봇을 꽉 잡아 사슬·고리처럼 <button class="w" data-k="합체">합체</button>해요. 여럿이 이어지면 멀리 있거나 높은 곳의 물건도 집어 와요.</p>
-        <p>사람이 붙여 주지 않아도 카메라로 짝을 찾아 스스로 붙는 것도 해냈어요. 로봇들이 힘을 모으면 못 하는 일이 없지요.</p>
+        <p>미국 연구팀이 몸무게 5그램도 안 되는 벌새 등에 0.06그램짜리 <button class="w" data-k="위치추적기">위치추적기</button>를 붙였어요. 쌀알보다 가벼워요.</p>
+        <p>그중 한 마리가 38일 동안 4,055마일(약 6,500킬로미터)을 날았어요. 미국 앨라배마에서 알래스카까지, 벌새 비행 기록 중 가장 길어요.</p>
+        <p>이 장치는 태양빛으로 전기를 만들고 3초마다 신호를 보내요. 지나가던 휴대폰과 컴퓨터가 그 신호를 받아 위치를 알려 줘요.</p>
+        <p>벌새는 너무 가벼워서 다른 새에 쓰는 추적기를 달 수 없었어요. 이 작은 배낭 덕분에 벌새가 어디로 가는지 처음으로 자세히 알게 됐어요.</p>
       </article>
 
     </div>
@@ -284,42 +307,44 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
     <div class="colB">
 
       <article class="art">
-        <span class="kicker" style="background:#E9F3EC;color:#2C6647">스포츠 · 태권도</span>
-        <h3>어린이 태권왕, 미국 큰 경기장에 떴다!</h3>
+        <span class="kicker" style="background:#E9F3EC;color:#2C6647">스포츠 · 야구</span>
+        <h3>홈런왕 김도영, 황금 장갑까지 세 개나 받았어요</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-tk.jpg" alt="미국 워싱턴DC 노스웨스트 스타디움에서 태권도 시범을 하는 어린이들">
-          <figcaption>미국 노스웨스트 스타디움 개막 쇼. <span class="credit">사진 · 대한태권도협회</span></figcaption>
+          <img src="assets/ilbo/out-kim.jpg" alt="KBO 골든글러브 시상식에서 수상 선수들이 황금 장갑 트로피를 들고 서 있는 모습">
+          <figcaption>수상한 선수들이 황금 장갑을 들고 있어요. <span class="credit">사진 · 뉴시스</span></figcaption>
         </figure>
-        <p>32대 1의 치열한 경쟁을 뚫고 뽑힌 어린이 태권도 선수 8명이 있어요. SBS Sports ‘내일은 태권왕’의 주인공 ‘태권왕즈’예요.</p>
-        <p>지난해 8월, 이 가운데 글로벌 홍보대사로 뽑힌 4명이 미국으로 날아가 라디오 방송에도 나오고, 미국 태권도장에서 친구들과 겨루기도 했어요.</p>
-        <p>8월 18일에는 6만 7,000명이 들어가는 커다란 미식축구 경기장 개막 쇼에 섰어요. 나태주 단장, 미국 시범단과 함께 품새와 격파, 군무를 멋지게 보여 줬지요.</p>
-        <p>국내 겨루기에서는 어른 국가대표도 쉽게 못 하던 고난도 <button class="w" data-k="뒤후려차기">뒤후려차기</button>를 해낸 친구도 있었어요.</p>
+        <p>12월 8일 서울에서 열린 골든글러브 시상식에서 김도영 선수가 3루수 부문 <button class="w" data-k="골든글러브">골든글러브</button>를 받았어요. 337표 중 327표를 받았지요.</p>
+        <p>올해 135경기에서 홈런 45개를 쳐 처음으로 홈런왕이 됐고, 장타율도 1위였어요.</p>
+        <p>지난달에는 MVP와 수비상을 받았어요. 한 해에 이 셋을 모두 받은 야수는 김도영 선수가 처음이에요.</p>
+        <p>지난해에는 다리 부상으로 30경기밖에 뛰지 못했어요. 그런데 올해 이렇게 다시 일어섰어요. 내년에는 <button class="w" data-k="유격수">유격수</button> 자리로 돌아가요.</p>
+        <div class="stats"><span><b>45</b>홈런</span><span><b>0.308</b>타율</span><span><b>118</b>타점</span></div>
       </article>
 
       <article class="art">
         <span class="kicker" style="background:#FBF7EE;color:#96471C">문화 · 전시</span>
-        <h3>내 키보다 큰 150cm 장난감 마을</h3>
+        <h3>1,600년 전 대구 사람들의 하루를 만나요</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-pm.jpg" alt="체험 테이블에서 플레이모빌 인형을 직접 놓아 보는 아이들">
-          <figcaption>아이가 직접 인형과 집을 놓아 마을을 만들어요. <span class="credit">사진 · 경기문화재단</span></figcaption>
+          <img src="assets/ilbo/out-crown.jpg" alt="박물관 전시장 유리장 안에 가지런히 놓인 옛 토기들">
+          <figcaption>전시장에 옛 토기가 가지런히 놓여 있어요. <span class="credit">사진 · 연합뉴스</span></figcaption>
         </figure>
-        <p>경기도 수원 경기상상캠퍼스에서 장난감 ‘플레이모빌’로 꾸민 전시가 열리고 있어요. 2027년 3월 1일까지예요.</p>
-        <p>전시장에는 높이가 150cm나 되는 초대형 플레이모빌 <button class="w" data-k="피규어">피규어</button>가 서 있어요. 해적, 농부, 건설 노동자 인형이 어린이 키를 훌쩍 넘지요.</p>
-        <p>체험 테이블 6개에서는 인형과 소품을 직접 옮겨 놓으며 나만의 마을 이야기를 만들 수 있어요.</p>
-        <p>관람료는 2,000원이고 월요일은 쉬어요.</p>
+        <p>국립대구박물관(수성구 청호로)에서 특별전 《<button class="w" data-k="달구벌">달구벌</button>, 이어진 터전, 펼쳐진 세계》가 열리고 있어요. 2027년 3월 7일까지이고 무료예요.</p>
+        <p>금동관과 금동 팔뚝가리개 같은 반짝이는 보물부터 짚신, 부뚜막토기, 곡식자루에 붙인 이름표까지 300여 점이 나와요.</p>
+        <p>1,600년 전 대구 사람들이 밥을 짓고 신발을 신고 물건을 주고받던 이야기를 보여 줘요.</p>
+        <p>12월 19일부터는 겨울방학 가족 교육도 열려요. 초등학생 가족이 함께 듣고 만들어요. 월요일은 쉬어요.</p>
+        <p class="info">관람 정보 — 2026년 11월 24일~2027년 3월 7일 · 수성구 청호로 321 · 무료 · 월요일 휴관</p>
       </article>
 
       <article class="art">
-        <span class="kicker">역사 · 옛날 이야기</span>
-        <h3>장난감 인형들이 줄을 당겨 큰 돌을 세웠어요</h3>
+        <span class="kicker">역사 · 화석</span>
+        <h3>고양이만 한 악어가 아기 공룡을 쫓아다녔대요</h3>
         <figure class="fig photo">
-          <img src="assets/ilbo/out-stone.jpg" alt="플레이모빌 인형들로 재현한 스톤헨지와 고인돌을 세우는 장면">
-          <figcaption>스톤헨지를 세우는 플레이모빌 디오라마. <span class="credit">사진 · 경기문화재단</span></figcaption>
+          <img src="assets/ilbo/out-croc.jpg" alt="1억 년 전 악어의 이빨이 붙은 턱뼈 화석">
+          <figcaption>이빨이 줄지어 붙은 옛 악어의 턱뼈 <button class="w" data-k="화석">화석</button>. <span class="credit">사진 · Krumenacker 외(2026), J. Vertebrate Paleontology</span></figcaption>
         </figure>
-        <p>같은 전시에는 옛사람들의 생활을 장난감으로 재현한 <button class="w" data-k="디오라마">디오라마</button>도 있어요. 구석기 사냥, 신석기 농사, 청동기 마을이 작은 인형과 소품으로 펼쳐지지요.</p>
-        <p>가장 눈에 띄는 것은 영국 <button class="w" data-k="스톤헨지">스톤헨지</button>와 우리나라 <button class="w" data-k="고인돌">고인돌</button>을 만드는 장면이에요. 인형들이 밧줄을 당기고 통나무 지렛대를 받치고, 소 두 마리가 힘을 보태요.</p>
-        <p>스톤헨지는 4,500년 전, 고인돌은 3,000년 전쯤에 만들어졌어요. 그때는 크레인도 트럭도 없었는데 사람들은 힘을 모아 몇 톤짜리 돌을 옮겼어요.</p>
-        <p>전시에 가면 인형들이 어디에 서서 힘을 보태는지 하나하나 찾아보세요.</p>
+        <p>미국 아이다호주에서 1억 년 전 악어 화석이 발견됐어요. ‘플로렌스캄프사 보브시모니’라는 새 이름이 붙었어요.</p>
+        <p>오늘날 악어는 물에서 느긋하게 사는 사냥꾼이지만, 이 악어는 다리가 길고 땅 위를 빠르게 달렸어요. 몸길이는 1미터쯤으로 고양이만 했어요.</p>
+        <p>작은 포유동물과 도마뱀, 아기 공룡까지 잡아먹었대요. 그래서 과학자들은 ‘고양이 같은 악어’라고 불러요.</p>
+        <p>이 가족의 악어는 중국, 몽골, 스페인에서만 나왔는데 북아메리카에서는 처음이에요. 이름은 발견한 교수가 좋아하는 밴드와 오랜 친구 이름을 합쳐 지었어요.</p>
       </article>
 
       <div class="mascot">
@@ -342,7 +367,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
             <ellipse cx="11.6" cy="-20.2" rx="3" ry="2.2" fill="#F6D5B4" stroke="#96704F" stroke-width="1.6"/>
           </g>
         </svg>
-        <p class="say">다 읽었으면 OX 퀴즈도 풀어 봐!</p>
+        <p class="say">오늘 밤 별똥별, 꼭 세어 봐!</p>
       </div>
 
     </div>
@@ -351,29 +376,29 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   <section class="bottom">
     <div class="box idiom">
       <h3><span class="dot"></span>오늘의 사자성어</h3>
-      <div class="giant"><span class="ko">일취월장</span><span class="hj">日就月將</span></div>
-      <div class="hun">날 일 · 나아갈 취 · 달 월 · 장차 장</div>
-      <p class="mean">날마다 나아가고 달마다 자란다는 뜻이에요. 꾸준히 하면 어느새 크게 자라요.</p>
-      <p class="ex">예) 매일 일기를 쓰면 글쓰기가 일취월장 자라요.</p>
+      <div class="giant"><span class="ko">새옹지마</span><span class="hj">塞翁之馬</span></div>
+      <div class="hun">변방 새 · 늙은이 옹 · 갈 지 · 말 마</div>
+      <p class="mean">나쁜 일이 좋은 일이 되고, 좋은 일이 나쁜 일이 되기도 한다는 뜻이에요.</p>
+      <p class="ex">예) 시합에 져서 속상했는데, 그날 새 친구를 만나 즐거웠어요.</p>
     </div>
 
     <div class="box proverb">
       <h3><span class="dot"></span>오늘의 속담</h3>
-      <div class="big">티끌 모아 태산</div>
-      <p class="mean">작은 것도 하나씩 모으면 큰 것이 돼요. 과자 달력처럼요.</p>
-      <p class="ex">예) 저금통에 하루 100원씩 모으면 1년에 36,500원!</p>
+      <div class="big">하늘의 별 따기</div>
+      <p class="mean">아주 이루기 어려운 일을 뜻해요. 오늘 밤 별똥별 보기가 하늘의 별 따기처럼 어려울지도 몰라요!</p>
+      <p class="ex">예) 구름이 많으면 별똥별 찾기는 하늘의 별 따기예요.</p>
     </div>
 
     <div class="box quiz">
       <h3><span class="dot"></span>연필 OX 퀴즈</h3>
       <ol>
-        <li><span class="qn">1</span><span>사이보그 해파리는 살아 있는 해파리예요.</span>
+        <li><span class="qn">1</span><span>오늘 밤 11시에 별똥별이 가장 많이 쏟아져요.</span>
           <span class="ox"><button data-q="1" data-a="O">O</button><button data-q="1" data-a="X">X</button></span></li>
-        <li><span class="qn">2</span><span>테코봇은 다른 로봇과 붙을 수 없어요.</span>
+        <li><span class="qn">2</span><span>벌새가 등에 단 위치추적기는 쌀알보다 무거워요.</span>
           <span class="ox"><button data-q="2" data-a="O">O</button><button data-q="2" data-a="X">X</button></span></li>
-        <li><span class="qn">3</span><span>과자 달력은 하루에 한 칸씩 열어요.</span>
+        <li><span class="qn">3</span><span>김도영 선수는 올해 홈런을 45개 쳤어요.</span>
           <span class="ox"><button data-q="3" data-a="O">O</button><button data-q="3" data-a="X">X</button></span></li>
-        <li><span class="qn">4</span><span>150cm 인형은 시완이 키보다 작아요.</span>
+        <li><span class="qn">4</span><span>새로 발견된 악어는 물에서 살았어요.</span>
           <span class="ox"><button data-q="4" data-a="O">O</button><button data-q="4" data-a="X">X</button></span></li>
       </ol>
       <p class="answer">정답은 맨 아래 아주 작게!</p>
@@ -383,21 +408,21 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   <section class="dict">
     <h3>미니 사전 <span>웹·미니앱에서 낱말을 누르면 뜻이 나와요</span></h3>
     <ul>
-      <li><button class="w" data-k="사이보그">사이보그</button><span>생물 몸에 기계 장치를 붙여 만든 것</span></li>
-      <li><button class="w" data-k="완판">완판</button><span>준비한 물건이 하나도 남지 않고 다 팔린 것</span></li>
-      <li><button class="w" data-k="합체">합체</button><span>여럿이 하나로 붙어 뭉치는 것</span></li>
-      <li><button class="w" data-k="뒤후려차기">뒤후려차기</button><span>뒤로 돌아 발을 휘둘러 차는 태권도 기술</span></li>
-      <li><button class="w" data-k="디오라마">디오라마</button><span>어떤 장면을 입체 모형으로 꾸민 것</span></li>
-      <li><button class="w" data-k="스톤헨지">스톤헨지</button><span>영국에 있는 커다란 돌 원 모양 유적</span></li>
-      <li><button class="w" data-k="고인돌">고인돌</button><span>큰 돌을 받침돌 위에 올린 옛날 무덤</span></li>
-      <li><button class="w" data-k="피규어">피규어</button><span>사람이나 동물을 작게 만든 인형</span></li>
-      <li><button class="w" data-k="시범">시범</button><span>사람들 앞에서 기술을 보여 주는 것</span></li>
+      <li><button class="w" data-k="유성우">유성우</button><span>작은 돌부스러기가 타서 별똥별처럼 쏟아지는 것</span></li>
+      <li><button class="w" data-k="소행성">소행성</button><span>태양 주위를 도는 작은 돌덩어리</span></li>
+      <li><button class="w" data-k="중고 거래">중고 거래</button><span>이미 쓴 물건을 사고파는 것</span></li>
+      <li><button class="w" data-k="위치추적기">위치추적기</button><span>어디 있는지 알려 주는 작은 기계</span></li>
+      <li><button class="w" data-k="골든글러브">골든글러브</button><span>가장 잘한 야구 선수에게 주는 황금 장갑 상</span></li>
+      <li><button class="w" data-k="유격수">유격수</button><span>2루와 3루 사이를 지키는 야구 선수</span></li>
+      <li><button class="w" data-k="달구벌">달구벌</button><span>옛날 대구의 이름</span></li>
+      <li><button class="w" data-k="화석">화석</button><span>옛날 생물이 굳어 돌처럼 된 것</span></li>
+      <li><button class="w" data-k="목간">목간</button><span>나무쪽에 적어 물건에 붙이던 이름표</span></li>
     </ul>
   </section>
 
   <footer class="end">
-    <span>자료 · Biomimetics(MDPI, 2026.5) · 조선일보 키즈·해태제과·오리온(2026.12) · 콜로라도주립대·Nature Machine Intelligence(2026.11) · SBS Sports·대한태권도협회(2025.8) · 경기문화재단(2026.12)<br>
-    사진 · Biomimetics(MDPI, CC BY) · 오리온 · 콜로라도주립대 · 대한태권도협회 · 경기문화재단 / 만든 날 2026.12.13. · 시완일보 편집부</span>
+    <span>자료 · 한국천문연구원·연합뉴스 · 매일경제·한국경제 · BBC Newsround · 뉴시스 · 국립대구박물관 · J. Vertebrate Paleontology(2026)<br>
+    사진 · NSF NOIRLab(CC BY 4.0) · 아주경제 · BBC · 뉴시스 · 연합뉴스 · Krumenacker 외(2026) / 2026.12.14. 시완일보 편집부</span>
     <span>OX 정답 1.O 2.X 3.O 4.X</span>
   </footer>
 
@@ -417,15 +442,15 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
 <script>
 (function(){
   var WORDS = {
-    "사이보그": {m:"살아 있는 생물의 몸에 기계 장치를 붙여 만든 것이에요.", e:"해파리에 센서를 붙여 사이보그 해파리를 만들었어요."},
-    "완판":     {m:"준비한 물건이 하나도 남지 않고 모두 팔린 것이에요.", e:"과자 달력 3,000개가 10분 만에 완판됐어요."},
-    "합체":     {m:"여럿이 하나로 붙어 뭉치는 것이에요.", e:"테코봇 두 대가 합체해 사슬처럼 길어져요."},
-    "뒤후려차기": {m:"몸을 뒤로 돌리며 발을 휘둘러 차는 어려운 태권도 기술이에요.", e:"어린 선수가 뒤후려차기를 멋지게 해냈어요."},
-    "디오라마": {m:"어떤 장소나 이야기를 입체 모형으로 꾸며 놓은 것이에요.", e:"장난감 인형으로 만든 옛날 마을 디오라마를 봐요."},
-    "스톤헨지": {m:"영국에 있는, 큰 돌을 원 모양으로 세운 4,500년 전 유적이에요.", e:"스톤헨지는 큰 돌을 세워 만든 거대한 원이에요."},
-    "고인돌":   {m:"큰 돌을 받침돌 위에 올려 만든 옛날의 무덤이에요.", e:"우리나라 고인돌은 3,000년 전쯤 만들어졌어요."},
-    "피규어":   {m:"사람이나 동물을 작게 만들어 손에 쥐고 놀 수 있는 인형이에요.", e:"150cm짜리 커다란 피규어와 사진을 찍어요."},
-    "시범":     {m:"사람들 앞에서 기술이나 재주를 보여 주는 것이에요.", e:"경기장에서 태권도 시범을 보여 줬어요."}
+    "유성우":   {m:"우주를 떠돌던 작은 돌부스러기들이 지구 공기와 부딪혀 타면서 별똥별처럼 쏟아지는 현상이에요.", e:"오늘 밤 11시에 쌍둥이자리 유성우가 가장 많이 쏟아져요."},
+    "소행성":   {m:"태양 주위를 도는, 행성보다 훨씬 작은 돌덩어리예요. 혜성과는 달라요.", e:"별똥별은 소행성 파에톤이 흩뿌린 부스러기에서 생겨요."},
+    "중고 거래": {m:"이미 쓴 물건을 사고파는 것이에요.", e:"장난감이 중고 거래에서 8,000원에 팔리기도 해요."},
+    "위치추적기": {m:"사람이나 동물, 물건이 어디 있는지 알려 주는 아주 작은 기계예요.", e:"벌새 등에는 0.06그램짜리 위치추적기를 붙였어요."},
+    "골든글러브": {m:"야구에서 한 해 동안 가장 잘한 선수에게 주는 황금 장갑 모양 상이에요.", e:"김도영 선수가 3루수 골든글러브를 받았어요."},
+    "유격수":   {m:"야구에서 2루와 3루 사이를 지키며 공을 잡는 선수예요.", e:"김도영 선수는 내년에 유격수로 돌아가요."},
+    "달구벌":   {m:"옛날 대구의 이름이에요. 1,600년 전에도 사람들이 이곳에서 살았어요.", e:"특별전에서 달구벌 사람들의 하루를 볼 수 있어요."},
+    "화석":     {m:"옛날 생물이 땅속에 묻혀 오랜 세월이 지나 돌처럼 굳은 것이에요.", e:"1억 년 전 악어의 턱뼈 화석이 발견됐어요."},
+    "목간":     {m:"나무쪽에 적어 물건에 붙이던 이름표예요.", e:"곡식자루에 붙인 목간도 전시장에 있어요."}
   };
   var pop = document.getElementById('pop'), cur = null;
 
@@ -460,7 +485,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   window.addEventListener('resize', function(){ if(pop.classList.contains('open')) close(); });
 
   document.querySelectorAll('.ox button').forEach(function(b){
-    var key = 'ox_' + b.dataset.q, saved = null;
+    var key = 'ox3_' + b.dataset.q, saved = null;
     try{ saved = localStorage.getItem(key); }catch(e){}
     mark(b.dataset.q, saved);
     b.addEventListener('click', function(){
