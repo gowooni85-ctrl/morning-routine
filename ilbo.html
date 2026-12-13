@@ -8,6 +8,7 @@
 @font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Regular.ttf");font-weight:400;font-display:block}
 @font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-Bold.ttf");font-weight:700;font-display:block}
 @font-face{font-family:"IB";src:url("assets/ilbo/fonts/NanumGothic-ExtraBold.ttf");font-weight:800;font-display:block}
+@font-face{font-family:"IBHJ";src:url("assets/ilbo/fonts/NotoHanja.ttf");font-weight:400;font-display:block}
 
 :root{
   --ink:#111111; --navy:#102A43; --navy2:#1A365D; --muted:#4E5A66;
@@ -41,7 +42,8 @@ body{font-family:"IB","NanumGothic","Apple SD Gothic Neo",sans-serif;color:var(-
   font-size:13.5px;line-height:1.55;color:#3B3025;text-align:left}
 .cheer b{color:var(--peach-ink)}
 .cheer .mis{display:block;margin-top:3px;font-size:12.5px;color:#5A4A38}
-.cheer .mis::before{content:"✏️ "}
+.cheer .mis::before{content:""}
+.cheer .mis b{color:var(--peach-ink);font-weight:800}
 
 .kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;
   color:var(--peach-ink);background:var(--peach);border-radius:99px;padding:3px 10px}
@@ -80,7 +82,7 @@ figcaption{font-size:11px;color:#5C6672;line-height:1.45;margin-top:5px;
 .box .big{font-size:26px;font-weight:800;color:var(--navy2);letter-spacing:.12em;line-height:1.1}
 .idiom .giant{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:1px}
 .idiom .ko{font-size:33px;font-weight:800;color:var(--navy2);letter-spacing:.02em;line-height:1.06}
-.idiom .hj{font-size:15px;font-weight:700;color:#8894A2;letter-spacing:.08em;line-height:1}
+.idiom .hj{font-family:"IBHJ",sans-serif;font-size:15px;font-weight:400;color:#8894A2;letter-spacing:.08em;line-height:1}
 .idiom .hun{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.4;word-break:keep-all}
 .box .mean{font-size:12.5px;line-height:1.6;margin-top:7px;word-break:keep-all}
 .box .ex{font-size:11.5px;color:#6A5540;line-height:1.55;margin-top:5px;word-break:keep-all}
@@ -181,7 +183,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
   .proverb .big{font-size:8.4pt}
   .idiom .giant{gap:1.6mm;margin-top:.3mm}
   .idiom .ko{font-size:15pt;line-height:1.02;letter-spacing:.01em}
-  .idiom .hj{font-size:6.4pt;letter-spacing:.06em}
+  .idiom .hj{font-family:"IBHJ",sans-serif;font-size:6.6pt;letter-spacing:.06em}
   .idiom .hun{font-size:5.8pt;margin-top:.6mm;line-height:1.28}
   .quiz li{font-size:6.1pt;line-height:1.28;margin-bottom:.6mm;grid-template-columns:3mm 1fr auto;gap:.6mm}
   .ox{gap:.6mm}
@@ -232,7 +234,7 @@ footer.end{margin-top:12px;padding-top:8px;border-top:1px solid var(--hair);
       <path d="M16,18 h24 M16,23 h24 M16,28 h24 M16,33 h16" stroke="#1A365D" stroke-width="2" stroke-linecap="round"/>
     </svg>시완일보</h1>
     <div class="date">제2호 &nbsp;·&nbsp; 2026년 12월 13일 일요일 &nbsp;·&nbsp; 예비 초1 재미 소재 특집</div>
-    <p class="cheer"><b>시완아, 오늘 신문은 온통 신기한 것투성이야!</b><span class="mis">오늘의 작은 미션 — 기사 6개 중 제일 신기한 것 하나 골라 가족에게 읽어 주기</span></p>
+    <p class="cheer"><b>시완아, 오늘 신문은 온통 신기한 것투성이야!</b><span class="mis"><b>오늘의 작은 미션</b> — 기사 6개 중 제일 신기한 것 하나 골라 가족에게 읽어 주기</span></p>
   </header>
 
   <section class="mid">
