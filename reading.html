@@ -13,6 +13,8 @@
     (마이크 녹음은 https 페이지에서만 되고, 사파리 첫 녹음 때 '마이크 허용'을 눌러 주세요.)
     녹음한 소리는 이 기기 안에만 있고 어디로도 보내지 않아요(새로 고치면 사라져요).
   · 녹음 버튼 아래 📞 카일리랑 통화하기 → 피클 앱 통화(pickle://call)로 바로 이어져요.
+  · 그 아래 📝 오늘 이야기 정리 퀴즈 — 속담 뜻을 보여 주고 '[?] 안 개구리' 빈칸을 객관식 4개(우물·바다·놀이터·연못)로 채워요.
+    2026-12-14 「우물 안 개구리」에만 붙였어요(paintQuiz의 p.t 조건). 다른 글로 넓히려면 글마다 문제를 따로 넣어야 해요.
   · 외부 CDN·이미지·폰트 파일 없이 혼자서 동작해요.
 -->
 <html lang="ko">
@@ -221,6 +223,55 @@
   .call-btn:hover{background:#e7f4dd}
   .call-btn .ico{font-size:1.05rem;line-height:1}
 
+  /* ---------- 오늘 이야기 정리 퀴즈 ---------- */
+  .quiz{
+    margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:24px;
+    padding:clamp(16px,4.6vw,24px);box-shadow:var(--shadow-soft);
+  }
+  .quiz-head{display:flex;align-items:center;gap:9px}
+  .quiz-ico{
+    width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:18px;
+    background:#f5f1fd;border:1px solid #e0d7f7;
+  }
+  .quiz-head h3{margin:0;font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
+  .quiz-sub{margin:7px 0 0;font-size:.82rem;font-weight:800;color:var(--ink-soft);line-height:1.55;word-break:keep-all}
+  .quiz-mean{margin-top:12px;padding:12px 14px 13px;border-radius:16px;background:#f7f4fe;border:1px solid #e4dcf8}
+  .quiz-mean .lb{display:block;font-size:.74rem;font-weight:900;color:#6b57a8;letter-spacing:.02em}
+  .quiz-mean p{margin:5px 0 0;font-size:clamp(.98rem,3.4vw,1.08rem);font-weight:800;color:#564a8c;line-height:1.62;word-break:keep-all}
+  .quiz-sent{
+    display:flex;align-items:center;justify-content:center;gap:.3em;flex-wrap:wrap;
+    margin:16px 0 0;font-size:clamp(1.55rem,6.4vw,1.95rem);font-weight:900;letter-spacing:-.02em;color:var(--ink);
+    line-height:1.4;
+  }
+  .blank{
+    display:inline-grid;place-items:center;min-width:2.1em;padding:.02em .18em;
+    border-radius:13px;background:#faf8ff;border:2px dashed #cbbeec;color:#a294cf;
+    font-size:.8em;line-height:1.4;transition:background .2s,border-color .2s,color .2s;
+  }
+  .blank.on{
+    background:#e6f7da;border:2px solid #9fd283;color:#38762c;
+    animation:quizPop .36s cubic-bezier(.34,1.56,.64,1);
+  }
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+  .opt{
+    min-width:0;min-height:58px;border-radius:16px;border:1px solid #dcebd2;background:#fff;
+    color:#3c6c34;font-size:clamp(1.02rem,3.7vw,1.12rem);font-weight:900;letter-spacing:-.01em;
+    cursor:pointer;touch-action:manipulation;box-shadow:0 2px 8px rgba(74,104,66,.06);
+    transition:transform .12s,background .15s,border-color .15s,color .15s,opacity .2s;
+  }
+  .opt:hover:not(:disabled){background:#f6fbf2;border-color:#c6e2b7}
+  .opt:active:not(:disabled){transform:scale(.97)}
+  .opt:disabled{opacity:.42;cursor:default;box-shadow:none}
+  .opt.wrong{animation:quizShake .4s ease-in-out;background:#fff4f2;border-color:#f2cfc8;color:#b4463a}
+  .opt.correct{background:#e6f7da;border-color:#93cc77;color:#2f7a26;opacity:1;box-shadow:0 5px 14px rgba(111,174,91,.22)}
+  .quiz-msg{margin:12px 0 0;font-size:clamp(.95rem,3.5vw,1.06rem);font-weight:900;line-height:1.55;text-align:center;word-break:keep-all}
+  .quiz-msg.hint{color:var(--amber)}
+  .quiz-msg.win{color:var(--leaf-deep);animation:quizPop .4s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes quizShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  @keyframes quizPop{0%{transform:scale(.86);opacity:.5}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+  @media (min-width:560px){.quiz-opts{grid-template-columns:repeat(4,1fr)}}
+  @media (prefers-reduced-motion:reduce){.blank.on,.opt.wrong,.quiz-msg.win{animation:none}}
+
   .rec-note{
     margin:11px 0 0;font-size:.8rem;font-weight:800;line-height:1.55;
     color:#8b6a1e;background:#fffaea;border:1px solid #f2e3bd;border-radius:13px;padding:10px 12px;
@@ -385,6 +436,26 @@
       </div>
 
       <p class="rec-tip">처음 녹음할 때 사파리가 <b>마이크 사용</b>을 물으면 <b>허용</b>을 눌러 주세요. 녹음한 소리는 이 기기 안에만 있고, 새로 고치면 사라져요.</p>
+    </section>
+
+    <section class="quiz" id="quizCard" aria-labelledby="quizTitle" hidden>
+      <div class="quiz-head">
+        <span class="quiz-ico" aria-hidden="true">📝</span>
+        <h3 id="quizTitle">오늘 이야기 정리 퀴즈</h3>
+      </div>
+      <p class="quiz-sub">읽은 이야기를 속담 한 마디로 정리해 볼까요?</p>
+      <div class="quiz-mean">
+        <span class="lb">🐸 ‘우물 안 개구리’는 이런 사람</span>
+        <p>자기 아는 작은 세상만 전부인 줄 알고, 더 넓은 세상이 있다는 걸 모르는 사람</p>
+      </div>
+      <p class="quiz-sent"><span class="blank" id="quizBlank">?</span><span>안 개구리</span></p>
+      <div class="quiz-opts" id="quizOpts" role="group" aria-label="빈칸에 들어갈 말을 골라 보세요">
+        <button class="opt" type="button">우물</button>
+        <button class="opt" type="button">바다</button>
+        <button class="opt" type="button">놀이터</button>
+        <button class="opt" type="button">연못</button>
+      </div>
+      <p class="quiz-msg" id="quizMsg" role="status" aria-live="polite"></p>
     </section>
 
     <p class="foot">화·수는 시, 나머지 요일은 긴 글 · 매일매일 다음 편으로 넘어가요<br>오른쪽 위 버튼을 누르면 지난 글도 골라 읽을 수 있어요</p>
@@ -678,14 +749,15 @@
     "t": "우물 안 개구리",
     "s": [
      [
-      "시완이는 우리 동네 놀이터가 세상에서 제일 넓다고 생각했습니다. 미끄럼틀도 크고, 그네도 세 개나 있었습니다.",
-      "새로 이사 온 태우가 말했습니다. \"우리 예전 집 앞에는 바다가 있었어. 끝이 안 보여.\" 시완이는 고개를 저었습니다. \"거짓말. 세상에서 제일 넓은 건 우리 놀이터야.\"",
-      "겨울방학에 시완이는 처음으로 바다를 보았습니다. 눈이 시릴 만큼 파랗고, 끝이 보이지 않을 만큼 넓었습니다. 물소리는 우렁우렁했습니다. 시완이는 한참 동안 아무 말도 못 했습니다.",
-      "집에 돌아와 시완이는 태우에게 전화를 걸었습니다. \"태우야, 나 바다 봤어. 네 말이 맞았어.\" 태우가 웃었습니다. \"괜찮아. 나도 처음엔 몰랐어.\"",
-      "엄마가 말했습니다. \"우물 안 개구리라고, 우물 안에만 있으면 세상이 우물만 한 줄 알지. 밖에 나가 보면 세상은 훨씬 넓단다.\""
+      "깊은 우물 안에 개구리 한 마리가 살고 있었습니다. 개구리는 동그란 우물 벽에 매달려 햇볕을 쬐고, 맑은 물에서 첨벙첨벙 헤엄치며 살았습니다.",
+      "개구리는 우물 안이 세상에서 제일 넓고 멋진 곳이라고 생각했습니다. 우물 위를 올려다보면 보이는 동그란 하늘이 세상의 전부인 줄 알았습니다.",
+      "어느 날, 바다에서 온 커다란 거북이가 우물 앞을 지나갔습니다. 개구리가 신이 나서 거북이에게 자랑했습니다. \"여기가 세상에서 제일 넓은 곳이야! 너도 어서 들어와서 구경해 봐!\"",
+      "거북이는 우물 안으로 들어가 보려고 발을 내디뎠습니다. 그런데 왼쪽 발을 넣기도 전에, 커다란 오른쪽 무릎이 좁은 우물 입구에 딱 걸려 버렸습니다.",
+      "거북이는 뒤로 물러나며 말했습니다. \"나는 동쪽 바다에서 왔단다. 바다는 끝이 보이지 않을 만큼 넓고 깊어서, 비가 아무리 쏟아져도 넘치지 않고 가뭄이 들어도 마르지 않아.\"",
+      "그 말을 들은 개구리는 깜짝 놀라 아무 말도 못 했습니다. 우물 밖에는 자기가 본 적 없는 엄청나게 넓은 세상이 있다는 걸 비로소 알게 된 것입니다."
      ]
     ],
-    "q": "'우물 안 개구리'는 어떤 사람을 말할까요? 시완이는 바다를 보고 왜 아무 말도 못 했을까요? '우렁우렁'은 어떤 소리일까요?"
+    "q": "큰 거북이는 왜 우물 안에 들어갈 수 없었을까요? '우물 안 개구리'는 어떤 사람을 말하는 걸까요?"
    },
    {
     "k": "이야기",
@@ -1103,6 +1175,8 @@
 
     $('thinkQ').textContent = p.q;
 
+    paintQuiz(p, onToday);
+
     $('dayNum').textContent = onToday
       ? WEEK[k.dow] + '요일 · ' + kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째'
       : kindWord + ' ' + total + '편 중 ' + (view.i + 1) + '번째 · 골라 읽는 중';
@@ -1117,6 +1191,57 @@
     }
 
     document.title = p.t + ' · 오늘의 국어 읽기';
+  }
+
+  /* ---------- 오늘 이야기 정리 퀴즈 (지금은 12/14 「우물 안 개구리」에만) ---------- */
+  var QUIZ_TITLE = '우물 안 개구리';
+  var QUIZ_ANSWER = '우물';
+  var quizCard = $('quizCard'), quizBlank = $('quizBlank'), quizOpts = $('quizOpts'), quizMsg = $('quizMsg');
+  var quizDone = false;
+
+  function eachOpt(fn) {
+    Array.prototype.forEach.call(quizOpts.children, fn);
+  }
+
+  function quizReset() {
+    quizDone = false;
+    quizBlank.textContent = '?';
+    quizBlank.className = 'blank';
+    quizMsg.textContent = '';
+    quizMsg.className = 'quiz-msg';
+    eachOpt(function (b) { b.disabled = false; b.className = 'opt'; });
+  }
+
+  function quizPick(btn) {
+    if (quizDone || btn.disabled) return;
+    if (btn.textContent.trim() === QUIZ_ANSWER) {
+      quizDone = true;
+      btn.className = 'opt correct';
+      quizBlank.textContent = QUIZ_ANSWER;
+      quizBlank.className = 'blank on';
+      quizMsg.className = 'quiz-msg win';
+      quizMsg.textContent = '딩동댕! 🐸 우물 안 개구리 완성!';
+      eachOpt(function (b) { if (b !== btn) b.disabled = true; });
+      if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+    } else {
+      btn.className = 'opt wrong';
+      btn.disabled = true;
+      quizMsg.className = 'quiz-msg hint';
+      quizMsg.textContent = '다시 생각해 볼까? 개구리가 살던 좁은 곳이야!';
+    }
+    // 폰에서 안내 문구가 화면 밑으로 잘리지 않게 살짝만 올려요
+    try { quizMsg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+
+  eachOpt(function (b) {
+    b.addEventListener('click', function () { quizPick(b); });
+  });
+
+  // 오늘 글이 「우물 안 개구리」일 때만 보여요 (지난 글로 볼 때는 숨김)
+  function paintQuiz(p, onToday) {
+    var show = !!onToday && p.t === QUIZ_TITLE;
+    quizCard.hidden = !show;
+    if (show) quizReset();
   }
 
   /* ---------- 글 목록 시트 ---------- */
