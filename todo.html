@@ -11,7 +11,9 @@
     (끝낸 기록은 이 브라우저에 저장돼서 새로고침해도 남아요)
   · 숙제와 오늘 끝낸 개수는 이 브라우저의 localStorage(simple_todo_v1)에만 저장돼요. 서버로 보내지 않아요.
   · '요일별 숙제'는 그 요일이 되면 오늘 목록에 자동으로 들어가요.
-    (월~목: 수학숙제·눈높이 국어 쓰기노트 / 금·토·일: 페파피그 듣기·사이쇼키즈 듣기 / 매일: 국어 읽기·전래동화 듣기)
+    (매일: 테시아 숙제하기·국어 읽기 / 월~목: 수학숙제·눈높이 국어 쓰기노트 /
+     금·토·일: 페파피그 듣기·사이쇼키즈 듣기·전래동화 듣기)
+    오늘 목록 차례는 테시아 숙제하기가 맨 위(1번), 그 아래 국어·수학, 직접 넣은 숙제, 맨 아래에 영상 보기예요.
     영어 영상 셋(페파피그·사이쇼키즈·전래동화)은 2026-12-11(금)부터 들어와요.
     영어 영상은 2026-12-11이 1번째 편이고, 30일마다 처음 편으로 돌아가요.
     ('이번 주 트롤 영어'는 2026-12-13부터 잠시 보류 — 요일표에도 오늘 목록에도 넣지 않아요.
@@ -595,7 +597,7 @@
       <button type="submit">추가</button>
     </form>
     <button class="daily-fill" id="dailyFill" type="button">지금 오늘 목록에 바로 채우기</button>
-    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 수학숙제·눈높이 국어 쓰기노트는 월~목, 페파피그·사이쇼키즈는 금·토·일, 국어 읽기·전래동화는 매일 들어와요. 영어 영상 셋은 12월 11일(금)부터 하루에 한 편씩 다음 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
+    <p class="sheet-hint">고른 요일에만 오늘 목록에 자동으로 들어가요. 테시아 숙제하기·국어 읽기는 매일, 수학숙제·눈높이 국어 쓰기노트는 월~목, 페파피그·사이쇼키즈·전래동화는 금·토·일 들어와요. 오늘 목록은 테시아 숙제하기가 맨 위, 그 아래 국어·수학, 직접 넣은 숙제, 맨 아래에 영상 보기가 와요. 영어 영상 셋은 12월 11일(금)부터 하루에 한 편씩 다음 편이 돼요. 체크해서 지운 숙제는 다음 그 요일에 다시 나와요.</p>
   </div>
 </div>
 
@@ -726,7 +728,7 @@
     { emoji: '✏️', text: '받아쓰기' }
   ];
   var DAILY_MAX = 12;
-  var SCHEDULE_VERSION = 14;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가 · 12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일, 영어 영상 셋은 2026-12-11(금)부터(그날이 1번째 편) · 13: '국어 읽기'를 금·토·일에도(매일) · 14: '이번 주 트롤 영어' 보류(요일표·오늘 목록에서 빼기) · '눈높이 국어 5쪽' → '눈높이 국어 쓰기노트'
+  var SCHEDULE_VERSION = 15;   // 3: '영어 스펠링 퀴즈' → '영어 스펠링' · 4: 'Connect 1'을 금요일 빼고 매일 · 5: '하상영어' → '화성영어' · 6: '화성영어' → '화상영어' · 7: 'Connect 1' 빼기 · 8: '눈높이 국어 3쪽' → '5쪽' · '국어 읽기' 추가 · '영어 스펠링'·'화상영어' 빼기 · 9: 기기에 남아 있던 '받아쓰기'를 오늘 목록·요일표에서 빼기 ('자주 하는 숙제' 버튼 셋은 그대로) · 10: 영어 듣기 '페파피그 듣기'·'사이쇼키즈 듣기'를 매일 넣고 카드 아래에 유튜브 링크 붙이기 · 11: 수학·국어 숙제는 월~목만, 금·토·일은 영어 영상만 + '전래동화 듣기'·'이번 주 트롤 영어' 추가 · 12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일, 영어 영상 셋은 2026-12-11(금)부터(그날이 1번째 편) · 13: '국어 읽기'를 금·토·일에도(매일) · 14: '이번 주 트롤 영어' 보류(요일표·오늘 목록에서 빼기) · '눈높이 국어 5쪽' → '눈높이 국어 쓰기노트' · 15: '테시아 숙제하기'를 매일 1번으로 추가 · '전래동화 듣기'는 금·토·일만 · 오늘 목록은 테시아 → 국어·수학 → 직접 넣은 숙제 → 영상 보기 차례
   var SPELLING = '영어 스펠링';
   var LEGACY_QUIZ = '영어 스펠링 퀴즈';
   var OLD_UNITS = ['하상영어', '화성영어'];   // v6에서 '화상영어'로 이름을 고쳐요 (예전 저장값 자동 정리)
@@ -734,9 +736,10 @@
   var KOR = '눈높이 국어 쓰기노트';            // v14: '눈높이 국어 5쪽' → '쓰기노트'
   var OLD_KOR = ['눈높이 국어 3쪽', '눈높이 국어 5쪽'];   // 예전 이름 (이름만 바꿔요)
   var READING = '국어 읽기';
+  var TASIA = '테시아 숙제하기';     // v15: 매일 맨 위(1번)에 들어와요
   var PEPPA = '페파피그 듣기';       // v10: 영어 듣기 두 개는 월~일 매일
   var SCISHOW = '사이쇼키즈 듣기';
-  var TALE = '전래동화 듣기';       // v11: EBS 키즈 [그림책 뿡뿡뿡] 전래동화 30편을 하루에 한 편씩 (매일)
+  var TALE = '전래동화 듣기';       // v11: EBS 키즈 [그림책 뿡뿡뿡] 전래동화 30편을 하루에 한 편씩 (v15부터 금·토·일만)
   var TROLL = '이번 주 트롤 영어';   // v11에서 넣었다가 v14에서 보류 — 요일표에 넣지 않아요 (나중에 다시 쓸 수 있게 상수·링크·회차 셈법은 남겨 둠)
   var TROLL_EPOCH = Date.UTC(2026, 11, 14);   // 2026-12-14(월) = 1주차(001편)
   var TROLL_CYCLE = 61;                        // 61주마다 처음 편으로 돌아가요
@@ -757,13 +760,15 @@
   //  v12: 페파피그·사이쇼키즈는 금·토·일만, 전래동화는 매일 — 영어 영상 셋은 2026-12-11(금)부터.
   //  v13: '국어 읽기'는 금·토·일에도 들어와요 — 읽기는 매일이에요.
   //  v14: '이번 주 트롤 영어'는 잠시 보류 — 요일표에서 빼요. '눈높이 국어 5쪽'은 '눈높이 국어 쓰기노트'로.
+  //  v15: '테시아 숙제하기'를 매일 1번으로 넣고, '전래동화 듣기'는 금·토·일만 — 이 차례가 오늘 목록 차례이기도 해요.
   var CANON = [
+    { text: TASIA, days: ALL_DAYS.slice() },
     { text: '수학숙제', days: [1, 2, 3, 4] },
     { text: KOR, days: [1, 2, 3, 4] },
     { text: READING, days: ALL_DAYS.slice() },
     { text: PEPPA, days: [5, 6, 0] },
     { text: SCISHOW, days: [5, 6, 0] },
-    { text: TALE, days: ALL_DAYS.slice() }
+    { text: TALE, days: [5, 6, 0] }
   ];
   var TOAST_MS = 3500;
   var DONE_MAX = 60;            // 오늘 끝낸 숙제 기록은 60개까지 보관해요
@@ -874,6 +879,13 @@
     if (oldV < 14) {
       s.tasks = migrateV14Tasks(s.tasks);
     }
+    // v15: '테시아 숙제하기'를 맨 위(1번)에 넣고, 월~목에는 자동으로 들어와 있던 '전래동화 듣기'를 빼요.
+    //  그리고 오늘 목록 차례를 테시아 → 국어·수학 → 직접 넣은 숙제 → 영상 보기로 놓아요.
+    //  직접 적어 넣은 숙제·끝낸 개수(cleared)·되돌리기 기록은 그대로 둬요.
+    if (oldV < 15) {
+      s.tasks = migrateV15Tasks(s.tasks);
+    }
+    s.tasks = orderToday(s.tasks);
     s.lastDailySeedDate = typeof s.lastDailySeedDate === 'string' ? s.lastDailySeedDate : '';
     if (s.clearedDate !== todayStr()) { s.cleared = 0; s.clearedDate = todayStr(); s.done = []; }
     return s;
@@ -1002,6 +1014,40 @@
       out.push(t);
     });
     return out;
+  }
+  // v15: '테시아 숙제하기'를 오늘 목록 1번에 넣고, '전래동화 듣기'는 금·토·일 숙제로 좁혀요.
+  //  · 월~목에 자동(🔁)으로 들어와 있던 '전래동화 듣기'는 오늘 목록에서 빼요(요일표는 금·토·일로 바뀝니다).
+  //  · 직접 적어 넣은(🔁가 아닌) 숙제·id·끝낸 개수(cleared)·되돌리기 기록은 그대로 둬요.
+  function migrateV15Tasks(tasks) {
+    if (!tasks.length) return tasks;
+    var dow = dowNow();
+    if (dow >= 1 && dow <= 4) {
+      tasks = tasks.filter(function (t) { return !(t.daily && toolKind(t.text) === 'tale'); });
+    }
+    if (!tasks.some(function (t) { return normName(t.text) === normName(TASIA); })) {
+      tasks.unshift({ id: uid(), text: TASIA, emoji: dailyEmoji(TASIA), daily: true });
+    }
+    return tasks;
+  }
+  // v15: 오늘 목록 차례 — ① 테시아 숙제하기 ② 국어·수학(수학숙제·눈높이 국어 쓰기노트·국어 읽기)
+  //  ③ 직접 넣은 숙제 ④ 영상 보기(페파피그·사이쇼키즈·전래동화·드릴). 같은 묶음 안에서는 원래 차례를 지켜요.
+  function orderRank(task) {
+    var key = normName(task && task.text);
+    if (key === normName(TASIA)) return 0;
+    if (key === normName('수학숙제') || key === normName(KOR) || key === normName(READING)) return 1;
+    if (toolKind(task && task.text) || isTrollTask(task && task.text)) return 3;
+    return 2;
+  }
+  function orderKey(task) {
+    var r = orderRank(task);
+    var ci = canonIndex(task && task.text);
+    return r * 1000 + (r === 2 ? 0 : (ci >= 0 ? ci : 500));
+  }
+  function orderToday(tasks) {
+    var src = Array.isArray(tasks) ? tasks : state.tasks;
+    var dec = src.map(function (t, i) { return { t: t, k: orderKey(t), i: i }; });
+    dec.sort(function (a, b) { return (a.k - b.k) || (a.i - b.i); });
+    return dec.map(function (d) { return d.t; });
   }
   // v10: 영어 듣기 두 개를 오늘 목록에 넣어요(이미 있으면 넣지 않아요 — 중복 없이).
   //  예전 판이 저장해 둔 다른 숙제·순서·끝낸 개수는 건드리지 않고 뒤에 붙여요.
@@ -1162,6 +1208,7 @@
   /* ---------- 요일별 숙제 (그 요일이 되면 자동으로 오늘 목록에) ---------- */
   function dailyEmoji(text) {
     if (/트롤|troll/i.test(text)) return '🎬';
+    if (/테시아/i.test(text)) return '✏️';
     if (/전래|옛이야기|뿌뿌/i.test(text)) return '📚';
     if (/connect/i.test(text)) return '📘';
     if (/페파|peppa/i.test(text)) return '🐷';
@@ -1217,6 +1264,7 @@
       added += 1;
     });
     state.lastDailySeedDate = today;
+    if (added) state.tasks = orderToday();
     save();
     return added;
   }
@@ -1243,6 +1291,7 @@
       state.tasks.push({ id: uid(), text: it.text, emoji: dailyEmoji(it.text), daily: true });
       added += 1;
     });
+    if (added) state.tasks = orderToday();
     return added;
   }
 
@@ -1547,7 +1596,12 @@
       return;
     }
     var task = { id: uid(), text: v, emoji: emoji || '' };
-    state.tasks.push(task);
+    // 직접 넣은 숙제는 국어·수학 아래, 영상 보기 위에 놓아요.
+    var at = state.tasks.length;
+    for (var i = 0; i < state.tasks.length; i++) {
+      if (orderRank(state.tasks[i]) >= 3) { at = i; break; }
+    }
+    state.tasks.splice(at, 0, task);
     save();
     render();
     if (clearInput) { inputEl.value = ''; inputEl.focus(); }
