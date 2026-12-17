@@ -2288,6 +2288,7 @@
     }
     if (redraw) render();
     syncDate();
+    return redraw;
   }
 
   /* ---------- 시작 ---------- */
@@ -2302,10 +2303,11 @@
     seedNewScheduleItems();
     save();
   }
+  // 날짜가 바뀌어 새로 열었을 때도 checkRollover()가 먼저 어제 요일 자동 숙제를 정리(pruneToday)하고
+  // 오늘 자동 숙제를 채우게 해요. (예전엔 seedDaily()가 lastDailySeedDate를 오늘로 먼저 바꿔 버려
+  //  checkRollover()의 pruneToday()가 건너뛰어졌어요 — 목요일 수학숙제·쓰기노트가 금요일에 남던 버그)
   syncDate();
-  seedDaily();
-  render();
-  checkRollover();
+  if (!checkRollover()) render();
 
   setInterval(checkRollover, 60 * 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checkRollover(); });
