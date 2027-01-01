@@ -4,7 +4,7 @@
   · 세 가지 놀이
     ① 짝꿍 1장 찾기 — 카드 두 장과 세트가 되는 카드 한 장을 보기 4장에서 고르는 입문 퀴즈(10문제)
     ② 12장 판 — 4×3, 세트가 없으면 '➕ 3장 더'
-    ③ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(5초 제한은 켜고 끌 수 있음)
+    ③ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(30초 제한은 켜고 끌 수 있음)
   · 세 놀이 모두 네 가지 속성(모양·색깔·개수·채우기, 81장)으로만 합니다.
   · '몇 개 속성이 다른가'(1·2·3·4개 다름)가 한쪽에 쏠리지 않게, 1·2·3·4를 섞은 주머니에서 하나씩 꺼내
     그 세트를 꼭 넣어 줍니다 — 짝꿍은 문제마다, 12장 판·대결은 판을 깔 때와 카드를 새로 채울 때.
@@ -12,7 +12,7 @@
     어긋났는지 짧게 짚어 줍니다(색깔이 2개만 같아요!). 계산·정답을 대신 해 주지 않습니다.
   · 카드는 모두 페이지 안에서 그린 인라인 SVG. 외부 폰트·이미지·CDN 없이 혼자 동작합니다.
   · 최고 기록은 이 브라우저의 localStorage(set_best_4attr·set_best_pair4)에 저장하고,
-    마지막에 고른 놀이·5초 설정·1·2·3·4 주머니는 set_prefs_v3 에 저장합니다. 서버로 보내지 않습니다.
+    마지막에 고른 놀이·30초 제한 설정·1·2·3·4 주머니는 set_prefs_v3 에 저장합니다. 서버로 보내지 않습니다.
 -->
 <html lang="ko" data-wide>
 <head>
@@ -357,6 +357,7 @@ var PREF_KEY = 'set_prefs_v3';
 var OLD_PREF_KEYS = ['set_prefs_v2', 'set_prefs_v1'];
 var ATTR_K = ['s','c','n','f'];
 var DIFFS = [1,2,3,4];
+var DUEL_SECS = 30;            /* 대결 — 이름(세트!)을 누른 사람이 카드 3장을 고를 수 있는 시간(초) */
 
 var G = {
   mode:'pair',
@@ -585,7 +586,7 @@ function loadPrefs(){
   try{
     var cur = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
     if(cur){ applyPrefs(cur); return; }
-    /* 예전 저장값(set_prefs_v2·v1)은 놀이와 5초 설정만 이어받고,
+    /* 예전 저장값(set_prefs_v2·v1)은 놀이와 30초 제한 설정만 이어받고,
        없어진 설정 — '9장(easy·nine)'·'3가지(attrs:3)' — 은 기본값(짝꿍·네 가지 속성)으로 연다 */
     for(var i=0;i<OLD_PREF_KEYS.length;i++){
       var old = JSON.parse(localStorage.getItem(OLD_PREF_KEYS[i]) || 'null');
@@ -687,7 +688,7 @@ function renderHud(){
   } else if(G.mode==='duel'){
     out = '<span class="stat sc0">엄마 <b id="s0">' + G.duel.scores[0] + '</b></span>'
       + '<span class="stat sc1">시완 <b id="s1">' + G.duel.scores[1] + '</b></span>'
-      + '<button type="button" class="stat' + (G.duel.limit?' on':'') + '" data-act="limit">⏱ 5초</button>';
+      + '<button type="button" class="stat' + (G.duel.limit?' on':'') + '" data-act="limit">⏱ ' + DUEL_SECS + '초</button>';
   } else {
     out = '<span class="stat">찾은 세트 <b id="foundStat">' + G.found + '</b></span>'
       + '<span class="stat">남은 카드 <b id="deckStat">' + G.deck.length + '</b></span>'
@@ -716,7 +717,7 @@ function renderFooter(){
     } else {
       var p = G.duel.claim;
       f.innerHTML = '<div class="claimbar'+(p===1?' p1':'')+'"><b>' + G.duel.names[p] + '</b> 카드 3장을 고르세요'
-        + (G.duel.limit ? '<span class="cd" id="cdNum">5</span>' : '')
+        + (G.duel.limit ? '<span class="cd" id="cdNum">' + DUEL_SECS + '</span>' : '')
         + '</div><button type="button" class="btn" data-act="pass">그만</button>';
       if(G.duel.limit) updateCd();
     }
@@ -1133,7 +1134,7 @@ function claim(p){
   G.sel = [];
   markSel();
   if(G.duel.limit){
-    G.duel.dead = Date.now()/1000 + 5;
+    G.duel.dead = Date.now()/1000 + DUEL_SECS;
     startCd();
   }
   renderFooter();
@@ -1184,7 +1185,7 @@ function onAct(act, el){
     G.duel.limit = !G.duel.limit;
     savePrefs();
     if(G.duel.claim!==null){
-      if(G.duel.limit){ G.duel.dead = Date.now()/1000 + 5; startCd(); }
+      if(G.duel.limit){ G.duel.dead = Date.now()/1000 + DUEL_SECS; startCd(); }
       else stopCd();
     }
     renderHud();
@@ -1246,7 +1247,7 @@ window.__set = {
       found:G.found, elapsed:G.elapsed, over:G.over,
       sel:G.sel.slice(), hintLevel:G.hintLevel, hintSet:G.hintSet,
       pair:{i:G.pair.i, total:G.pair.total, first:G.pair.first, ans:G.pair.ans, opts:G.pair.opts.map(copyCard), a:G.pair.a, b:G.pair.b},
-      duel:{scores:G.duel.scores.slice(), claim:G.duel.claim, limit:G.duel.limit}
+      duel:{scores:G.duel.scores.slice(), claim:G.duel.claim, limit:G.duel.limit, secs:DUEL_SECS, dead:G.duel.dead}
     };
   },
   makeDeck: makeDeck,
