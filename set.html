@@ -4,7 +4,7 @@
   · 세 가지 놀이
     ① 짝꿍 1장 찾기 — 카드 두 장과 세트가 되는 카드 한 장을 보기 4장에서 고르는 입문 퀴즈(10문제)
     ② 12장 판 — 4×3, 세트가 없으면 '➕ 3장 더'
-    ③ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(30초 제한은 켜고 끌 수 있음)
+    ③ 둘이 대결 — 엄마·시완 점수. '나 세트!'를 누른 사람이 3장을 고름(30초 제한은 처음에 켜져 있고, 켜고 끌 수 있음)
   · 세 놀이 모두 네 가지 속성(모양·색깔·개수·채우기, 81장)으로만 합니다.
   · '몇 개 속성이 다른가'(1·2·3·4개 다름)가 한쪽에 쏠리지 않게, 1·2·3·4를 섞은 주머니에서 하나씩 꺼내
     그 세트를 꼭 넣어 줍니다 — 짝꿍은 문제마다, 12장 판·대결은 판을 깔 때와 카드를 새로 채울 때.
@@ -358,6 +358,7 @@ var OLD_PREF_KEYS = ['set_prefs_v2', 'set_prefs_v1'];
 var ATTR_K = ['s','c','n','f'];
 var DIFFS = [1,2,3,4];
 var DUEL_SECS = 30;            /* 대결 — 이름(세트!)을 누른 사람이 카드 3장을 고를 수 있는 시간(초) */
+var PREF_V = 4;                /* v4: 대결 30초 제한을 기본 켜짐으로. 예전(v 없음) 저장값은 한 번 켜고 v4로 다시 저장 */
 
 var G = {
   mode:'pair',
@@ -368,7 +369,7 @@ var G = {
   armed:false, armT:0,
   bag:{pair:[], board:[]},        /* 1·2·3·4개 다름을 섞어 돌리는 주머니 */
   lastDiff:{pair:0, board:0},
-  duel:{scores:[0,0], claim:null, dead:0, cd:0, limit:false, names:['엄마','시완']},
+  duel:{scores:[0,0], claim:null, dead:0, cd:0, limit:true, names:['엄마','시완']},
   pair:{i:0, total:10, first:0, tries:0, a:null, b:null, ans:null, opts:[], lock:false}
 };
 
@@ -576,7 +577,10 @@ function cleanBag(v){
 function applyPrefs(p){
   if(!p || typeof p !== 'object') return;
   if(p.mode==='pair'||p.mode==='board'||p.mode==='duel') G.mode = p.mode;
-  if(p.duelLimit === true) G.duel.limit = true;
+  /* 30초 제한은 기본 켜짐. v4 저장값부터는 사용자가 켜고 끈 값을 그대로 따르고,
+     예전(v 없음) 저장값의 duelLimit:false 는 기본값이던 시절의 값이라 한 번 켠다 */
+  if(p.v === PREF_V) G.duel.limit = (p.duelLimit === true);
+  else G.duel.limit = true;
   if(p.bag && typeof p.bag === 'object'){
     G.bag.pair = cleanBag(p.bag.pair);
     G.bag.board = cleanBag(p.bag.board);
@@ -585,13 +589,17 @@ function applyPrefs(p){
 function loadPrefs(){
   try{
     var cur = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
-    if(cur){ applyPrefs(cur); return; }
-    /* 예전 저장값(set_prefs_v2·v1)은 놀이와 30초 제한 설정만 이어받고,
+    if(cur){
+      applyPrefs(cur);
+      if(cur.v !== PREF_V) savePrefs();   /* 30초 제한 기본 켜짐으로 한 번 올려 저장 */
+      return;
+    }
+    /* 예전 저장값(set_prefs_v2·v1)은 놀이만 이어받고(30초 제한은 켜짐으로 시작),
        없어진 설정 — '9장(easy·nine)'·'3가지(attrs:3)' — 은 기본값(짝꿍·네 가지 속성)으로 연다 */
     for(var i=0;i<OLD_PREF_KEYS.length;i++){
       var old = JSON.parse(localStorage.getItem(OLD_PREF_KEYS[i]) || 'null');
       if(old && typeof old === 'object'){
-        applyPrefs({mode:old.mode, duelLimit:old.duelLimit});
+        applyPrefs({mode:old.mode});
         savePrefs();
         return;
       }
@@ -601,7 +609,7 @@ function loadPrefs(){
 function savePrefs(){
   try{
     localStorage.setItem(PREF_KEY, JSON.stringify({
-      mode:G.mode, duelLimit:G.duel.limit,
+      v:PREF_V, mode:G.mode, duelLimit:G.duel.limit,
       bag:{pair:G.bag.pair.slice(), board:G.bag.board.slice()}
     }));
   }catch(e){}
